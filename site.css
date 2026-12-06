@@ -273,6 +273,54 @@ main:focus{outline:none}
 
 /* ---------- Sakin kip ve sade kip ---------- */
 .sakin *,.sakin *::before,.sakin *::after{animation:none!important}
+/* ---- 7 Ara 2026: tür şeritleri (82_SITE-ISLER-YAPISI, Y2) ---- */
+.s1-soru{font-size:clamp(34px,.6rem + 4.3vw,92px);line-height:.98}
+.turler{flex-direction:row;flex-wrap:wrap;gap:4px 22px}
+.tur{min-height:44px;font-family:var(--mono);font-size:var(--m);letter-spacing:.01em}
+.s1-cumle{max-width:44ch}
+.s1-reklam{position:absolute;z-index:6;right:14px;bottom:14px;width:clamp(96px,24%,150px);aspect-ratio:9/16;overflow:hidden;background:var(--kahve);outline:1px solid rgba(232,230,223,.35);display:block;text-decoration:none}
+.s1-reklam video{width:100%;height:100%;object-fit:cover}
+.s1-reklam .kunye{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;color:var(--kagit);font-size:11px;background:linear-gradient(180deg,rgba(27,23,20,0),rgba(27,23,20,.85))}
+.isler{padding-left:0;padding-right:0}
+.isler-ust{padding:0 var(--kenar);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--oluk);align-items:end;margin-bottom:clamp(48px,7vw,112px)}
+.isler-ust h2{grid-column:1/8;margin-bottom:0}
+.isler-not{grid-column:8/13;color:rgba(232,230,223,.78);max-width:44ch}
+.tserit{margin-bottom:clamp(64px,8vw,128px)}
+.serit-bas{display:flex;align-items:baseline;gap:16px;padding:14px var(--kenar) 0;margin:0 0 clamp(20px,2.4vw,34px);border-top:1px solid rgba(232,230,223,.18)}
+.serit-no{color:var(--buz)}
+.serit-ad{font-size:var(--t1);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.serit-sira{--kh:clamp(380px,56svh,560px);display:flex;gap:var(--oluk);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--kenar);padding:0 var(--kenar) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.serit-sira::-webkit-scrollbar{display:none}
+.serit-sira:focus-visible{outline:2px solid var(--buz);outline-offset:4px}
+.serit-sira .vaka{display:block;flex:none;width:calc(var(--kh)*.5625);scroll-snap-align:start}
+.serit-sira .vaka.yatay{width:calc(var(--kh)*1.7778)}
+.serit-sira .vaka .vaka-pencere,.serit-sira .vaka:nth-child(even) .vaka-pencere{width:100%;height:var(--kh);aspect-ratio:auto;margin-bottom:16px}
+.serit-sira .vaka-metin,.serit-sira .vaka:nth-child(even) .vaka-metin{max-width:none;padding:0;text-align:left}
+.serit-sira .vaka-ad{font-size:var(--t1);line-height:1.05;letter-spacing:-.02em;margin:6px 0 8px}
+.serit-sira .vaka-olay{font-size:1rem;letter-spacing:0;line-height:1.4;color:rgba(232,230,223,.78);margin-bottom:0}
+.vaka-bag{margin-top:10px}
+.vaka-bag a{color:var(--buz);text-underline-offset:4px;display:inline-block;min-height:44px;line-height:44px}
+.vaka.tek{padding:0 var(--kenar)}
+.markalar{padding:clamp(28px,4vw,56px) var(--kenar) 0;border-top:1px solid rgba(232,230,223,.18)}
+.markalar-bas{margin-bottom:18px}
+.marka-liste{display:flex;flex-wrap:wrap;gap:6px 0;font-size:var(--t1);letter-spacing:-.02em;line-height:1.25;color:rgba(232,230,223,.9)}
+.marka-liste li:not(:last-child)::after{content:"·";color:var(--buz);margin:0 .5em}
+@media (max-width:899px){
+  .s1-soru{font-size:clamp(30px,8.6vw,44px);margin-bottom:8px}
+  .turler{gap:6px}
+  .tur{min-height:44px;padding:0 12px;font-size:13px}
+  .s1-orta{order:2;margin-top:auto}
+  .s1-alt{order:3;margin:14px 0 0}
+  .s1-reklam{right:var(--kenar);bottom:auto;top:74px;width:84px}
+  .s1-reklam .kunye{font-size:9px;padding:10px 5px 4px}
+  .s1-kunye{max-width:calc(100% - 100px)}
+  .isler-ust{display:block}
+  .isler-not{margin-top:18px}
+  .serit-sira{--kh:min(112vw,66svh);gap:12px}
+  .serit-sira .vaka.yatay{width:82vw}
+  .serit-sira .vaka.yatay .vaka-pencere{height:auto;aspect-ratio:16/9}
+  .marka-liste{font-size:19px}
+}
 .sakin .katman{transition:none}
 .nojs .katman:first-child{clip-path:none}
 .nojs .kanit{position:relative;inset:auto;opacity:1;aspect-ratio:4/5;margin-bottom:12px}

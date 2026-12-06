@@ -52,10 +52,11 @@
   function guncelle() {
     if (sakin) return;
     var vh = innerHeight;
-    var adaylar = durdu ? [] : gorunen.filter(uygun).sort(function (a, b) {
+    var adaylar = durdu ? [] : gorunen.filter(function (v) { return uygun(v) && !v.hasAttribute('data-hep'); }).sort(function (a, b) {
       var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
       return Math.abs(ra.top + ra.height / 2 - vh / 2) - Math.abs(rb.top + rb.height / 2 - vh / 2);
     }).slice(0, enFazla);
+    if (!durdu) gorunen.forEach(function (v) { if (v.hasAttribute('data-hep') && adaylar.indexOf(v) < 0) adaylar.push(v); });
     videolar.forEach(function (v) {
       if (adaylar.indexOf(v) > -1) {
         yukle(v);
@@ -158,7 +159,7 @@
     b.addEventListener('click', function () {
       secildi = true;
       if (timer) { clearInterval(timer); timer = null; }
-      goster(b.getAttribute('data-tur'), true);
+      goster(b.getAttribute('data-tur'), false);
     });
   });
   var s1 = qs('#acilis');

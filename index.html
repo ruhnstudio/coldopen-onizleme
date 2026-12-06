@@ -19,7 +19,7 @@
 <link rel="preload" href="font/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="medya/sahne-restoran-poster.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
-<noscript><style>video[data-poster="medya/bca-dikey-poster.webp"]{background:url(medya/bca-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/danis-dikey-poster.webp"]{background:url(medya/danis-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/db-dikey-poster.webp"]{background:url(medya/db-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/gb-merdiven-dikey-poster.webp"]{background:url(medya/gb-merdiven-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/kanit-cekim-poster.webp"]{background:url(medya/kanit-cekim-poster.webp) center/cover no-repeat}video[data-poster="medya/sahne-emlak-poster.webp"]{background:url(medya/sahne-emlak-poster.webp) center/cover no-repeat}video[data-poster="medya/sahne-konaklama-poster.webp"]{background:url(medya/sahne-konaklama-poster.webp) center/cover no-repeat}video[data-poster="medya/es-cubells-dikey-poster.webp"]{background:url(medya/es-cubells-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/meister-yatay-poster.webp"]{background:url(medya/meister-yatay-poster.webp) center/cover no-repeat}video[data-poster="medya/redbull-yatay-poster.webp"]{background:url(medya/redbull-yatay-poster.webp) center/cover no-repeat}video[data-poster="medya/ruins-hava-dikey-poster.webp"]{background:url(medya/ruins-hava-dikey-poster.webp) center/cover no-repeat}</style></noscript>
+<noscript><style>video[data-poster="medya/bca-dikey-poster.webp"]{background:url(medya/bca-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/danis-dikey-poster.webp"]{background:url(medya/danis-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/db-dikey-poster.webp"]{background:url(medya/db-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/dilkultur-dikey-poster.webp"]{background:url(medya/dilkultur-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/duyuru-dikey-poster.webp"]{background:url(medya/duyuru-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/es-cubells-dikey-poster.webp"]{background:url(medya/es-cubells-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/es-cubells-sb-poster.webp"]{background:url(medya/es-cubells-sb-poster.webp) center/cover no-repeat}video[data-poster="medya/eti-dikey-poster.webp"]{background:url(medya/eti-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/gb-merdiven-dikey-poster.webp"]{background:url(medya/gb-merdiven-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/kanit-cekim-poster.webp"]{background:url(medya/kanit-cekim-poster.webp) center/cover no-repeat}video[data-poster="medya/mcrm-dikey-poster.webp"]{background:url(medya/mcrm-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/meister-yatay-poster.webp"]{background:url(medya/meister-yatay-poster.webp) center/cover no-repeat}video[data-poster="medya/oyak-yatay-poster.webp"]{background:url(medya/oyak-yatay-poster.webp) center/cover no-repeat}video[data-poster="medya/redbull-yatay-poster.webp"]{background:url(medya/redbull-yatay-poster.webp) center/cover no-repeat}video[data-poster="medya/ruins-hava-dikey-poster.webp"]{background:url(medya/ruins-hava-dikey-poster.webp) center/cover no-repeat}video[data-poster="medya/sahne-emlak-poster.webp"]{background:url(medya/sahne-emlak-poster.webp) center/cover no-repeat}video[data-poster="medya/sahne-konaklama-poster.webp"]{background:url(medya/sahne-konaklama-poster.webp) center/cover no-repeat}video[data-poster="medya/vega-yatay-poster.webp"]{background:url(medya/vega-yatay-poster.webp) center/cover no-repeat}</style></noscript>
 <script>document.documentElement.classList.replace('nojs','js')</script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
@@ -50,27 +50,28 @@
 
 <main id="icerik" tabindex="-1">
 
-<!-- 0 Kapı + 1 Soğuk açılış -->
+<!-- 1 Soğuk açılış: kendiliğinden dönen sahne -->
 <section id="acilis" class="s1" aria-labelledby="soru">
   <h1 class="gizli">Cold Open Studio</h1>
   <div class="s1-pencere" data-izle>
     <div class="katman on" data-tur="restoran"><video aria-hidden="true" muted loop playsinline preload="none" poster="medya/sahne-restoran-poster.webp" data-masa="medya/sahne-restoran-masa.mp4" data-tel="medya/sahne-restoran-tel.mp4"></video></div>
     <div class="katman" data-tur="konaklama"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/sahne-konaklama-poster.webp" data-masa="medya/sahne-konaklama-masa.mp4" data-tel="medya/sahne-konaklama-tel.mp4"></video></div>
     <div class="katman" data-tur="emlak"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/sahne-emlak-poster.webp" data-masa="medya/sahne-emlak-masa.mp4" data-tel="medya/sahne-emlak-tel.mp4"></video></div>
+    <a class="s1-reklam" href="#isler" aria-label="Reklam filmi: MCRM. İşlere git"><video aria-hidden="true" muted loop playsinline preload="none" data-hep poster="medya/mcrm-dikey-poster.webp" data-src="medya/mcrm-dikey-dongu.mp4"></video><span class="kunye">reklam filmi</span></a>
   </div>
   <div class="s1-metin">
-    <p class="kunye s1-kunye" aria-live="polite">Danış Bodrum · Cold Open adından önce</p>
+    <p class="kunye s1-kunye" aria-live="polite">Danış Bodrum</p>
     <div class="s1-orta">
-      <h2 id="soru" class="s1-soru">Mekanınız hangisi?</h2>
-      <ul class="turler">
-        <li><button type="button" class="tur gecerli" data-tur="restoran" data-kunye="Danış Bodrum · Cold Open adından önce" data-kelime="restoranım"><svg class="tur-halka" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="81" transform="rotate(-25)"/></svg>Restoran</button></li>
-        <li><button type="button" class="tur" data-tur="konaklama" data-kunye="Ruins Luxury Resort · Cold Open adından önce" data-kelime="tesisim"><svg class="tur-halka" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="81" transform="rotate(-25)"/></svg>Konaklama</button></li>
-        <li><button type="button" class="tur" data-tur="emlak" data-kunye="Grand Blanco Villaları · Sunset Vision Group" data-kelime="projem"><svg class="tur-halka" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="81" transform="rotate(-25)"/></svg>Emlak ve proje</button></li>
+      <h2 id="soru" class="s1-soru">Restoranı, oteli, villayı çekeriz. Reklamını da.</h2>
+      <ul class="turler" aria-label="Açılıştaki sahneler">
+        <li><button type="button" class="tur gecerli" data-tur="restoran" data-kunye="Danış Bodrum"><svg class="tur-halka" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="81" transform="rotate(-25)"/></svg>restoran</button></li>
+        <li><button type="button" class="tur" data-tur="konaklama" data-kunye="Ruins Luxury Resort"><svg class="tur-halka" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="81" transform="rotate(-25)"/></svg>otel</button></li>
+        <li><button type="button" class="tur" data-tur="emlak" data-kunye="Grand Blanco Villaları · Sunset Vision Group"><svg class="tur-halka" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="81" transform="rotate(-25)"/></svg>villa</button></li>
       </ul>
     </div>
     <div class="s1-alt">
       <p class="s1-imza">Önce sahne.</p>
-      <p class="s1-cumle">Ankara'da çekimden içeriğe, siteden reklama.</p>
+      <p class="s1-cumle">Ankara'da çekim, içerik, reklam yönetimi, web ve marka kimliği. Aşağıda işlerimizden bir seçki var.</p>
     </div>
   </div>
   <div class="perde" aria-hidden="true"></div>
@@ -91,95 +92,156 @@
   </div>
 </section>
 
-<!-- 3 İşler (kahve) -->
+<!-- 3 İşler (kahve): beş tür şeridi -->
 <section id="isler" class="isler" aria-labelledby="isler-baslik">
-  <h2 id="isler-baslik" class="d1 ac">Seçili işler</h2>
-  <div class="vakalar">
-
-    <article class="vaka genis">
-      <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/meister-yatay-poster.webp" data-masa="medya/meister-yatay-masa.mp4" data-tel="medya/meister-yatay-tel.mp4"></video></div>
-      <div class="vaka-metin">
-        <p class="kunye vaka-tur">Etkinlik · gece · #SaveTheLight</p>
-        <h3 class="vaka-ad">The Meister</h3>
-        <p class="vaka-olay">Neon, sahne ve kalabalık: bir gecenin filmi.</p>
-        <p class="kunye once-not">Cold Open adından önce</p>
-      </div>
-    </article>
-
-    <article class="vaka" data-tur="restoran">
+  <div class="isler-ust">
+    <h2 id="isler-baslik" class="d1 ac">Seçili işler</h2>
+    <p class="isler-not">Reklam filminden gayrimenkule, beş türde. Bu işlerin çoğu Cold Open adından önce, kurucumuz Orkun Taşkın'ın kendi imzasıyla yapıldı.</p>
+  </div>
+  <section class="tserit" aria-labelledby="serit-1">
+    <header class="serit-bas"><span class="kunye serit-no">01</span><h3 id="serit-1" class="serit-ad">Reklam filmi ve kreatif</h3></header>
+    <div class="serit-sira" tabindex="0" role="group" aria-label="Reklam filmi ve kreatif: yana kaydırın">
+      <article class="vaka">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/mcrm-dikey-poster.webp" data-src="medya/mcrm-dikey-dongu.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Reklam filmi · yazılım</p>
+          <h4 class="vaka-ad">MCRM</h4>
+          <p class="vaka-olay">Kurumsal hafıza programını sunucu ve hareketli grafikle anlatan iki reklam filmi.</p>
+        </div>
+      </article>
+      <article class="vaka">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/dilkultur-dikey-poster.webp" data-src="medya/dilkultur-dikey-dongu.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Reklam filmi · eğitim</p>
+          <h4 class="vaka-ad">Dil Kültür Koleji</h4>
+          <p class="vaka-olay">Açılış sorusu: “Çocuğunuzun 30 kişilik sınıflarda sadece bir sayı olmasından mı endişeleniyorsunuz?”</p>
+        </div>
+      </article>
+      <article class="vaka">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/duyuru-dikey-poster.webp" data-src="medya/duyuru-dikey-dongu.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Reklam kreatifi · gece etkinliği</p>
+          <h4 class="vaka-ad">Es Cubells</h4>
+          <p class="vaka-olay">Prospa, 20 Aralık: gecenin duyuru filmi.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="tserit" aria-labelledby="serit-2">
+    <header class="serit-bas"><span class="kunye serit-no">02</span><h3 id="serit-2" class="serit-ad">Çekim, içerik, site, baskı</h3></header>
+    <article class="vaka tek">
       <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/db-dikey-poster.webp" data-src="medya/db-dikey-dongu.mp4"></video></div>
       <div class="vaka-metin">
         <p class="kunye vaka-tur">Yeme içme · Ankara</p>
-        <h3 class="vaka-ad">Dough &amp; Beef</h3>
+        <h4 class="vaka-ad">Dough &amp; Beef</h4>
         <p class="vaka-olay">Ekmeğe basılan damgadan siteye.</p>
         <p class="vaka-acik">Mutfakta bir tam gün çektik; içeriği, siteyi ve basılı işleri o günün karelerinden kurduk.</p>
         <p class="kunye vaka-rol">Çekim · içerik · site · baskı</p>
       </div>
     </article>
-
-    <article class="vaka" data-tur="konaklama">
-      <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/ruins-hava-dikey-poster.webp" data-src="medya/ruins-hava-dikey.mp4"></video></div>
-      <div class="vaka-metin">
-        <p class="kunye vaka-tur">Konaklama · Bodrum</p>
-        <h3 class="vaka-ad">Ruins Luxury Resort</h3>
-        <p class="vaka-olay">Uluslararası etkinlik ve mimari atmosfer filmi.</p>
-        <p class="kunye once-not">Cold Open adından önce</p>
-      </div>
-    </article>
-
-    <article class="vaka genis">
-      <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/redbull-yatay-poster.webp" data-masa="medya/redbull-yatay-masa.mp4" data-tel="medya/redbull-yatay-tel.mp4"></video></div>
-      <div class="vaka-metin">
-        <p class="kunye vaka-tur">Marka etkinliği</p>
-        <h3 class="vaka-ad">Red Bull Summer House</h3>
-        <p class="vaka-olay">Yolda, sahilde, gece: etkinlik filmi.</p>
-        <p class="kunye once-not">Cold Open adından önce</p>
-      </div>
-    </article>
-
-    <article class="vaka">
-      <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/danis-dikey-poster.webp" data-src="medya/danis-dikey-dongu.mp4"></video></div>
-      <div class="vaka-metin">
-        <p class="kunye vaka-tur">Gastronomi · Bodrum</p>
-        <h3 class="vaka-ad">Danış Bodrum</h3>
-        <p class="vaka-olay">Mekanın gün boyu ritmini anlatan film.</p>
-        <p class="kunye once-not">Cold Open adından önce</p>
-      </div>
-    </article>
-
-    <article class="vaka" data-tur="emlak">
-      <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/gb-merdiven-dikey-poster.webp" data-src="medya/gb-merdiven-dikey.mp4"></video></div>
-      <div class="vaka-metin">
-        <p class="kunye vaka-tur">Gayrimenkul · Grand Blanco Villaları</p>
-        <h3 class="vaka-ad">Sunset Vision Group</h3>
-        <p class="vaka-olay">Villanın içi, kendi ışığıyla.</p>
-        <p class="vaka-acik">Bir villa projesinin içinde gerçek çekim. Gösterilen her yer var; çizim ya da canlandırma değil.</p>
-        <p class="kunye vaka-rol">Çekim · içerik</p>
-      </div>
-    </article>
-
-    <article class="vaka">
-      <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/es-cubells-dikey-poster.webp" data-src="medya/es-cubells-dikey-dongu.mp4"></video></div>
-      <div class="vaka-metin">
-        <p class="kunye vaka-tur">Gece ve canlı sahne · Nişantaşı</p>
-        <h3 class="vaka-ad">Es Cubells</h3>
-        <p class="vaka-olay">Siyah-beyaz seri ve canlı set prodüksiyonu.</p>
-        <p class="kunye once-not">Cold Open adından önce</p>
-      </div>
-    </article>
-
-    <article class="vaka">
-      <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/bca-dikey-poster.webp" data-src="medya/bca-dikey-dongu.mp4"></video></div>
-      <div class="vaka-metin">
-        <p class="kunye vaka-tur">Mimari</p>
-        <h3 class="vaka-ad">BCA Concept</h3>
-        <p class="vaka-olay">Hava çekimiyle açılan marka ve mağaza filmi.</p>
-        <p class="kunye once-not">Cold Open adından önce</p>
-      </div>
-    </article>
-
+  </section>
+  <section class="tserit" aria-labelledby="serit-3">
+    <header class="serit-bas"><span class="kunye serit-no">03</span><h3 id="serit-3" class="serit-ad">Gayrimenkul</h3></header>
+    <div class="serit-sira" tabindex="0" role="group" aria-label="Gayrimenkul: yana kaydırın">
+      <article class="vaka">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/gb-merdiven-dikey-poster.webp" data-src="medya/gb-merdiven-dikey.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Villa · Sunset Vision Group</p>
+          <h4 class="vaka-ad">Grand Blanco Villaları</h4>
+          <p class="vaka-olay">Villanın içi, kendi ışığıyla. Gösterilen her yer var; çizim ya da canlandırma değil.</p>
+        </div>
+      </article>
+      <article class="vaka yatay">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/vega-yatay-poster.webp" data-masa="medya/vega-yatay-masa.mp4" data-tel="medya/vega-yatay-tel.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Ticari merkez</p>
+          <h4 class="vaka-ad">Vega Cadde</h4>
+          <p class="vaka-olay">Havadan başlayan proje tanıtım filmi.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="tserit" aria-labelledby="serit-4">
+    <header class="serit-bas"><span class="kunye serit-no">04</span><h3 id="serit-4" class="serit-ad">Etkinlik ve canlı set</h3></header>
+    <div class="serit-sira" tabindex="0" role="group" aria-label="Etkinlik ve canlı set: yana kaydırın">
+      <article class="vaka yatay">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/meister-yatay-poster.webp" data-masa="medya/meister-yatay-masa.mp4" data-tel="medya/meister-yatay-tel.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Gece · #SaveTheLight</p>
+          <h4 class="vaka-ad">The Meister</h4>
+          <p class="vaka-olay">Neon, sahne ve kalabalık: bir gecenin filmi.</p>
+        </div>
+      </article>
+      <article class="vaka">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/es-cubells-sb-poster.webp" data-src="medya/es-cubells-sb-dongu.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Gece ve canlı set · Nişantaşı</p>
+          <h4 class="vaka-ad">Es Cubells</h4>
+          <p class="vaka-olay">Siyah-beyaz seri ve canlı set prodüksiyonu.</p>
+          <p class="vaka-bag"><a href="https://www.youtube.com/watch?v=LZHkfNUl6Bs" target="_blank" rel="noopener">Canlı seti YouTube'da izle</a></p>
+        </div>
+      </article>
+      <article class="vaka yatay">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/redbull-yatay-poster.webp" data-masa="medya/redbull-yatay-masa.mp4" data-tel="medya/redbull-yatay-tel.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Marka etkinliği</p>
+          <h4 class="vaka-ad">Red Bull Summer House</h4>
+          <p class="vaka-olay">Yolda, sahilde, gece: etkinlik filmi.</p>
+        </div>
+      </article>
+      <article class="vaka">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/eti-dikey-poster.webp" data-src="medya/eti-dikey-dongu.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Marka etkinliği · kampüs</p>
+          <h4 class="vaka-ad">ETİ</h4>
+          <p class="vaka-olay">Kampüs etkinliğinin 30 saniyelik filmi.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="tserit" aria-labelledby="serit-5">
+    <header class="serit-bas"><span class="kunye serit-no">05</span><h3 id="serit-5" class="serit-ad">Mekan, marka ve kurumsal film</h3></header>
+    <div class="serit-sira" tabindex="0" role="group" aria-label="Mekan, marka ve kurumsal film: yana kaydırın">
+      <article class="vaka">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/ruins-hava-dikey-poster.webp" data-src="medya/ruins-hava-dikey.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Konaklama · Bodrum</p>
+          <h4 class="vaka-ad">Ruins Luxury Resort</h4>
+          <p class="vaka-olay">Havadan kıyı; otelin atmosferi ve etkinliği.</p>
+        </div>
+      </article>
+      <article class="vaka">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/danis-dikey-poster.webp" data-src="medya/danis-dikey-dongu.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Gastronomi · Bodrum</p>
+          <h4 class="vaka-ad">Danış Bodrum</h4>
+          <p class="vaka-olay">Mekanın gün boyu ritmini anlatan film.</p>
+        </div>
+      </article>
+      <article class="vaka yatay">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/oyak-yatay-poster.webp" data-masa="medya/oyak-yatay-masa.mp4" data-tel="medya/oyak-yatay-tel.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Kurumsal film · sanayi</p>
+          <h4 class="vaka-ad">OYAK Çimento</h4>
+          <p class="vaka-olay">Dağdan fabrikaya kurumsal film.</p>
+        </div>
+      </article>
+      <article class="vaka">
+        <div class="vaka-pencere" data-izle><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/bca-dikey-poster.webp" data-src="medya/bca-dikey-dongu.mp4"></video></div>
+        <div class="vaka-metin">
+          <p class="kunye vaka-tur">Marka ve mağaza</p>
+          <h4 class="vaka-ad">BCA Concept</h4>
+          <p class="vaka-olay">Hava çekimiyle açılan marka ve mağaza filmi.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <!-- Kampanya ve saha satırı: kurucu kararı bekleniyor, yayında değil.
+  <p class="kunye vaka-diger">Kampanya ve saha: sokak röportajı serisi, miting dev ekran filmi.</p> -->
+  <div class="markalar">
+    <h3 class="kunye markalar-bas">Çalıştığımız markalar</h3>
+    <ul class="marka-liste"><li>Ruins Luxury Resort</li><li>RE/MAX Enbatı</li><li>Es Cubells</li><li>ETİ</li><li>OYAK Çimento</li><li>Aydın Kardeşler</li><li>Danış Bodrum</li><li>BCA Concept</li><li>Elementa Hotel</li><li>Manzara Hotel</li><li>Cactus Hotels</li><li>Pirates Inn</li><li>Fleur Bay</li><li>Vega Cadde</li><li>Kentincek</li><li>Renewer İnşaat</li><li>MCRM</li><li>Dil Kültür Koleji</li></ul>
   </div>
-  <p class="kunye vaka-diger">Cold Open adından önce, ayrıca: OYAK Çimento · Vega Cadde · ETİ</p>
 </section>
 
 <!-- 4 Yaptığımız altı iş (petrol) -->
