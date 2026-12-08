@@ -444,8 +444,6 @@
         });
       }
     }
-    // neden: vurgu sözcüğü buza döner
-    ScrollTrigger.create({ trigger: '#neden', start: 'top 45%', once: true, onEnter: function () { qs('#neden').classList.add('vurgulu'); } });
     // nasıl: dört çizgi çizilir
     qsa('.adimlar li').forEach(function (li) {
       ScrollTrigger.create({ trigger: li, start: 'top 88%', once: true, onEnter: function () { li.classList.add('gorundu'); } });
