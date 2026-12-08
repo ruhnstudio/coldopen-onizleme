@@ -1,5 +1,6 @@
 /* Cold Open Studio · v5 vaka sayfaları · video politikası */
 (function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var DURDUR = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>';
   var OYNAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
 
