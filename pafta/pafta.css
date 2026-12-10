@@ -157,3 +157,26 @@ html.pafta-kok,.pafta-sayfa{background:var(--kagit)}
   .yz-metin{max-width:none}
   .yz-kenar,.yz-geri{display:none!important}
 }
+
+/* ---------- Pafta bülteni (1210g) ---------- */
+.abone{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--oluk);row-gap:14px;margin-top:clamp(56px,8vw,120px);padding-top:clamp(28px,3.6vw,48px);border-top:1px solid rgba(38,33,29,.3)}
+.abone>.kunye{grid-column:1/4}
+.abone-b{grid-column:4/12;margin:0;font-size:var(--vb);font-weight:600;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+.abone-not{grid-column:4/11;max-width:44ch;line-height:1.45;color:rgba(38,33,29,.86)}
+.abone-form{grid-column:4/11;margin-top:12px;max-width:40em}
+.abone-etiket{display:block;font-family:var(--mono);font-size:var(--m);margin-bottom:8px}
+.abone-satir{display:flex;border-bottom:1px solid var(--kahve)}
+.abone-satir input{flex:1;min-width:0;min-height:52px;border:0;background:transparent;font:inherit;font-size:var(--g);color:var(--kahve);padding:0}
+.abone-satir input:focus-visible{outline:2px solid var(--petrol);outline-offset:4px}
+.abone-satir button{min-height:52px;padding:0 0 0 20px;border:0;background:transparent;font:inherit;font-size:var(--g);font-weight:500;color:var(--petrol);cursor:pointer}
+.abone-satir button:disabled{opacity:.5;cursor:wait}
+.abone-riza{display:flex;gap:12px;align-items:flex-start;margin-top:18px;line-height:1.45;cursor:pointer}
+.abone-riza input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--petrol)}
+.abone-detay{margin-top:12px;font-size:var(--m);font-family:var(--mono)}
+.abone-detay summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--petrol)}
+.abone-detay p{max-width:56ch;line-height:1.5;font-family:inherit}
+.abone-tuzak{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.abone-durum{min-height:1.5em;margin-top:12px}
+.abone-durum.hata{color:#8a2f1f}
+@media (max-width:760px){.abone>.kunye,.abone-b,.abone-not,.abone-form{grid-column:1/-1}}
+.kirilmaz{white-space:nowrap}

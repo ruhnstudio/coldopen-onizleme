@@ -17,8 +17,8 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" href="../../font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Pafta · Cold Open Studio" href="../../pafta/besleme.xml">
-<link rel="stylesheet" href="../../ana.css?v=1210f">
-<link rel="stylesheet" href="../../pafta/pafta.css?v=1210f">
+<link rel="stylesheet" href="../../ana.css?v=1210g">
+<link rel="stylesheet" href="../../pafta/pafta.css?v=1210g">
 </head>
 <body class="pafta-sayfa">
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -76,6 +76,20 @@
 </div>
 </div>
 </article>
+<section class="abone" aria-labelledby="abone-b">
+  <p class="kunye">Pafta bülteni</p>
+  <h2 id="abone-b" class="abone-b">Yeni not çıkınca <span class="kirilmaz">e-postanıza</span> gelsin.</h2>
+  <p class="abone-not">Yalnız yeni bir Pafta notu çıktığında yazarız. Her e-postanın altında tek tıkla ayrılma bağlantısı var.</p>
+  <form class="abone-form" method="post" action="#" data-adres="" target="_blank">
+    <label class="abone-etiket" for="abone-e">E-posta adresiniz</label>
+    <div class="abone-satir"><input id="abone-e" name="eposta" type="email" autocomplete="email" inputmode="email" required spellcheck="false"><button type="submit">Abone ol</button></div>
+    <label class="abone-riza"><input type="checkbox" name="riza" value="1210g" required><span>Adresimin Pafta bülteni için saklanmasına ve bana bülten gönderilmesine izin veriyorum.</span></label>
+    <details class="abone-detay"><summary>Bu adresle ne yapıyoruz?</summary><p>Adresinizi yalnız Pafta bülteni göndermek için saklarız. Kimseyle paylaşmayız, satmayız. Ayrıldığınızda adresiniz listeden silinir. Sorularınız için +90 540 312 06 61.</p></details>
+    <input class="abone-tuzak" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="kaynak" value="">
+    <p class="abone-durum kunye" role="status" aria-live="polite"></p>
+  </form>
+</section>
 <nav class="yz-sonraki" aria-label="Diğer yazılar">
   <a class="yz-sn" href="../insan-yapimi-etiketinin-alti/"><span class="kunye">Sıradaki · 04 · marka ve güven</span><span class="yz-sn-bas">İnsan yapımı yazıyorsa altında ne yazmalı: dört maddelik kontrol</span><span class="yz-sn-ok" aria-hidden="true">→</span></a>
   <p class="yz-sn-alt"><a class="eylem" href="../">Bütün yazılar →</a><a class="eylem" href="../../kaynaklar/">Kaynaklar rafı →</a><a class="eylem" href="https://wa.me/905403120661" rel="noopener">WhatsApp'tan yazın →</a></p>
@@ -96,6 +110,7 @@
   </div>
   <img class="kapanis-yazi" src="../../logo/co-yazi-kahve-v1.svg" alt="Cold Open" width="981" height="186" loading="lazy">
 </footer>
-<script src="../pafta.js?v=1210f" defer></script>
+<script src="../pafta.js?v=1210g" defer></script>
+<script src="../abone.js?v=1210g" defer></script>
 </body>
 </html>
