@@ -2,24 +2,54 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bu sahne kurguda kesildi · Cold Open Studio</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#26211D">
+<!-- Bu sayfa her derinlikteki bulunamayan adreste sunulur; bu yüzden bütün yollar kökten başlar. -->
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <style>
-@font-face{font-family:"Geist";src:url("font/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url("font/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
-html,body{height:100%;margin:0}
-body{background:#1B1714;color:#E8E6DF;font-family:"Geist",system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,4vw,56px)}
-svg{width:56px;height:56px;fill:#BFE8EE}
+@font-face{font-family:"Geist";src:url("/font/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/font/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+html{background:#26211D}
+body{min-height:100svh;background:#26211D;color:#E8E6DF;font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;--kenar:clamp(20px,4vw,72px)}
+a{color:inherit}
+:focus-visible{outline:2px solid #BFE8EE;outline-offset:3px}
+main:focus{outline:none}
+.atla{position:fixed;left:var(--kenar);top:-80px;z-index:100;background:#BFE8EE;color:#26211D;padding:12px 18px;border-radius:2px;text-decoration:none;font-family:"Geist Mono",monospace;font-size:14px;transition:top .2s}
+.atla:focus{top:12px}
+/* üst şerit: alt sayfalarla aynı düzen */
+.ust{display:flex;justify-content:space-between;align-items:center;padding:12px var(--kenar)}
+.ust-isaret{min-height:44px;min-width:44px;display:flex;align-items:center;text-decoration:none}
+.ust-isaret img{display:block;height:20px;width:auto}
+.ust-menu{display:flex;gap:clamp(4px,1.5vw,28px);font-family:"Geist Mono",ui-monospace,monospace;font-size:clamp(13px,.76rem + .1vw,15px)}
+.ust-menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none}
+.ust-menu a:hover{text-decoration:underline;text-underline-offset:5px}
+.ust-yazin{border:1px solid currentColor;border-radius:999px;padding:0 16px!important}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,8vw,120px) var(--kenar)}
+.isaret{width:56px;height:56px;fill:#BFE8EE}
 h1{font-size:clamp(40px,1.225rem + 5.23vw,120px);font-weight:600;line-height:.95;letter-spacing:-.05em;margin:32px 0 0;max-width:14ch}
-p{font-family:"Geist Mono",monospace;font-size:14px;margin:28px 0 0;color:rgba(232,230,223,.6)}
-a{color:#E8E6DF;border-bottom:1px solid #BFE8EE;text-decoration:none}
+.don{font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;margin:28px 0 0}
+.don a{color:#E8E6DF;text-decoration:underline;text-decoration-color:#BFE8EE;text-underline-offset:6px;display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:899px){.ust{padding:8px var(--kenar)}.ust-menu{gap:0;white-space:nowrap}.ust-menu a:not(.ust-yazin){padding:0 8px}}
 </style>
 </head>
 <body>
-<svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M42.262 -90.631A100 100 0 1 0 90.631 -42.262L56.191 -26.202A62 62 0 1 1 26.202 -56.191Z"/></svg>
-<h1>Bu sahne kurguda kesildi.</h1>
-<p><a href="./">Baştan izleyin</a></p>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust" aria-label="Üst şerit">
+  <a class="ust-isaret" href="/" aria-label="Cold Open Studio, ana sayfa"><img src="/logo/co-yazi-kagit-v1.svg" alt="Cold Open" width="107" height="20"></a>
+  <nav class="ust-menu" aria-label="Ana menü">
+    <a href="/isler/">İşler</a>
+    <a href="/pafta/">Pafta</a>
+    <a class="ust-yazin" href="/#yazin">İletişim</a>
+  </nav>
+</header>
+<main id="icerik" tabindex="-1">
+  <svg class="isaret" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M42.262 -90.631A100 100 0 1 0 90.631 -42.262L56.191 -26.202A62 62 0 1 1 26.202 -56.191Z"/></svg>
+  <h1>Bu sahne kurguda kesildi.</h1>
+  <p class="don"><a href="/">Baştan izleyin</a></p>
+</main>
 </body>
 </html>

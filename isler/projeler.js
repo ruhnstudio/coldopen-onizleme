@@ -24,6 +24,8 @@
   var elle = false;
   var uzerinde = null, bekleme = null, merkez = null, bekliyor = false;
   var dugme = document.querySelector('.durdur');
+  var DURDUR = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>';
+  var OYNAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
 
   function kaynak(v) {
     return v.getAttribute(tel.matches && v.dataset.tel ? 'data-tel' : (v.dataset.masa ? 'data-masa' : 'data-src'));
@@ -99,6 +101,7 @@
         elle = !elle;
         dugme.setAttribute('aria-pressed', elle ? 'true' : 'false');
         dugme.setAttribute('aria-label', elle ? 'Videoları oynat' : 'Videoları durdur');
+        dugme.innerHTML = elle ? OYNAT : DURDUR;
         guncelle();
       });
     }

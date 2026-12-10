@@ -1,0 +1,25 @@
+/* Cold Open Studio · v7 · Kaynaklar rafı (projeler.css üstüne; aynı yazı tipleri ve renkler) */
+.raf-not{max-width:62ch;color:var(--gri)}
+.grup{padding:clamp(48px,7vw,104px) var(--kenar);border-top:1px solid rgba(232,230,223,.18)}
+.grup:nth-of-type(even){background:var(--kahve2)}
+.grup-bas{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--oluk);row-gap:12px;margin-bottom:clamp(28px,4vw,56px)}
+.grup-ad{grid-column:1/9;font-size:var(--d2);font-weight:500;line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.grup-not{grid-column:1/9;max-width:60ch;color:var(--gri)}
+.sat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--oluk);row-gap:14px;padding:clamp(22px,2.6vw,36px) 0;border-top:1px solid rgba(232,230,223,.28)}
+.sat:last-child{border-bottom:1px solid rgba(232,230,223,.28)}
+.sat-konu{grid-column:1/5;display:grid;gap:8px;align-content:start}
+.sat-ad{font-size:clamp(20px,1rem + .6vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.sat-bag{display:flex;flex-wrap:wrap;gap:0 18px}
+.sat-bag a{display:inline-flex;align-items:center;min-height:44px;color:var(--buz);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.sat-bag a:hover{text-decoration-thickness:2px}
+.sat-olc{grid-column:5/9}
+.sat-bul{grid-column:9/13}
+.et{margin-bottom:6px}
+.sat p:not(.et){max-width:46ch}
+.sat-bul p:not(.et){color:rgba(232,230,223,.82)}
+.alt .sat-yok{display:none}
+@media (max-width:899px){
+  .grup-ad,.grup-not{grid-column:1/-1}
+  .sat-konu,.sat-olc,.sat-bul{grid-column:1/-1}
+  .sat p:not(.et){max-width:none}
+}

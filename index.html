@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cold Open Studio · film, kimlik ve web</title>
-<meta name="description" content="Çekim, içerik, kurgu, reklam yönetimi, web sitesi ve marka kimliği. Cold Open Studio; kreatif direktör Orkun Taşkın.">
+<title>Cold Open Studio · film, web, kimlik ve yayın</title>
+<meta name="description" content="Çekim, içerik, kurgu, reklam yönetimi, web sitesi ve marka kimliği. Cold Open Studio, Ankara.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1B1714">
-<meta property="og:title" content="Cold Open Studio · film, kimlik ve web">
-<meta property="og:description" content="Çekim, içerik, kurgu, reklam, web ve marka kimliği. Film, kimlik ve web stüdyosu.">
+<meta name="theme-color" content="#26211D">
+<meta property="og:title" content="Cold Open Studio · film, web, kimlik ve yayın">
+<meta property="og:description" content="Çekim, içerik, kurgu, reklam, web ve marka kimliği.">
 <meta property="og:image" content="og.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
@@ -17,35 +17,34 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="medya/es-cubells/ec-canli-set-poster.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="site.css?v=1208b">
-<noscript><style>video[data-poster]{background-position:center;background-size:cover;background-repeat:no-repeat}video[data-poster="medya/sahne-restoran-poster.webp"]{background-image:url(medya/sahne-restoran-poster.webp)}video[data-poster="medya/sahne-konaklama-poster.webp"]{background-image:url(medya/sahne-konaklama-poster.webp)}video[data-poster="medya/sahne-emlak-poster.webp"]{background-image:url(medya/sahne-emlak-poster.webp)}video[data-poster="medya/kanit-cekim-poster.webp"]{background-image:url(medya/kanit-cekim-poster.webp)}video[data-poster="medya/duyuru-dikey-poster.webp"]{background-image:url(medya/duyuru-dikey-poster.webp)}video[data-poster="medya/uzman/uzman-duvar-poster.webp"]{background-image:url(medya/uzman/uzman-duvar-poster.webp)}video[data-poster="isler/ssc-kimlik/g/ssc-09-krizalit-hareketli-poster.webp"]{background-image:url(isler/ssc-kimlik/g/ssc-09-krizalit-hareketli-poster.webp)}video[data-poster="medya/es-cubells/ec-canli-set-poster.webp"]{background-image:url(medya/es-cubells/ec-canli-set-poster.webp)}video[data-poster="medya/db-dikey-poster.webp"]{background-image:url(medya/db-dikey-poster.webp)}</style></noscript>
-<script>document.documentElement.classList.replace('nojs','js')</script>
+<link rel="preload" href="medya/sahne-restoran-poster.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="ana.css?v=1210f">
+<script>document.documentElement.classList.replace('nojs','js');setTimeout(function(){document.documentElement.classList.add('acildi')},9000)</script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="site.js?v=1208b" defer></script>
+<script src="ana.js?v=1210f" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cold Open Studio","description":"Film, kimlik ve web stüdyosu.","telephone":"+905403120661","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"sameAs":["https://www.instagram.com/coldopen_studio/"],"knowsAbout":["Çekim","İçerik","Kurgu","Reklam yönetimi","Web sitesi","Marka kimliği","Yapay zeka filmi"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cold Open Studio","description":"Film, web, kimlik ve yayın.","telephone":"+905403120661","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"sameAs":["https://www.instagram.com/coldopen.tr/"],"knowsAbout":["Çekim","İçerik","Kurgu","Reklam yönetimi","Web sitesi","Marka kimliği","Yapay zeka filmi"]}
 </script>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 
-<!-- Üst şerit: masaüstünde beş, telefonda iki bağlantı -->
-<header class="ust" aria-label="Üst şerit">
+<header class="ust ust-ana" aria-label="Üst şerit">
+  <button class="durdur" type="button" aria-label="Videoları durdur" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dr-dur" d="M8.5 6v12M15.5 6v12"/><path class="dr-oyna" d="M8.5 5.5 18.5 12l-10 6.5z"/></svg></button>
   <a class="ust-isaret" href="#acilis" aria-label="Cold Open Studio, başa dön">
     <svg class="ust-yazi" viewBox="-4 -144 981 186" aria-hidden="true"><use href="#yazi-harf"/><use href="#yazi-c"/></svg>
   </a>
+  <a class="perde-halka" href="#film"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="ph-iz" r="40" pathLength="360" transform="rotate(-25)"/><circle class="ph-yay" r="40" pathLength="360" transform="rotate(-25)"/></svg><span class="ph-ad"></span></a>
   <nav class="ust-menu" aria-label="Ana menü">
+    <a href="isler/">İşler</a>
+    <a href="pafta/">Pafta</a>
     <a class="ust-mas" href="#hizmetler">Hizmetler</a>
-    <a class="ust-mas" href="#nasil">Nasıl çalışıyoruz</a>
-    <a href="isler/">Projeler</a>
-    <a class="ust-mas" href="#studyo">Stüdyo</a>
     <a class="ust-yazin" href="#yazin">İletişim</a>
   </nav>
 </header>
 
-<!-- Logo parçaları: bir kez tanımlanır (logo_paket_v1 yazı dosyasındaki çizim), yeniden dizilmez -->
+<!-- Logo parçaları: logo_paket_v1 yazı dosyasındaki çizim, yeniden dizilmez -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <g id="yazi-c"><g transform="translate(76 -70) scale(0.7)"><path d="M81.915 -57.358A100 100 0 1 0 98.163 19.081L60.861 11.83A62 62 0 1 1 50.787 -35.562Z"/></g></g>
@@ -55,143 +54,228 @@
 
 <main id="icerik" tabindex="-1">
 
-<!-- 1 Açılış: daire pencerede dönen sahneler, halka daireyi sarar -->
-<section id="acilis" class="s1" aria-labelledby="soru" data-ust="transparent">
-  <div class="s1-metin">
-    <h1 id="soru" class="s1-soru" data-yuksel>Film, kimlik ve web stüdyosu.</h1>
-    <p class="s1-alt">Çekimden reklama, siteden kimliğe.</p>
-  </div>
-  <div class="s1-sahne">
-    <div class="s1-pencere">
-      <div class="katman on" data-sahne="0"><video aria-hidden="true" muted loop playsinline preload="none" poster="medya/es-cubells/ec-canli-set-poster.webp" data-masa="medya/es-cubells/ec-canli-set-dongu.mp4" data-tel="medya/es-cubells/ec-canli-set-tel.mp4"></video></div>
-      <div class="katman" data-sahne="1"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/sahne-restoran-poster.webp" data-masa="medya/sahne-restoran-masa.mp4" data-tel="medya/sahne-restoran-tel.mp4"></video></div>
-      <div class="katman" data-sahne="2"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/sahne-konaklama-poster.webp" data-masa="medya/sahne-konaklama-masa.mp4" data-tel="medya/sahne-konaklama-tel.mp4"></video></div>
-      <div class="katman" data-sahne="3"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/sahne-emlak-poster.webp" data-masa="medya/sahne-emlak-masa.mp4" data-tel="medya/sahne-emlak-tel.mp4"></video></div>
+<!-- Açılış: açık halka mercek. Film kahve yüzeyin altında; mercek imleci izler, kaydırınca perde açılır -->
+<section id="acilis" class="acilis" aria-labelledby="soru" data-ust="transparent">
+  <div class="ac-sahne">
+    <div class="film" aria-hidden="true">
+      <div class="film-kol">
+        <video muted loop playsinline preload="none" data-poster="medya/sahne-emlak-poster.webp" data-masa="medya/sahne-emlak-masa.mp4" data-tel="medya/sahne-emlak-tel.mp4"></video><noscript><img class="nojs-poster" src="medya/sahne-emlak-poster.webp" alt="" loading="lazy"></noscript>
+        <p class="kunye film-ad">Grand Blanco Villaları</p>
+      </div>
+      <div class="film-kol">
+        <video muted loop playsinline preload="none" data-poster="medya/sahne-konaklama-poster.webp" data-masa="medya/sahne-konaklama-masa.mp4" data-tel="medya/sahne-konaklama-tel.mp4"></video><noscript><img class="nojs-poster" src="medya/sahne-konaklama-poster.webp" alt="" loading="lazy"></noscript>
+        <p class="kunye film-ad">Ruins Luxury Resort</p>
+      </div>
+      <div class="film-kol on">
+        <video muted loop playsinline preload="none" poster="medya/sahne-restoran-poster.webp" data-masa="medya/sahne-restoran-masa.mp4" data-tel="medya/sahne-restoran-tel.mp4"></video>
+        <p class="kunye film-ad">Dough &amp; Beef</p>
+      </div>
     </div>
-    <svg class="s1-halka" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" transform="rotate(-25)"/></svg>
+    <svg class="mercek" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="50" pathLength="360"/></svg>
+    <div class="ac-metin">
+      <h1 id="soru" class="ac-soru" data-yuksel>Film, web,<br> kimlik ve<br class="ac-kir"> <span class="cizili">yayın.<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span></h1>
+    </div>
+    <p class="not ac-not" aria-hidden="true"><span class="not-ince">imleci gezdirin</span><span class="not-dokun">kaydırın</span></p>
+    <svg class="el ac-ok" viewBox="0 0 64 70" aria-hidden="true"><path pathLength="1" d="M50 4C56 28 44 48 14 62"/><path pathLength="1" d="M30 46 13 62 36 68"/></svg>
+    <div class="ac-alt">
+      <p class="kunye">Kreatif stüdyo · Ankara</p>
+      <p class="kunye ac-kaydir">Kaydırın, perde açılır</p>
+    </div>
   </div>
 </section>
 
-<!-- 2 Ne yapıyoruz: manifesto, kağıt plaka, kelime kelime yanar -->
-<section id="ne" class="plaka manifesto" aria-label="Ne yapıyoruz" data-ust="#E8E6DF" data-acik="1" style="--zem:#E8E6DF;--onceki:#1B1714">
-  <div class="zemin" aria-hidden="true"></div><svg class="zemin-halka" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49.5"/></svg>
+<!-- Ne yapıyoruz -->
+<section id="ne" class="manifesto" aria-label="Ne yapıyoruz" data-ust="#26211D">
   <p class="kunye etiket">Ne yapıyoruz</p>
-  <div class="mf" data-kelime>
-    <p class="mf-s"><span class="cip" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="medya/cip-cekim.webp" data-src="medya/kanit-cekim.mp4"></video></span> Çekeriz, <span class="cip" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="medya/cip-kurgu.webp" data-src="medya/uzman/uzman-duvar-dongu.mp4"></video></span> kurgularız, yayına hazırlarız.</p>
+  <div class="mf">
+    <p class="mf-s"><span class="cip" aria-hidden="true"><img src="medya/cip-cekim.webp" alt="" width="320" height="184" loading="lazy" decoding="async"></span> Çekeriz, <span class="cip" aria-hidden="true"><img src="medya/cip-kurgu.webp" alt="" width="320" height="184" loading="lazy" decoding="async"></span> kurgularız, yayına hazırlarız.</p>
     <p class="mf-s"><span class="cip" aria-hidden="true"><img src="medya/cip-web.webp" alt="" width="320" height="184" loading="lazy" decoding="async"></span> Siteyi yapar, <span class="cip" aria-hidden="true"><img src="medya/cip-kimlik.webp" alt="" width="320" height="184" loading="lazy" decoding="async"></span> kimlik kılavuzunu hazırlar, reklamı kurarız.</p>
     <p class="mf-s">Mekan, ürün ve insan gerçek karede kalır.</p>
+    <p class="mf-s">Öğrendiğimizi Pafta'da yazarız.</p>
   </div>
 </section>
 
-<!-- 4 Hizmetler: yedi satır, sticky pencere, halka maskesiyle değişen görsel -->
-<section id="hizmetler" class="plaka hizmetler" aria-labelledby="hizmet-baslik" data-ust="#256560" style="--zem:#256560;--onceki:#E8E6DF">
-  <div class="zemin" aria-hidden="true"></div><svg class="zemin-halka" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49.5"/></svg>
-  <div class="h-sol">
-    <h2 id="hizmet-baslik" class="hizmet-bas d2" data-yuksel>Yaptığımız yedi iş.</h2>
-    <ul class="hizmet-liste">
-      <li class="hizmet on">
-        <p class="kunye hizmet-no">01</p>
-        <h3>Çekim</h3>
-        <p class="hizmet-satir">Otel, villa, mutfak ya da sahne: yerinde, gerekirse havadan.</p>
-        <ul class="etiketler" aria-label="Teslim"><li>Film</li><li>Fotoğraf</li><li>Havadan</li></ul>
-      </li>
-      <li class="hizmet">
-        <p class="kunye hizmet-no">02</p>
-        <h3>İçerik</h3>
-        <p class="hizmet-satir">Konuşan kafa Reels'lerinden etkinlik filmlerine, düzenli sosyal medya içeriği.</p>
-        <ul class="etiketler" aria-label="Teslim"><li>Reels</li><li>Gönderi</li><li>Story</li></ul>
-      </li>
-      <li class="hizmet">
-        <p class="kunye hizmet-no">03</p>
-        <h3>Kurgu ve edit</h3>
-        <p class="hizmet-satir">Çektiğiniz görüntüyü keser, altyazılar, sesini ve rengini dengeleriz.</p>
-        <ul class="etiketler" aria-label="Teslim"><li>Dikey ve yatay</li><li>Altyazılı</li><li>Reklam sürümü</li></ul>
-      </li>
-      <li class="hizmet">
-        <p class="kunye hizmet-no">04</p>
-        <h3>Reklam yönetimi</h3>
-        <p class="hizmet-satir">Instagram ve Facebook reklamını kurarız; çıkan sayıyı olduğu gibi raporlarız.</p>
-        <ul class="etiketler" aria-label="Teslim"><li>Kurulum</li><li>Rapor</li><li>Bütçe sizde</li></ul>
-      </li>
-      <li class="hizmet">
-        <p class="kunye hizmet-no">05</p>
-        <h3>Web sitesi</h3>
-        <p class="hizmet-satir">Önce telefon için tasarlanır; alan adı sizin adınıza alınır.</p>
-        <ul class="etiketler" aria-label="Teslim"><li>Telefon ve masaüstü</li><li>Hız ölçümü</li><li>Alan adı</li></ul>
-      </li>
-      <li class="hizmet">
-        <p class="kunye hizmet-no">06</p>
-        <h3>Marka kimliği</h3>
-        <p class="hizmet-satir">Logo, renk, yazı düzeni ve nerede nasıl kullanılacağını gösteren kılavuz.</p>
-        <ul class="etiketler" aria-label="Teslim"><li>Logo</li><li>Kılavuz</li><li>Şablon</li></ul>
-      </li>
-      <li class="hizmet">
-        <p class="kunye hizmet-no">07</p>
-        <h3>Yapay zeka filmi</h3>
-        <p class="hizmet-satir">Çekilemeyen sahne için, gerçek kareden. Hangi sahnenin üretildiği teslimde yazılır.</p>
-        <ul class="etiketler" aria-label="Teslim"><li>Tanıtım filmi</li><li>Kısa dizi</li><li>Üretim notu</li></ul>
-      </li>
-    </ul>
-  </div>
-  <div class="h-sag">
-    <div class="h-pencere">
-      <figure class="kanit on" data-i="0">
-        <video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/kanit-cekim-poster.webp" data-src="medya/kanit-cekim.mp4"></video>
-        <figcaption class="kunye">Dough &amp; Beef · mutfak çekimi</figcaption>
-      </figure>
-      <figure class="kanit" data-i="1">
-        <img src="medya/icerik-db-gonderi.webp" alt="Dough &amp; Beef için hazırladığımız site duyurusu gönderisi: pizza ve telefonda site" width="720" height="900" loading="lazy" decoding="async">
-        <figcaption class="kunye">Dough &amp; Beef · site duyurusu</figcaption>
-      </figure>
-      <figure class="kanit" data-i="2">
-        <video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/uzman/uzman-duvar-poster.webp" data-src="medya/uzman/uzman-duvar-dongu.mp4"></video>
-        <figcaption class="kunye">Sunset Social Club · hoca Reels'leri</figcaption>
-      </figure>
-      <figure class="kanit" data-i="3">
-        <video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/duyuru-dikey-poster.webp" data-src="medya/duyuru-dikey-dongu.mp4"></video>
-        <figcaption class="kunye">Es Cubells · duyuru filmi</figcaption>
-      </figure>
-      <figure class="kanit kanit-web" data-i="4">
-        <img class="web-masa" src="medya/web-db-masaustu.webp" alt="Dough &amp; Beef sitesinin masaüstü ilk ekranı" width="1440" height="900" loading="lazy" decoding="async">
-        <img class="web-tel" src="medya/web-db-telefon.webp" alt="Dough &amp; Beef sitesinin telefon ilk ekranı" width="390" height="844" loading="lazy" decoding="async">
-        <figcaption class="kunye">Dough &amp; Beef · web sitesi</figcaption>
-      </figure>
-      <figure class="kanit kanit-kimlik" data-i="5">
-        <img src="isler/ssc-kimlik/g/ssc-01-kasim-kapak.webp" alt="Sunset Social Club Kasım atölye takvimi kapağı: terracotta zemin, kağıt kesimi sonbahar sahnesi" width="1080" height="1350" loading="lazy" decoding="async">
-        <img src="isler/ssc-kimlik/g/ssc-02-hafta-bileti.webp" alt="Sunset Social Club hafta bileti şablonu" width="1080" height="1350" loading="lazy" decoding="async">
-        <img src="isler/ssc-kimlik/g/ssc-04-kapi-karti.webp" alt="Sunset Social Club kapı kartı" width="1080" height="1350" loading="lazy" decoding="async">
-        <figcaption class="kunye">Sunset Social Club · takvim, bilet, kapı kartı</figcaption>
-      </figure>
-      <figure class="kanit" data-i="6">
-        <video aria-hidden="true" muted loop playsinline preload="none" data-poster="isler/ssc-kimlik/g/ssc-09-krizalit-hareketli-poster.webp" data-src="isler/ssc-kimlik/g/ssc-09-krizalit-hareketli.mp4"></video>
-        <figcaption class="kunye">Sunset Social Club · Krizalit<br>Yapay zeka ile üretildi</figcaption>
-      </figure>
+<div class="perdeler">
+
+<!-- Perde 1 Film: aynı üç kare iki sırayla dizilir; kaydırınca 1 ile 3 yer değiştirir -->
+<section id="film" class="perde pfilm" aria-labelledby="film-baslik" data-ust="#26211D">
+  <header class="perde-bas">
+    <p class="kunye perde-no"><span>Perde 1 / 4</span><span class="perde-cizgi" aria-hidden="true"></span></p>
+    <h2 id="film-baslik" class="d0" data-yuksel>Film.</h2>
+    <p class="perde-iddia">Aynı üç kare, iki ayrı gece.</p>
+  </header>
+  <div class="sira">
+    <div class="sira-sahne">
+      <div class="sira-ust">
+        <p class="kunye sira-kunye">Es Cubells · etkinlik çekimi · üç kare</p>
+        <button class="sira-cevir" type="button" aria-describedby="sira-ipucu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg>Sırayı çevir</button>
+      </div>
+      <ol class="sira-kareler">
+        <li class="sira-k"><img src="medya/es-cubells/ec-09-mekan-genis.webp" alt="Geniş plan: kırmızı ışıkta dolu mekan" width="1600" height="1067" loading="lazy" decoding="async"><span class="kunye sira-et"><b>1</b>mekan</span></li>
+        <li class="sira-k"><img src="medya/es-cubells/ec-08-sahne-isigi-eller.webp" alt="Yakın plan: mikserin üstünde iki el" width="1600" height="1067" loading="lazy" decoding="async"><span class="kunye sira-et"><b>2</b>el</span></li>
+        <li class="sira-k"><img src="medya/es-cubells/ec-11-gece-eller-havada.webp" alt="Kalabalık: eller havada" width="1600" height="1067" loading="lazy" decoding="async"><span class="kunye sira-et"><b>3</b>kalabalık</span></li>
+      </ol>
+      <p id="sira-ipucu" hidden>Kareleri ok tuşlarıyla ya da sürükleyerek yeniden sıralayabilirsiniz.</p>
+      <p class="gorunmez sira-duyuru" aria-live="polite"></p>
+      <div class="sira-sozler">
+        <p class="sira-s sira-s1"><span class="kunye">1 · 2 · 3</span>Gece yükseliyor.</p>
+        <p class="sira-s sira-s2"><span class="kunye">3 · 2 · 1</span>Gece iniyor.</p>
+      </div>
+      <p class="sira-son"><span>Kareler aynı. Değişen yalnız <span class="cizili">sıra.<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span></span> <a class="eylem" href="pafta/plan-sirasi-anlam-kurar/">Pafta 03: plan sırası →</a></p>
     </div>
   </div>
 </section>
 
-<!-- Uzaktan çalışma: iki kapı, hizmetlerin petrol plakasında sürer -->
-<section id="uzaktan" class="uzaktan" aria-labelledby="uzak-baslik" data-ust="#256560">
-  <p id="uzak-baslik" class="kunye etiket">Uzaktan çalışma</p>
-  <div class="kapilar">
+<!-- Perde 2 Web: bu sayfa, ziyaretçinin cihazında ölçülür -->
+<section id="web" class="perde olcum" aria-labelledby="olcum-baslik" data-ust="#1B1714">
+  <header class="perde-bas">
+    <p class="kunye perde-no"><span>Perde 2 / 4</span><span class="perde-cizgi" aria-hidden="true"></span></p>
+    <h2 id="olcum-baslik" class="d0" data-yuksel>Web.</h2>
+    <p class="perde-iddia">Bu site de bizim işimiz.</p>
+  </header>
+  <div class="ol-sol">
+    <p class="ol-satir">Aşağıdaki sayılar hazır yazılmadı. Sayfa açılırken sizin cihazınızda ölçüldü.</p>
+    <ul class="kunye ol-olgu">
+      <li>Düz HTML, CSS ve JavaScript; hazır tema yok.</li>
+      <li>Hareket azaltma ayarı açıksa sayfa sakin açılır.</li>
+      <li>JavaScript kapalıyken de okunur.</li>
+    </ul>
+    <p class="ol-eylem"><a class="dugme" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20Markam%C4%B1z%20i%C3%A7in%20web%20sitesi%20d%C3%BC%C5%9F%C3%BCn%C3%BCyoruz%3B%20i%C5%9Fimizi%20ve%20%C5%9Fimdiki%20sitemizi%20anlatmak%20istiyorum." rel="noopener">Sitenizi konuşalım</a></p>
+  </div>
+  <div class="ol-sag">
+    <dl class="ol-liste" aria-live="off">
+      <div class="ol-kalem"><dt class="kunye">İlk ekranın çizilmesi</dt><dd><span class="ol-sayi" data-olc="lcp">·</span><span class="ol-birim" data-birim="lcp"></span></dd></div>
+      <div class="ol-kalem"><dt class="kunye">İlk ekran için indirilen</dt><dd><span class="ol-sayi" data-olc="kb">·</span><span class="ol-birim" data-birim="kb"></span></dd></div>
+      <div class="ol-kalem"><dt class="kunye">İlk ekrandaki istek</dt><dd><span class="ol-sayi" data-olc="istek">·</span><span class="ol-birim" data-birim="istek"></span></dd></div>
+      <div class="ol-kalem"><dt class="kunye">Yerleşim kayması</dt><dd><span class="ol-sayi" data-olc="cls">·</span><span class="ol-birim" data-birim="cls"></span></dd></div>
+    </dl>
+    <p class="not ol-not">ölçüm: bu cihaz, şimdi</p>
+    <svg class="el ol-ayrac" viewBox="0 0 40 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 6C12 8 16 60 17 120S6 148 5 150s13 2 12 32 0 104 14 112"/></svg>
+    <noscript><p class="kunye">Ölçüm için JavaScript gerekir.</p></noscript>
+  </div>
+  <figure class="ol-is">
+    <div class="ol-is-masa"><img src="medya/web-db-masaustu.webp" alt="Dough &amp; Beef sitesinin masaüstü ilk ekranı: turuncu zeminde pizza ve burger" width="1440" height="900" loading="lazy" decoding="async"></div>
+    <div class="ol-is-tel"><img src="medya/web-db-telefon.webp" alt="Dough &amp; Beef sitesinin telefon ilk ekranı" width="390" height="844" loading="lazy" decoding="async"></div>
+    <figcaption class="kunye">Dough &amp; Beef · web sitesi · masaüstü ve telefon ilk ekranı</figcaption>
+  </figure>
+</section>
+
+<!-- Perde 3 Kimlik: yatay seri -->
+<section id="kimlik" class="perde pkimlik" aria-labelledby="seri-baslik" data-ust="#26211D">
+  <header class="perde-bas">
+    <p class="kunye perde-no"><span>Perde 3 / 4</span><span class="perde-cizgi" aria-hidden="true"></span></p>
+    <h2 id="seri-baslik" class="d0" data-yuksel>Kimlik.</h2>
+    <p class="perde-iddia">Her yüzeyde aynı işaret.</p>
+  </header>
+  <div class="seri">
+  <div class="seri-yol">
+    <div class="seri-ust">
+      <p class="seri-satir">Kendi kimliğimizi de aynı kılavuzla kurduk. Nesneler makettir; sahneler yapay zeka ile üretildi, logo kodla basıldı.</p>
+    </div>
+    <ul class="seri-serit">
+      <li class="yatay"><img src="medya/kimlik/k-01-sapka.webp" alt="Maket: set kasasının üstünde, önünde açık halka işareti olan kahve şapka" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · şapka</span></li>
+      <li><img src="medya/kimlik/k-02-kibrit.webp" alt="Maket: üstünde Cold Open Studio yazan kibrit kutusu" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · kibrit</span></li>
+      <li class="yatay"><img src="medya/kimlik/k-03-set-masasi.webp" alt="Maket: set masasında etiketli ekipman kasası ve objektif" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · ekipman etiketi</span></li>
+      <li><img src="medya/kimlik/k-04-ayakli-tabela.webp" alt="Maket: stüdyo girişinde ayaklı tabela" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · ayaklı tabela</span></li>
+      <li class="yatay"><img src="medya/kimlik/k-05-buz-kutusu.webp" alt="Maket: sette, üstünde Cold Open Studio yazan buz kutusu" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · buz kutusu</span></li>
+      <li><img src="medya/kimlik/k-06-telefon.webp" alt="Maket: masada, açılış ekranında işaret olan telefon" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · açılış ekranı</span></li>
+      <li class="yatay"><img src="medya/kimlik/k-07-isikli-kutu.webp" alt="Maket: kapı üstünde ışıklı kutu tabela" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · ışıklı kutu</span></li>
+      <li><img src="medya/kimlik/k-08-sandalye.webp" alt="Maket: sırtında Cold Open yazan set sandalyesi" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · set sandalyesi</span></li>
+      <li class="yatay"><img src="medya/kimlik/k-09-kurgu-masasi.webp" alt="Maket: kurgu masasında, kapağında işaret çıkartması olan dizüstü" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · çıkartma</span></li>
+      <li><img src="medya/kimlik/k-10-canta.webp" alt="Maket: askıda, üstünde Cold Open yazan bez çanta" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · bez çanta</span></li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<!-- Perde 4 Yayın: Pafta, stüdyonun yayını (kağıt) -->
+<section id="pafta" class="perde plaka pafta" aria-labelledby="pafta-baslik" data-ust="#E8E6DF" data-acik="1" style="--zem:#E8E6DF;--onceki:#26211D">
+  <div class="zemin" aria-hidden="true"></div><svg class="zemin-halka" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49.5" pathLength="360" transform="rotate(-25)"/></svg>
+  <header class="perde-bas">
+    <p class="kunye perde-no"><span>Perde 4 / 4</span><span class="perde-cizgi" aria-hidden="true"></span></p>
+    <h2 id="pafta-baslik" class="d0" data-yuksel>Yayın.</h2>
+    <p class="perde-iddia">Pafta, stüdyonun yayını: pazarlama, markalaşma, sinema ve yapay zeka üzerine kaynaklı notlar.</p>
+  </header>
+  <ol class="pf-liste">
+    <li><a class="pf-yazi" href="pafta/yz-gorseli-neden-ayni/"><span class="kunye pf-no">01</span><span class="pf-bas" style="view-transition-name:pf-01">YZ görseli neden hep aynı görünüyor<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span><span class="kunye pf-kat">zanaat</span><span class="pf-ok" aria-hidden="true">→</span></a></li>
+    <li><a class="pf-yazi" href="pafta/sekiz-saniye-efsanesi/"><span class="kunye pf-no">02</span><span class="pf-bas" style="view-transition-name:pf-02">“Sekiz saniyelik dikkat süresi” nereden çıktı<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span><span class="kunye pf-kat">dikkat ve nöropazarlama</span><span class="pf-ok" aria-hidden="true">→</span></a></li>
+    <li><a class="pf-yazi" href="pafta/plan-sirasi-anlam-kurar/"><span class="kunye pf-no">03</span><span class="pf-bas" style="view-transition-name:pf-03">Aynı kare, iki anlam: plan sırası neden brifin ilk maddesi<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span><span class="kunye pf-kat">video zanaatı</span><span class="pf-ok" aria-hidden="true">→</span></a></li>
+    <li><a class="pf-yazi" href="pafta/insan-yapimi-etiketinin-alti/"><span class="kunye pf-no">04</span><span class="pf-bas" style="view-transition-name:pf-04">İnsan yapımı yazıyorsa altında ne yazmalı<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span><span class="kunye pf-kat">marka ve güven</span><span class="pf-ok" aria-hidden="true">→</span></a></li>
+  </ol>
+  <p class="pf-alt"><a class="eylem" href="pafta/">Bütün yazılar →</a><a class="eylem" href="kaynaklar/">Kaynaklar rafı →</a></p>
+</section>
+
+</div>
+
+<!-- Vitrin: üç seçme iş; ayrıntı ayrı sayfada -->
+<section id="isler" class="plaka vitrin" aria-labelledby="isler-baslik" data-ust="#26211D" style="--zem:#26211D;--onceki:#E8E6DF">
+  <div class="zemin" aria-hidden="true"></div><svg class="zemin-halka" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49.5" pathLength="360" transform="rotate(-25)"/></svg>
+  <div class="vt-ust">
+    <div><p class="kunye etiket">Vitrin</p><h2 id="isler-baslik" class="d2" data-yuksel>Seçili işler</h2></div>
+    <a class="eylem" href="isler/">Bütün işler →</a>
+  </div>
+  <ul class="vt-liste">
+    <li><a class="vt-is" href="isler/es-cubells/">
+      <span class="vt-medya"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/es-cubells/ec-canli-set-poster.webp" data-masa="medya/es-cubells/ec-canli-set-dongu.mp4" data-tel="medya/es-cubells/ec-canli-set-tel.mp4"></video><noscript><img class="nojs-poster" src="medya/es-cubells/ec-canli-set-poster.webp" alt="" loading="lazy"></noscript></span>
+      <span class="kunye vt-tur"><span>01</span>Gece etkinliği · İstanbul · 2024–2025</span>
+      <span class="vt-ad">Es Cubells</span>
+      <span class="vt-satir">Reklam yönetimi, duyuru filmleri, etkinlik çekimi, canlı set.</span>
+    </a></li>
+    <li><a class="vt-is" href="isler/uzman-atolye/">
+      <span class="vt-medya"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/uzman/uzman-duvar-poster.webp" data-src="medya/uzman/uzman-duvar-dongu.mp4"></video><noscript><img class="nojs-poster" src="medya/uzman/uzman-duvar-poster.webp" alt="" loading="lazy"></noscript></span>
+      <span class="kunye vt-tur"><span>02</span>Reels kurgusu · Ankara · 2026</span>
+      <span class="vt-ad">Sunset Social Club</span>
+      <span class="vt-satir">23 hocanın Reels kurgusu ve kapanış filmi.</span>
+    </a></li>
+    <li><a class="vt-is" href="isler/ssc-kimlik/">
+      <span class="vt-medya"><img src="isler/ssc-kimlik/g/ssc-01-kasim-kapak.webp" alt="Sunset Social Club Kasım atölye takvimi kapağı" width="1080" height="1350" loading="lazy" decoding="async"></span>
+      <span class="kunye vt-tur"><span>03</span>Kimlik · Ankara · 2026</span>
+      <span class="vt-ad">Sunset Social Club</span>
+      <span class="vt-satir">Kulübün takvim, kapak ve afiş şablonu.</span>
+    </a></li>
+  </ul>
+</section>
+
+<!-- Hizmetler: yedi satır; masaüstünde imleci izleyen önizleme -->
+<section id="hizmetler" class="hizmetler" aria-labelledby="hizmet-baslik" data-ust="#26211D">
+  <h2 id="hizmet-baslik" class="d1" data-yuksel>Yaptığımız yedi iş.</h2>
+  <ul class="hz-liste">
+    <li class="hz" data-i="0"><p class="kunye hz-no">01</p><h3>Çekim</h3><p class="hz-satir">Otel, villa, mutfak ya da sahne: yerinde, gerekirse havadan.</p>
+      <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/kanit-cekim-poster.webp" data-src="medya/kanit-cekim.mp4"></video><noscript><img class="nojs-poster" src="medya/kanit-cekim-poster.webp" alt="" loading="lazy"></noscript><figcaption class="kunye">Dough &amp; Beef · mutfak çekimi</figcaption></figure></li>
+    <li class="hz" data-i="1"><p class="kunye hz-no">02</p><h3>İçerik</h3><p class="hz-satir">Konuşan kafa Reels'lerinden etkinlik filmlerine, düzenli sosyal medya içeriği.</p>
+      <figure class="hz-kanit"><img src="medya/icerik-db-gonderi.webp" alt="Dough &amp; Beef için hazırladığımız site duyurusu gönderisi: pizza ve telefonda site" width="720" height="900" loading="lazy" decoding="async"><figcaption class="kunye">Dough &amp; Beef · site duyurusu</figcaption></figure></li>
+    <li class="hz" data-i="2"><p class="kunye hz-no">03</p><h3>Kurgu ve edit</h3><p class="hz-satir">Çektiğiniz görüntüyü keser, altyazılar, sesini ve rengini dengeleriz.</p>
+      <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/uzman/uzman-duvar-poster.webp" data-src="medya/uzman/uzman-duvar-dongu.mp4"></video><noscript><img class="nojs-poster" src="medya/uzman/uzman-duvar-poster.webp" alt="" loading="lazy"></noscript><figcaption class="kunye">Sunset Social Club · hoca Reels'leri</figcaption></figure></li>
+    <li class="hz" data-i="3"><p class="kunye hz-no">04</p><h3>Reklam yönetimi</h3><p class="hz-satir">Instagram ve Facebook reklamını kurarız; çıkan sayıyı olduğu gibi raporlarız.</p>
+      <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/duyuru-dikey-poster.webp" data-src="medya/duyuru-dikey-dongu.mp4"></video><noscript><img class="nojs-poster" src="medya/duyuru-dikey-poster.webp" alt="" loading="lazy"></noscript><figcaption class="kunye">Es Cubells · duyuru filmi</figcaption></figure></li>
+    <li class="hz" data-i="4"><p class="kunye hz-no">05</p><h3>Web sitesi</h3><p class="hz-satir">Önce telefon için tasarlanır; alan adı sizin adınıza alınır.</p>
+      <figure class="hz-kanit"><img src="medya/web-db-telefon.webp" alt="Dough &amp; Beef sitesinin telefon ilk ekranı" width="390" height="844" loading="lazy" decoding="async"><figcaption class="kunye">Dough &amp; Beef · web sitesi</figcaption></figure></li>
+    <li class="hz" data-i="5"><p class="kunye hz-no">06</p><h3>Marka kimliği</h3><p class="hz-satir">Logo, renk, yazı düzeni ve nerede nasıl kullanılacağını gösteren kılavuz.</p>
+      <figure class="hz-kanit"><img src="isler/ssc-kimlik/g/ssc-01-kasim-kapak.webp" alt="Sunset Social Club Kasım atölye takvimi kapağı" width="1080" height="1350" loading="lazy" decoding="async"><figcaption class="kunye">Sunset Social Club · takvim kapağı</figcaption></figure></li>
+    <li class="hz" data-i="6"><p class="kunye hz-no">07</p><h3>Yapay zeka filmi</h3><p class="hz-satir">Çekilemeyen sahne için, gerçek kareden. Hangi sahnenin üretildiği teslimde yazılır.</p>
+      <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="isler/ssc-kimlik/g/ssc-09-krizalit-hareketli-poster.webp" data-src="isler/ssc-kimlik/g/ssc-09-krizalit-hareketli.mp4"></video><noscript><img class="nojs-poster" src="isler/ssc-kimlik/g/ssc-09-krizalit-hareketli-poster.webp" alt="" loading="lazy"></noscript><figcaption class="kunye">Sunset Social Club · Krizalit · yapay zeka ile üretildi</figcaption></figure></li>
+  </ul>
+
+  <div class="kapilar" aria-label="Uzaktan çalışma">
     <div class="kapi-kart">
+      <p class="kunye">Uzaktan çalışma</p>
       <h3 class="kapi-bas">Siz çekin, kurgu bizde.</h3>
       <p class="kapi-satir">Görüntüyü ve kısa notunuzu gönderin; kurgulu ve altyazılı teslim alın.</p>
-      <p class="kapi-eylem"><a class="dugme dugme-buz" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20Kendi%20%C3%A7ekti%C4%9Fimiz%20g%C3%B6r%C3%BCnt%C3%BClerin%20kurgusunu%20istiyoruz%3B%20ne%20%C3%A7ekti%C4%9Fimizi%20ve%20ne%20istedi%C4%9Fimizi%20anlatmak%20istiyorum." rel="noopener">Görüntünüzü gönderin</a></p>
+      <p class="kapi-eylem"><a class="dugme" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20Kendi%20%C3%A7ekti%C4%9Fimiz%20g%C3%B6r%C3%BCnt%C3%BClerin%20kurgusunu%20istiyoruz%3B%20ne%20%C3%A7ekti%C4%9Fimizi%20ve%20ne%20istedi%C4%9Fimizi%20anlatmak%20istiyorum." rel="noopener">Görüntünüzü gönderin</a></p>
       <p class="kunye kapi-pdf"><a class="adim-bag" href="indir/cekim-kilavuzu.pdf" download>Çekim kılavuzu · PDF</a></p>
     </div>
     <div class="kapi-kart">
+      <p class="kunye">Uzaktan çalışma</p>
       <h3 class="kapi-bas">Site ve kimlik bizde.</h3>
       <p class="kapi-satir">Logonuzu ve bilgilerinizi gönderin; ilk taslağı birlikte gözden geçirelim.</p>
-      <p class="kapi-eylem"><a class="dugme dugme-buz" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20Markam%C4%B1z%20i%C3%A7in%20site%20ve%20kimlik%20kurdurmak%20istiyoruz%3B%20marka%20bilgilerimizi%20ve%20logomuzu%20g%C3%B6ndermeye%20haz%C4%B1r%C4%B1z." rel="noopener">Bilgilerinizi gönderin</a></p>
+      <p class="kapi-eylem"><a class="dugme" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20Markam%C4%B1z%20i%C3%A7in%20site%20ve%20kimlik%20kurdurmak%20istiyoruz%3B%20marka%20bilgilerimizi%20ve%20logomuzu%20g%C3%B6ndermeye%20haz%C4%B1r%C4%B1z." rel="noopener">Bilgilerinizi gönderin</a></p>
     </div>
   </div>
 </section>
 
-<!-- 5 Nasıl çalışıyoruz -->
-<section id="nasil" class="plaka nasil" aria-labelledby="nasil-baslik" data-ust="#E8E6DF" data-acik="1" style="--zem:#E8E6DF;--onceki:#256560">
-  <div class="zemin" aria-hidden="true"></div><svg class="zemin-halka" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49.5"/></svg>
-  <h2 id="nasil-baslik" class="nasil-bas d1" data-yuksel>Nasıl çalışıyoruz.</h2>
+<!-- Nasıl çalışıyoruz -->
+<section id="nasil" class="nasil" aria-labelledby="nasil-baslik" data-ust="#26211D">
+  <h2 id="nasil-baslik" class="d2" data-yuksel>Nasıl çalışıyoruz.</h2>
   <ol class="adimlar">
     <li><span class="adim-cizgi" aria-hidden="true"></span><p class="kunye adim-no">01</p><h3>İlk bakış.</h3><p>Profilinize ve işinize bakıp neyin eksik olduğunu yazarız.</p></li>
     <li><span class="adim-cizgi" aria-hidden="true"></span><p class="kunye adim-no">02</p><h3>Yazılı plan.</h3><p>Ne çekileceği, ne teslim edileceği ve takvim gün gün yazılır.</p></li>
@@ -200,78 +284,9 @@
   </ol>
 </section>
 
-<!-- 6 Seçili işler: bir geniş, üç dikey -->
-<section id="isler" class="isler" aria-labelledby="isler-baslik" data-ust="#26211D">
-  <div class="is-ust">
-    <h2 id="isler-baslik" class="d2" data-yuksel>Seçili işler</h2>
-    <a class="eylem" href="isler/">Bütün projeler →</a>
-  </div>
-  <div class="is-izgara">
-    <article class="is is-genis">
-      <div class="vaka-pencere is-medya"><img src="medya/es-cubells/ec-01-sb-kalabalik-kabin.webp" alt="Es Cubells siyah-beyaz seriden kare: kabinin arkasından DJ ve kalabalık" width="1600" height="1067" loading="lazy" decoding="async"></div>
-      <div class="is-metin">
-        <p class="kunye">İstanbul · 2024–2025</p>
-        <h3 class="vaka-ad">Es Cubells</h3>
-        <p class="is-satir">Gece etkinlikleri için reklam yönetimi, duyuru filmleri, etkinlik çekimi, canlı set.</p>
-        <p class="vaka-bag"><a href="isler/es-cubells/">Vakayı aç →</a></p>
-      </div>
-    </article>
-    <article class="is is-dikey">
-      <div class="vaka-pencere is-medya" role="img" aria-label="Atölye hocalarının Reels'lerinden kısa kesitler"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/uzman/uzman-duvar-poster.webp" data-src="medya/uzman/uzman-duvar-dongu.mp4"></video></div>
-      <div class="is-metin">
-        <p class="kunye">Uzman ve atölye · Ankara · 2026</p>
-        <h3 class="vaka-ad">Sunset Social Club</h3>
-        <p class="is-satir">23 hocanın Reels kurgusu ve kapanış filmi.</p>
-        <p class="vaka-bag"><a href="isler/uzman-atolye/">Hoca içeriklerini gör →</a></p>
-      </div>
-    </article>
-    <article class="is is-dikey">
-      <div class="vaka-pencere is-medya" role="img" aria-label="Sunset Social Club Kasım atölye takvimi kapağı"><img src="isler/ssc-kimlik/g/ssc-01-kasim-kapak.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async"></div>
-      <div class="is-metin">
-        <p class="kunye">Kimlik · Ankara · 2026</p>
-        <h3 class="vaka-ad">Sunset Social Club</h3>
-        <p class="is-satir">Kulübün takvim, kapak ve afiş şablonu.</p>
-        <p class="vaka-bag"><a href="isler/ssc-kimlik/">Kimliği gör →</a></p>
-      </div>
-    </article>
-    <article class="is is-dikey">
-      <div class="vaka-pencere is-medya" role="img" aria-label="Dough &amp; Beef mutfak çekiminden kare"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/db-dikey-poster.webp" data-src="medya/db-dikey-dongu.mp4"></video></div>
-      <div class="is-metin">
-        <p class="kunye">Ankara</p>
-        <h3 class="vaka-ad">Dough &amp; Beef</h3>
-        <p class="is-satir">Mutfakta bir tam gün çekim; gönderiler, web sitesi ve baskılar o günden çıktı.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- Jenerik: rol · marka, kaydırdıkça satır satır -->
-<section id="jenerik" class="jenerik" aria-label="Jenerik" data-ust="#1B1714">
-  <ul class="j-liste"><li><span class="j-rol">Havadan çekim</span> · <span class="j-marka">Ruins Luxury Resort</span></li><li><span class="j-rol">Gastronomi filmi</span> · <span class="j-marka">Danış Bodrum</span></li><li><span class="j-rol">Gece etkinliği, canlı set</span> · <span class="j-marka">Es Cubells</span></li><li><span class="j-rol">Konuşan kafa kurgusu</span> · <span class="j-marka">Sunset Social Club</span></li><li><span class="j-rol">Çekim, içerik, site, baskı</span> · <span class="j-marka">Dough &amp; Beef</span></li><li><span class="j-rol">Havadan çekim</span> · <span class="j-marka">Vega Cadde</span></li><li><span class="j-rol">Gayrimenkul iç mekan</span> · <span class="j-marka">Sunset Vision Group</span></li><li><span class="j-rol">Marka ve mağaza filmi</span> · <span class="j-marka">BCA Concept</span></li><li><span class="j-rol">Kampüs etkinliği</span> · <span class="j-marka">ETİ</span></li><li><span class="j-rol">Reklam filmi</span> · <span class="j-marka">MCRM</span></li><li><span class="j-rol">Reklam filmi</span> · <span class="j-marka">Dil Kültür Koleji</span></li><li><span class="j-rol">Gayrimenkul reklamı</span> · <span class="j-marka">Aydın Kardeşler</span></li><li><span class="j-rol">Gayrimenkul tanıtımı</span> · <span class="j-marka">RE/MAX Enbatı</span></li><li><span class="j-rol">Dikey içerik serisi</span> · <span class="j-marka">Renewer İnşaat</span></li></ul>
-  <div class="j-alt">
-    <p class="j-kunye">Cold Open Studio · Ankara · 2026</p>
-    <p class="kunye j-imza">Çoğu Cold Open öncesi, Orkun Taşkın imzasıyla.</p>
-  </div>
-</section>
-
-<!-- 7 Stüdyo -->
-<section id="studyo" class="studyo" aria-labelledby="studyo-baslik" data-ust="#1B1714">
-  <div class="stu-sol">
-    <p class="kunye etiket">Stüdyo</p>
-    <h2 id="studyo-baslik" class="d1" data-yuksel>Kreatif direktör Orkun&nbsp;Taşkın.</h2>
-    <p class="stu-satir">İşin fikrini ve tonunu o belirler; çekim, kurgu, site ve kimlik onun yönetiminde yürür.</p>
-  </div>
-  <ul class="stu-sag roller">
-    <li><i style="background:#E8E6DF"></i>Kreatif yönetim</li>
-    <li><i style="background:#256560"></i>Görüntü yönetimi</li>
-    <li><i style="background:#BFE8EE"></i>Havadan çekim</li>
-    <li><i style="background:#E8E6DF"></i>Kurgu ve renk</li>
-  </ul>
-</section>
-
-<!-- 8 İletişim -->
-<section id="yazin" class="plaka kapi" aria-labelledby="yazin-baslik" data-ust="#BFE8EE" data-acik="1" style="--zem:#BFE8EE;--onceki:#1B1714">
-  <div class="zemin" aria-hidden="true"></div><svg class="zemin-halka" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49.5"/></svg>
+<!-- İletişim ve alt bilgi: tek buz yüzey -->
+<section id="yazin" class="plaka kapi" aria-labelledby="yazin-baslik" data-ust="#BFE8EE" data-acik="1" style="--zem:#BFE8EE;--onceki:#26211D">
+  <div class="zemin" aria-hidden="true"></div><svg class="zemin-halka" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49.5" pathLength="360" transform="rotate(-25)"/></svg>
   <div class="kapi-ic">
     <div class="kapi-sol">
       <p class="kunye etiket">İletişim</p>
@@ -284,6 +299,7 @@
         <li><button type="button" class="tur-mini" data-tur="otel" aria-pressed="false">otel</button></li>
         <li><button type="button" class="tur-mini" data-tur="emlak" aria-pressed="false">emlak</button></li>
         <li><button type="button" class="tur-mini" data-tur="atolye" aria-pressed="false">atölye</button></li>
+        <li><button type="button" class="tur-mini" data-tur="web" aria-pressed="false">web sitesi</button></li>
         <li><button type="button" class="tur-mini" data-tur="uzaktan" aria-pressed="false">uzaktan</button></li>
       </ul>
       <div class="telefon" aria-hidden="true">
@@ -296,26 +312,23 @@
 
 </main>
 
-<!-- Alt bilgi (buz) -->
 <footer class="kapanis" aria-label="Alt bilgi" data-ust="#BFE8EE" data-acik="1">
   <div class="kapanis-ust">
     <dl class="jenerik-satir">
       <div><dt>Yapım</dt><dd>Cold Open Studio</dd></div>
-      <div><dt>Kreatif direktör</dt><dd>Orkun Taşkın</dd></div>
-      <div><dt>Merkez</dt><dd>Ankara<span class="saat"></span> · Türkiye ve dünya</dd></div>
+      <div><dt>Merkez</dt><dd>Ankara<span class="saat"></span></dd></div>
     </dl>
     <svg class="kapanis-halka" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="81" transform="rotate(-25)"/></svg>
   </div>
   <div class="kapanis-orta">
     <p class="kapanis-soz">Kimse jenerikle doğmaz.</p>
-    <p class="kunye kapanis-iletisim"><a href="https://www.instagram.com/coldopen_studio/" rel="noopener">@coldopen_studio</a><span>+90 540 312 06 61</span></p>
-    <p class="kunye yazin-en" lang="en"><a href="https://wa.me/905403120661?text=Hello%2C%20I%27m%20writing%20from%20the%20Cold%20Open%20website." rel="noopener">Based in Ankara, working worldwide.</a></p>
-    <p class="kunye kapanis-siyasi"><a href="siyasi/">Siyasi işler</a></p>
+    <p class="kunye kapanis-iletisim"><a href="https://www.instagram.com/coldopen.tr/" rel="noopener">@coldopen.tr</a><a href="tel:+905403120661">+90 540 312 06 61</a></p>
+    <p class="kunye kapanis-bag"><a href="isler/">İşler</a><a href="pafta/">Pafta</a><a href="kaynaklar/">Kaynaklar</a></p>
   </div>
-  <img class="kapanis-yazi" src="logo/co-yazi-kahve-v1.svg" alt="Cold Open">
+  <img class="kapanis-yazi" src="logo/co-yazi-kahve-v1.svg" alt="Cold Open" width="981" height="186">
 </footer>
 
-<button class="durdur" type="button" aria-label="Videoları durdur" aria-pressed="false">Videoları durdur</button>
-<div class="imlec" aria-hidden="true"><svg viewBox="-100 -100 200 200"><circle r="81" transform="rotate(-25)"/></svg><span>izle</span></div>
+<div class="onizleme" aria-hidden="true"><div class="oniz-ic"></div></div>
+<div class="imlec" aria-hidden="true"><svg viewBox="-100 -100 200 200"><circle r="81"/></svg><span>aç</span></div>
 </body>
 </html>

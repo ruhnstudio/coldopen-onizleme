@@ -3,7 +3,7 @@
 @font-face{font-family:"Geist Mono";src:url("../font/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
 :root{
-  --kahve:#1B1714; --kahve2:#26211D; --kagit:#E8E6DF; --petrol:#256560; --buz:#BFE8EE; --gri:#B2AFA9;
+  --kahve:#26211D; --kahve2:#1B1714; --kagit:#E8E6DF; --petrol:#256560; --buz:#BFE8EE; --gri:#B2AFA9;
   --d2:clamp(36px,.79rem + 6.01vw,128px);
   --t1:clamp(22px,1.1rem + .9vw,36px);
   --g:clamp(17px,1rem + .25vw,21px);
@@ -31,7 +31,7 @@ main:focus{outline:none}
 
 /* üst şerit */
 .ust{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px var(--kenar);color:var(--kagit);pointer-events:none}
-.ust::before{content:"";position:absolute;inset:0 0 -28px 0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(27,23,20,.9) 55%,transparent)}
+.ust::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--kahve)}
 .ust>*{pointer-events:auto}
 .ust-isaret{min-height:44px;min-width:44px;display:flex;align-items:center;text-decoration:none}
 .ust-isaret img{height:20px;width:auto}
@@ -65,9 +65,13 @@ main:focus{outline:none}
 .kart-medya img,.kart-medya video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kart-medya video{opacity:0;transition:opacity .3s}
 .kart-medya.canli video{opacity:1}
-.kart-ad{display:block;margin-top:16px;font-size:clamp(24px,.8rem + 1.7vw,46px);font-weight:500;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
-.kart-kunye{display:block;margin-top:8px}
-.kart-rol{display:block;color:rgba(232,230,223,.72)}
+.kart-ad{display:block;margin-top:6px;font-size:clamp(24px,.8rem + 1.7vw,46px);font-weight:500;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+/* künye satırı: numara · tür ve yer · yıl (yıl yalnız bilinen işlerde); ad hemen altında */
+.kart-kunye{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(232,230,223,.28)}
+.kart-no{color:var(--kagit)}
+.kart-tur{flex:1 1 auto;min-width:0}
+.kart-yil{margin-left:auto;color:var(--kagit)}
+.kart-rol{display:block;margin-top:8px;color:rgba(232,230,223,.72)}
 .kart-ac{display:inline-flex;align-items:center;min-height:44px;color:var(--buz);margin-top:4px}
 .kart-bag:hover .kart-ad,.kart-bag:focus-visible .kart-ad{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.1em}
 .kart-bag:focus-visible{outline-offset:6px}
@@ -91,7 +95,7 @@ main:focus{outline:none}
 .izgara.suzulu[data-f=reklam] .kart{grid-column:auto/span 3}
 .izgara.suzulu{grid-auto-flow:dense}
 
-.imza-not{margin-top:clamp(56px,7vw,112px)}
+.imza-not{margin:0}
 
 /* kart açılışı: yalnız opaklık ve küçük yükselme, bir kez */
 .gozlem:not(.sabit) .kart:not(.gor){opacity:0;transform:translateY(28px)}
@@ -123,10 +127,10 @@ main:focus{outline:none}
 .alt-yazi{margin-top:clamp(32px,5vw,72px);width:100%;height:auto}
 
 /* durdur */
-.durdur{position:fixed;right:max(6px,calc((var(--kenar) - 44px)/2));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:44px;height:44px;padding:0;background:var(--kahve);color:var(--kagit);border:1px solid rgba(232,230,223,.4);border-radius:50%;display:grid;place-items:center}
-.durdur::before{content:"II";font-size:14px;letter-spacing:-.1em;font-weight:600;font-family:var(--mono)}
-.durdur[aria-pressed=true]::before{content:"\25B6";letter-spacing:0}
-.sabit .durdur,.nojs .durdur{display:none}
+/* alt sayfalarda tek biçim (isler.css ile aynı kural): üst şeritte ilk öge, çizim simgeli, sağ altta sabit */
+.durdur{position:fixed;right:max(6px,calc((var(--kenar) - 44px)/2));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:44px;height:44px;padding:0;background:var(--kahve);border:1px solid rgba(232,230,223,.6);border-radius:50%;display:grid;place-items:center}
+.durdur svg{width:16px;height:16px;fill:var(--kagit)}
+.durdur[hidden],.sabit .durdur,.nojs .durdur{display:none}
 
 @media (max-width:899px){
   .ust-mas{display:none!important}
@@ -145,3 +149,37 @@ main:focus{outline:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation:none!important}
 }
+
+/* ---------- sürüm 8 uyumu: petrol koyu zeminde yüzey olmaz; çağrı bandı ve altbilgi buz ---------- */
+@view-transition{navigation:auto}
+.yaz{background:var(--buz);color:#26211D}
+.yaz .dugme{background:#26211D;color:var(--buz)}
+.yaz :focus-visible,.alt :focus-visible{outline-color:#26211D}
+.alt{background:var(--buz);color:#26211D;border-top:1px solid rgba(38,33,29,.22)}
+.alt .kunye,.alt a{color:#26211D}
+.ust-menu a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+
+/* ---------- sürüm 8: ana sayfayla aynı kapanış ve düz üst şerit ---------- */
+.ust::before{inset:0;background:var(--kahve)}
+body{padding-bottom:0!important}
+.kapanis{background:var(--buz);color:var(--kahve);padding:clamp(40px,5vw,72px) var(--kenar) clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:clamp(48px,7vw,96px);border-top:1px solid rgba(38,33,29,.22)}
+.kapanis .kunye{color:var(--kahve)}
+.kapanis-ust{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.jenerik-satir{font-family:var(--mono);font-size:var(--m);display:grid;gap:4px}
+.jenerik-satir div{display:grid;grid-template-columns:minmax(0,12em) 1fr;gap:16px}
+.jenerik-satir dt{opacity:.72}
+.kapanis-halka{width:72px;height:72px;overflow:visible;flex:none;transition:transform .7s var(--ease)}
+.kapanis-halka circle{fill:none;stroke:var(--kahve);stroke-width:38;stroke-dasharray:452 509}
+.kapanis-orta{text-align:center}
+.kapanis-soz{font-size:var(--d2);font-weight:600;letter-spacing:-.045em;line-height:.96}
+.kapanis-iletisim,.kapanis-bag{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:4px 28px;flex-wrap:wrap}
+.kapanis-bag{margin-top:0}
+.kapanis-iletisim a,.kapanis-bag a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.kapanis-yazi{width:100%;height:auto}
+  .jenerik-satir div{grid-template-columns:minmax(0,9em) 1fr}
+  .kapanis-halka{width:52px;height:52px}
+.kapanis-iletisim a[href^="tel:"]{text-decoration:none}
+.kapanis a{color:#26211D}
+.kapanis :focus-visible{outline-color:#26211D}
+.kapanis-iletisim a[href^="tel:"]{text-decoration:none}
+@media (max-width:899px){.kapanis-halka{width:52px;height:52px}.jenerik-satir div{grid-template-columns:minmax(0,9em) 1fr}}
