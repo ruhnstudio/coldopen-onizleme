@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ön kullanım ve ürünleştirilmiş paketler · Cold Open Studio</title>
+<meta name="description" content="Restoran, salon, atölye, gayrimenkul ofisi, mali müşavir ve oto servis için sektör hatları ile sabit kapsamlı film, web ve içerik paketleri.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#26211D">
+<meta property="og:title" content="Ön kullanım ve ürünleştirilmiş paketler · Cold Open Studio">
+<meta property="og:description" content="Boşa giden talep için dört sektör hattı ve sabit kapsamlı stüdyo paketleri. Merkez Ankara.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="font/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Geist";src:url("font/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("font/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --derin:#1B1714;
+  --kahve:#26211D;
+  --kagit:#E8E6DF;
+  --kagit-koyu:#D8D4CA;
+  --petrol:#256560;
+  --buz:#BFE8EE;
+  --gri:#B2AFA9;
+  --gri-koyu:#645F58;
+  --cizgi-koyu:rgba(232,230,223,.18);
+  --cizgi-acik:rgba(38,33,29,.2);
+  --kenar:clamp(20px,4vw,72px);
+  --mono:"Geist Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--kahve)}
+body{margin:0;background:var(--kahve);color:var(--kagit);font:400 clamp(16px,.96rem + .2vw,19px)/1.55 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--buz);outline-offset:3px}
+.acik-zemin :focus-visible,.buz-zemin :focus-visible{outline-color:var(--kahve)}
+.atla{position:fixed;left:var(--kenar);top:-80px;z-index:100;background:var(--buz);color:var(--kahve);padding:12px 18px;text-decoration:none;font-family:var(--mono);font-size:14px;transition:top .2s}
+.atla:focus{top:12px}
+
+.kapsayici{width:min(1220px,calc(100% - var(--kenar)*2));margin:0 auto}
+.kunye{font-family:var(--mono);font-size:clamp(12.5px,.76rem + .08vw,14.5px);line-height:1.5;color:var(--gri)}
+.acik-zemin .kunye{color:var(--gri-koyu)}
+.buz-zemin .kunye{color:rgba(38,33,29,.74)}
+
+/* Ust serit */
+.paket-satir,.bolum{scroll-margin-top:88px}
+.ust{position:sticky;top:0;z-index:50;background:rgba(38,33,29,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi-koyu)}
+.ust-ic{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.ust-isaret{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.ust-isaret img{height:21px;width:auto;display:block}
+.ust-menu{display:flex;align-items:center;gap:clamp(4px,1.2vw,22px);font-family:var(--mono);font-size:clamp(12.5px,.76rem + .08vw,14.5px)}
+.ust-menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none}
+.ust-menu a:hover,.ust-menu a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
+.ust-menu a[aria-current="page"]{color:var(--buz)}
+.ust-menu .ust-yazin{border:1px solid currentColor;border-radius:999px;padding:0 16px}
+
+/* Giris */
+.giris{padding:clamp(56px,8vw,112px) 0 clamp(48px,6vw,84px);border-bottom:1px solid var(--cizgi-koyu)}
+.etiket-halka{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;color:var(--buz);margin-bottom:18px}
+.etiket-halka svg{width:18px;height:18px;flex:none}
+.giris h1{font-size:clamp(38px,6.2vw,84px);font-weight:500;line-height:.98;letter-spacing:-.045em;max-width:16ch;text-wrap:balance;margin-bottom:24px}
+.giris-ozet{max-width:60ch;font-size:clamp(17px,1.05rem + .3vw,22px);line-height:1.48;color:rgba(232,230,223,.88)}
+.sekme-serit{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.sekme-bag{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--cizgi-koyu);text-decoration:none;font-family:var(--mono);font-size:13.5px;transition:transform .15s,opacity .15s}
+.sekme-bag:hover{border-color:var(--buz);color:var(--buz)}
+.sekme-bag:active{transform:scale(.98)}
+
+/* Bolum iskeleti */
+.bolum{padding:clamp(64px,9vw,124px) 0}
+.acik-zemin{background:var(--kagit);color:var(--kahve)}
+.derin-zemin{background:var(--derin);color:var(--kagit);border-top:1px solid var(--cizgi-koyu)}
+.buz-zemin{background:var(--buz);color:var(--kahve)}
+
+.bolum-bas{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:end;padding-bottom:clamp(32px,4vw,52px);border-bottom:1px solid currentColor;border-bottom-color:var(--cizgi-acik)}
+.koyu-bas{border-bottom-color:var(--cizgi-koyu)}
+.bolum-etiket{font-family:var(--mono);font-size:13.5px;color:var(--petrol);margin-bottom:12px}
+.koyu-bas .bolum-etiket{color:var(--buz)}
+.bolum-bas h2{font-size:clamp(30px,4.4vw,60px);font-weight:500;line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.bolum-bas p.bolum-aciklama{font-size:clamp(16px,1rem + .15vw,19px);line-height:1.5;max-width:48ch;opacity:.86}
+
+/* Sektorel otomasyon kartlari */
+.paket-satir{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding:clamp(34px,4.6vw,56px) 0;border-bottom:1px solid var(--cizgi-acik)}
+.paket-no{font-family:var(--mono);font-size:13.5px;color:var(--petrol);margin-bottom:8px}
+.paket-satir h3{font-size:clamp(26px,3.2vw,42px);font-weight:500;line-height:1.06;letter-spacing:-.035em;margin-bottom:14px}
+.paket-soru{font:italic clamp(19px,1.8vw,25px)/1.35 Georgia,"Times New Roman",serif;color:var(--kahve);max-width:28ch;padding-left:14px;border-left:2px solid var(--petrol)}
+.paket-sag{display:grid;gap:16px}
+.paket-kutular{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:4px}
+.ic-kutu{padding:16px 18px;background:rgba(38,33,29,.045);border:1px solid var(--cizgi-acik)}
+.ic-kutu dt{font-family:var(--mono);font-size:12.5px;color:var(--petrol);margin-bottom:6px}
+.ic-kutu dd{font-size:15.5px;line-height:1.45}
+.sinir-notu{padding:12px 16px;border-left:2px solid var(--gri-koyu);font-size:15px;color:var(--gri-koyu)}
+.eylem-grup{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.paket-satir{position:relative}
+.capa{position:absolute;top:0;left:0;width:1px;height:1px;scroll-margin-top:88px}
+.sektor-cip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sektor-cip li{font-family:var(--mono);font-size:12.5px;padding:6px 12px;border:1px solid var(--cizgi-acik)}
+
+/* Kendi sayiniz hesabi */
+.hesap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);margin-top:clamp(34px,4.6vw,56px);padding:clamp(24px,3vw,34px);border:1px solid var(--petrol)}
+.hesap h3{font-size:clamp(24px,2.8vw,36px);font-weight:500;line-height:1.08;letter-spacing:-.03em;margin-bottom:12px}
+.hesap-not{font-size:15px;color:var(--gri-koyu);max-width:42ch}
+.hesap-sag{display:grid;gap:16px;align-content:start}
+.hesap-girdiler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hesap-girdiler label{display:grid;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--petrol)}
+.hesap-girdi{width:100%;min-height:48px;padding:10px 14px;background:rgba(38,33,29,.045);border:1px solid var(--cizgi-acik);color:var(--kahve);font:400 18px/1.3 "Geist",system-ui,sans-serif}
+.hesap-sonuc{font-size:clamp(17px,1.5vw,21px);line-height:1.42;padding:16px 18px;background:var(--kahve);color:var(--kagit)}
+
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 22px;background:var(--kahve);color:var(--kagit);text-decoration:none;border:1px solid var(--kahve);cursor:pointer;font-weight:500;font-size:15.5px;transition:transform .14s,opacity .14s}
+.dugme:hover{opacity:.9}
+.dugme:active{transform:scale(.98)}
+.dugme-acik{background:var(--buz);color:var(--kahve);border-color:var(--buz)}
+.dugme-cizgi{background:transparent;color:inherit;border:1px solid currentColor}
+
+/* Studyo hizmet merdiveni */
+.merdiven{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,48px)}
+.basamak{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:clamp(24px,3vw,34px);background:rgba(232,230,223,.03);border:1px solid var(--cizgi-koyu)}
+.basamak-vurgulu{border-color:rgba(191,232,238,.55);background:rgba(191,232,238,.05)}
+.basamak h3{font-size:clamp(23px,2.4vw,32px);font-weight:500;line-height:1.1;letter-spacing:-.03em;margin:8px 0 12px}
+.basamak-liste{display:grid;gap:8px;margin-top:14px;font-size:15.5px;color:rgba(232,230,223,.86)}
+.basamak-liste li{padding-left:16px;position:relative}
+.basamak-liste li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1.5px;background:var(--buz)}
+.basamak-sinir{font-family:var(--mono);font-size:12.5px;color:var(--gri);padding-top:14px;border-top:1px solid var(--cizgi-koyu)}
+
+/* Tekil uzmanlik seridi */
+.tekil-serit{margin-top:24px;padding:24px 28px;border:1px solid var(--cizgi-koyu);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:center}
+.tekil-etiketler{display:flex;flex-wrap:wrap;gap:10px}
+.tekil-etiketler span{font-family:var(--mono);font-size:13px;padding:8px 14px;border:1px solid var(--cizgi-koyu)}
+
+/* Ek urun modulleri */
+.modul-izgara{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,48px)}
+.modul-sol{padding:28px;border:1px solid var(--cizgi-koyu);background:rgba(232,230,223,.02);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.modul-liste{display:grid;gap:16px}
+.modul-kart{padding:22px 24px;border:1px solid var(--cizgi-koyu);background:rgba(38,33,29,.55)}
+.modul-kart h3{font-size:21px;font-weight:500;letter-spacing:-.02em;margin:6px 0 8px}
+.modul-kart p{font-size:15.5px;color:rgba(232,230,223,.84)}
+
+/* Nasil isler + canli basvuru olusturucu */
+.basvuru-izgara{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.5vw,64px);margin-top:clamp(32px,4vw,52px);align-items:start}
+.adim-liste{display:grid;gap:18px}
+.adim-liste li{padding-bottom:18px;border-bottom:1px solid var(--cizgi-acik)}
+.adim-liste h3{font-size:20px;font-weight:600;margin:4px 0 6px}
+.adim-liste p{font-size:15.5px;line-height:1.48}
+
+.olusturucu{background:var(--kahve);color:var(--kagit);padding:clamp(24px,3.5vw,38px)}
+.olusturucu h3{font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.03em;margin-bottom:8px}
+.secim-grup{margin-top:22px}
+.secim-baslik{font-family:var(--mono);font-size:13px;color:var(--buz);margin-bottom:10px;display:block}
+.cip-liste{display:flex;flex-wrap:wrap;gap:8px}
+.cip-dugme{min-height:42px;padding:0 14px;background:transparent;border:1px solid var(--cizgi-koyu);color:var(--kagit);font-family:var(--mono);font-size:13px;cursor:pointer;transition:transform .12s}
+.cip-dugme[aria-pressed="true"]{background:var(--buz);color:var(--kahve);border-color:var(--buz);font-weight:600}
+.cip-dugme:active{transform:scale(.98)}
+.not-girdi{width:100%;min-height:46px;padding:10px 14px;background:rgba(232,230,223,.06);border:1px solid var(--cizgi-koyu);color:var(--kagit)}
+.not-girdi::placeholder{color:var(--gri)}
+.onizleme-kutu{margin-top:22px;padding:16px 18px;background:var(--derin);border:1px solid var(--cizgi-koyu);font-size:15px;line-height:1.5;color:var(--kagit)}
+.kosul-satiri{margin-top:14px;font-family:var(--mono);font-size:12.5px;color:var(--gri)}
+
+/* Alt bilgi */
+.kapanis{background:var(--derin);color:var(--kagit);padding:44px 0 56px;border-top:1px solid var(--cizgi-koyu)}
+.kapanis-ic{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.kapanis-bag{display:flex;flex-wrap:wrap;gap:18px;font-family:var(--mono);font-size:13.5px}
+.kapanis-bag a{text-decoration:none}
+.kapanis-bag a:hover{text-decoration:underline;text-underline-offset:4px}
+
+@media (max-width:940px){
+  .bolum-bas,.paket-satir,.paket-kutular,.tekil-serit,.modul-izgara,.basvuru-izgara,.hesap,.hesap-girdiler{grid-template-columns:minmax(0,1fr)}
+  .basamak{grid-column:span 12}
+}
+@media (max-width:560px){
+  .ust-menu a.gizle-dar{display:none}
+  .ust-menu a{padding:0 7px}
+  .ust-menu .ust-yazin{padding:0 12px;white-space:nowrap}
+  .eylem-grup .dugme{width:100%}
+}
+@media (max-width:380px){
+  .ust-menu a[aria-current="page"]{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust" aria-label="Üst şerit">
+  <div class="kapsayici ust-ic">
+    <a class="ust-isaret" href="index.html" aria-label="Cold Open Studio, ana sayfa">
+      <img src="logo/co-yazi-kagit-v4.svg" alt="Cold Open" width="118" height="22">
+    </a>
+    <nav class="ust-menu" aria-label="Ana menü">
+      <a href="isler/">İşler</a>
+      <a class="gizle-dar" href="pafta/">Pafta</a>
+      <a href="on-kullanim.html" aria-current="page">Paketler</a>
+      <a class="ust-yazin" href="#basvuru">Teklif iste</a>
+    </nav>
+  </div>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+  <section class="giris" aria-labelledby="ana-baslik">
+    <div class="kapsayici">
+      <p class="etiket-halka">
+        <svg viewBox="-110 -110 220 220" aria-hidden="true"><path fill="currentColor" d="M81.915 -57.358A100 100 0 1 0 90.631 42.262L56.191 26.202A62 62 0 1 1 50.787 -35.562Z"/></svg>
+        <span>Ön kullanım</span>
+      </p>
+      <h1 id="ana-baslik">Talebi getiren içerik, talebi kaçırmayan hat.</h1>
+      <p class="giris-ozet">Dört sektör hattı ve üç stüdyo basamağı. Her hat tek bir talep türü için kurulur: hatırlatır, kaydeder, sıraya koyar. Son kararı işletmenizin sorumlusu verir.</p>
+      <nav class="sekme-serit" aria-label="Paket bölümleri">
+        <a class="sekme-bag" href="#otomasyon">01 · Sektör hatları</a>
+        <a class="sekme-bag" href="#studyo-paketleri">02 · Stüdyo paketleri</a>
+        <a class="sekme-bag" href="#ek-moduller">03 · Ek ürün modülleri</a>
+        <a class="sekme-bag" href="#basvuru">04 · Ön kullanım başvurusu</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Bolum 1: Sektor hatlari (11 Ara arastirma turu: v2_pazar_arastirmasi_11ara/00_SENTEZ) -->
+  <section id="otomasyon" class="bolum acik-zemin" aria-labelledby="oto-baslik">
+    <div class="kapsayici">
+      <header class="bolum-bas">
+        <div>
+          <p class="bolum-etiket">01 · Sektör hatları (ön kullanım)</p>
+          <h2 id="oto-baslik">Boşa giden talep için dört hat.</h2>
+        </div>
+        <p class="bolum-aciklama">Gelmeyen misafir, dönülmeyen talep, gelmeyen belge, aranıp sorulan araç. Her hat bunlardan birini karşılar ve kararı veren kişiyi değiştirmez. Tek başına ya da İlk Sahne ile birlikte kurulur.</p>
+      </header>
+
+      <article id="restoran" class="paket-satir">
+        <span id="atolye" class="capa" aria-hidden="true"></span>
+        <div>
+          <p class="paket-no">Hat 01 · Restoran, salon, stüdyo ve atölye</p>
+          <h3>Boşalan Yer Hattı</h3>
+          <p class="paket-soru">“Yarın akşamki masanızı onaylıyor musunuz?”</p>
+          <ul class="sektor-cip" aria-label="Uygun işletmeler">
+            <li>Restoran ve kafe</li><li>Güzellik ve kuaför</li><li>Pilates ve stüdyo</li><li>Atölye ve akademi</li>
+          </ul>
+        </div>
+        <div class="paket-sag">
+          <p>Rezervasyondan ve randevudan önce misafire hatırlatma gider; tek dokunuşla onaylar ya da iptal eder. İptal olan yer bekleme listesindeki sıradaki kişiye teklif edilir. Kalabalık grup talepleri aynı ekranda toplanır.</p>
+          <dl class="paket-kutular">
+            <div class="ic-kutu">
+              <dt>Pakette teslim edilen</dt>
+              <dd>Hatırlatma ve onay şablonları, bekleme listesi, iptalde sıradakine teklif akışı, tek ekran günlük liste ve haftalık dolan yer özeti.</dd>
+            </div>
+            <div class="ic-kutu">
+              <dt>İnsan kararı</dt>
+              <dd>Boşalan yeri kime vereceğinize, kapora ve iptal kuralına siz karar verirsiniz. Hat sırayı ve teyidi tutar.</dd>
+            </div>
+          </dl>
+          <p class="sinir-notu">Kapsam sınırı: Hatırlatma yalnız mesaj almayı kabul eden misafire gider. Kapora tahsilatı, kasa ya da randevu yazılımı bağlantısı, kampanya duyurusu ve sağlık kuruluşları bu hattın dışındadır.</p>
+          <div class="eylem-grup">
+            <a class="dugme paket-sec" data-sektor="Restoran, salon, atölye" data-paket="Boşalan Yer Hattı" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20Bo%C5%9Falan%20Yer%20Hatt%C4%B1%20i%C3%A7in%20%C3%B6n%20kullan%C4%B1m%20teklifi%20almak%20istiyorum.%20%C4%B0%C5%9Fletmemde%20bug%C3%BCn%20rezervasyon%20ve%20iptalleri%20%C5%9F%C3%B6yle%20takip%20ediyoruz%3A%20" rel="noopener">Bu hat için teklif iste</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="emlak" class="paket-satir">
+        <div>
+          <p class="paket-no">Hat 02 · Gayrimenkul ofisi</p>
+          <h3>İlk Saat Hattı</h3>
+          <p class="paket-soru">“İlandaki daire hala satılık mı?”</p>
+        </div>
+        <div class="paket-sag">
+          <p>Ofisin WhatsApp hattına gelen talebe ilk yanıt otomatik gider: hangi ilan, ne zaman görmek istediği, nasıl ulaşılacağı sorulur ve sorumlu danışmana düşer. İlk saatte dönüş yapılmazsa ofis sorumlusu uyarılır. Gösterim saati seçilir, bir gün önce hatırlatılır.</p>
+          <dl class="paket-kutular">
+            <div class="ic-kutu">
+              <dt>Pakette teslim edilen</dt>
+              <dd>İlan bazlı başvuru bağlantısı, danışman eşlemesi, ilk saat uyarısı, gösterim hatırlatması ve haftalık dönülmeyen talep sayısı.</dd>
+            </div>
+            <div class="ic-kutu">
+              <dt>İnsan kararı</dt>
+              <dd>Fiyat, pazarlık, sunum ve portföyün güncelliği danışmanda kalır.</dd>
+            </div>
+          </dl>
+          <p class="sinir-notu">Kapsam sınırı: Hat, ilan portallarının mesaj kutusuna bağlanmaz; ilandan gelen talebin hatta nasıl ulaşacağı kurulumda birlikte belirlenir. Değerleme, ilan yayını ve eski müşteri verisi aktarımı ayrı değerlendirilir.</p>
+          <div class="eylem-grup">
+            <a class="dugme paket-sec" data-sektor="Gayrimenkul ofisi" data-paket="İlk Saat Hattı" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20%C4%B0lk%20Saat%20Hatt%C4%B1%20i%C3%A7in%20%C3%B6n%20kullan%C4%B1m%20teklifi%20almak%20istiyorum.%20Ofisimizde%20bug%C3%BCn%20gelen%20talepleri%20%C5%9F%C3%B6yle%20takip%20ediyoruz%3A%20" rel="noopener">Bu hat için teklif iste</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="mali-musavir" class="paket-satir">
+        <div>
+          <p class="paket-no">Hat 03 · Mali müşavir bürosu</p>
+          <h3>Ay Sonu Belge Hattı</h3>
+          <p class="paket-soru">“Bu ayın faturalarını gönderdiniz mi?”</p>
+        </div>
+        <div class="paket-sag">
+          <p>Her mükellefe beyan takvimine bağlı belge hatırlatması gider. WhatsApp'tan gelen fotoğraf ve PDF mükellefin klasörüne düşer; büro eksik listesini tek ekranda görür. Her hatırlatma tarihiyle kayıtlı kalır.</p>
+          <dl class="paket-kutular">
+            <div class="ic-kutu">
+              <dt>Pakette teslim edilen</dt>
+              <dd>Mükellef listesi ve takvim, hatırlatma şablonları, mükellef bazlı klasörleme, eksik belge ekranı ve gönderim kaydı.</dd>
+            </div>
+            <div class="ic-kutu">
+              <dt>İnsan kararı</dt>
+              <dd>Belgenin doğruluğu, beyan ve imza müşavirde kalır.</dd>
+            </div>
+          </dl>
+          <p class="sinir-notu">Kapsam sınırı: Hatırlatma yalnız mesaj almayı kabul eden mükellefe gider. Muhasebe yazılımına aktarım, e-defter ve beyan hazırlığı bu hattın dışındadır. Belgeler büronun kendi depolama alanında tutulur.</p>
+          <div class="eylem-grup">
+            <a class="dugme paket-sec" data-sektor="Mali müşavir" data-paket="Ay Sonu Belge Hattı" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20Ay%20Sonu%20Belge%20Hatt%C4%B1%20i%C3%A7in%20%C3%B6n%20kullan%C4%B1m%20teklifi%20almak%20istiyorum.%20B%C3%BCromuzda%20bug%C3%BCn%20m%C3%BCkellef%20belgelerini%20%C5%9F%C3%B6yle%20topluyoruz%3A%20" rel="noopener">Bu hat için teklif iste</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="oto-servis" class="paket-satir">
+        <div>
+          <p class="paket-no">Hat 04 · Oto servis ve bakım atölyesi</p>
+          <h3>Araç Durum Hattı</h3>
+          <p class="paket-soru">“Arabam ne zaman hazır olur?”</p>
+        </div>
+        <div class="paket-sag">
+          <p>Araç kabul edildiğinde müşteriye aşama mesajları gider: kabul edildi, parça bekleniyor, ek iş onayı gerekiyor, araç hazır. Usta aşamayı tek dokunuşla işaretler, araç sahibi durumu aramadan öğrenir. Randevu ve geri arama talepleri aynı listede toplanır.</p>
+          <dl class="paket-kutular">
+            <div class="ic-kutu">
+              <dt>Pakette teslim edilen</dt>
+              <dd>Aşama şablonları, usta ekranı, ek iş onayının yazılı kaydı, randevu talebi ve geri arama listesi.</dd>
+            </div>
+            <div class="ic-kutu">
+              <dt>İnsan kararı</dt>
+              <dd>Arıza teşhisi, ek iş ve maliyet onayı ustada ve araç sahibinde kalır.</dd>
+            </div>
+          </dl>
+          <p class="sinir-notu">Kapsam sınırı: Aşama mesajı yalnız mesaj almayı kabul eden araç sahibine gider. Servis yazılımı ve parça stoğu bağlantısı ayrı değerlendirilir.</p>
+          <div class="eylem-grup">
+            <a class="dugme paket-sec" data-sektor="Oto servis" data-paket="Araç Durum Hattı" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20Ara%C3%A7%20Durum%20Hatt%C4%B1%20i%C3%A7in%20%C3%B6n%20kullan%C4%B1m%20teklifi%20almak%20istiyorum.%20Serviste%20bug%C3%BCn%20m%C3%BC%C5%9Fteriye%20ara%C3%A7%20durumunu%20%C5%9F%C3%B6yle%20bildiriyoruz%3A%20" rel="noopener">Bu hat için teklif iste</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="hesap" aria-labelledby="hesap-baslik">
+        <div>
+          <p class="paket-no">Kendi sayınızla</p>
+          <h3 id="hesap-baslik">Ayda kaç talep boşa gidiyor?</h3>
+          <p class="hesap-not">Haftalık talep sayınızı ve kendi tahmininizi girin. Hesap tarayıcınızda yapılır, hiçbir sayı kaydedilmez.</p>
+        </div>
+        <div class="hesap-sag">
+          <div class="hesap-girdiler">
+            <label>Haftada gelen talep ya da rezervasyon
+              <input id="hesap-haftalik" class="hesap-girdi" type="number" inputmode="numeric" min="0" max="100000" step="1" placeholder="Örnek: 120">
+            </label>
+            <label>Bunların yüzde kaçı boşa gidiyor? (sizin tahmininiz)
+              <input id="hesap-oran" class="hesap-girdi" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="Örnek: 10">
+            </label>
+          </div>
+          <p class="hesap-sonuc" id="hesap-sonuc" aria-live="polite">İki sayıyı girdiğinizde sonuç burada görünür.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bolum 2: Sabit Kapsamli Studyo Paketleri -->
+  <section id="studyo-paketleri" class="bolum" aria-labelledby="studyo-baslik">
+    <div class="kapsayici">
+      <header class="bolum-bas koyu-bas">
+        <div>
+          <p class="bolum-etiket">02 · Ürünleştirilmiş stüdyo paketleri</p>
+          <h2 id="studyo-baslik"> Teşhisten düzenli yayına üç sabit basamak.</h2>
+        </div>
+        <p class="bolum-aciklama">Adet şişirmeden, hangi tür işin hangi teslim ekleriyle verileceği baştan yazılıdır. Her basamak tek başına ya da bir sektör hattıyla birlikte kurulur: içerik talebi getirir, hat karşılar.</p>
+      </header>
+
+      <div class="merdiven">
+        <article class="basamak">
+          <div>
+            <p class="kunye">Giriş ve teşhis</p>
+            <h3>Marka Algı ve Vitrin Teşhisi</h3>
+            <p class="kunye" style="color:rgba(232,230,223,.84)">Çekime veya kurulum yatırımına girmeden önce markanın dışarıdan nasıl göründüğünü somutlaştıran başlangıç paketi.</p>
+            <ul class="basamak-liste">
+              <li>Mevcut site, sosyal vitrin ve görsel tutarlılık incelemesi</li>
+              <li>Aynı kategoride 3–5 rakiple yan yana kıyas tablosu</li>
+              <li>Algıyı zayıflatan teknik ve görsel hataların tespiti</li>
+              <li>Öncelik sıralı ilk 30 gün düzeltme yol haritası (tek PDF)</li>
+            </ul>
+          </div>
+          <div>
+            <p class="basamak-sinir">Yalnız açık kaynak verisiyle hazırlanır; yayın veya hesap müdahalesi içermez.</p>
+            <p style="margin-top:16px"><a class="dugme dugme-cizgi paket-sec" data-paket="Marka Algı ve Vitrin Teşhisi" href="#basvuru">Kapsama ekle</a></p>
+          </div>
+        </article>
+
+        <article class="basamak basamak-vurgulu">
+          <div>
+            <p class="kunye" style="color:var(--buz)">Basamak 01 · Kurulum</p>
+            <h3>İlk Sahne · 30 Günlük Kurulum</h3>
+            <p class="kunye" style="color:rgba(232,230,223,.84)">Yeni açılan ya da vitrinini baştan kuran işletmeler için tek seferlik çekim, dijital vitrin ve açılış sistemi.</p>
+            <ul class="basamak-liste">
+              <li>Mekanınızda planlı çekim günü (dikey filmler ve fotoğraf)</li>
+              <li>Ürün ve mekan fotoğraflarında ışık ve renk düzenlemesi</li>
+              <li>Instagram profil düzeni, ızgara açılışı ve öne çıkan kapakları</li>
+              <li>Telefon öncelikli, hızı ölçülü web sitesi ve hazır mesaj yönlendirmesi</li>
+            </ul>
+          </div>
+          <div>
+            <p class="basamak-sinir">Gerçek kareler ve varsa yapay zeka destekli sahneler teslim künyesinde açıkça yazılır.</p>
+            <p style="margin-top:16px"><a class="dugme dugme-acik paket-sec" data-paket="İlk Sahne · 30 Günlük Kurulum" href="#basvuru">Kapsama ekle</a></p>
+          </div>
+        </article>
+
+        <article class="basamak">
+          <div>
+            <p class="kunye">Basamak 02 · Süreklilik</p>
+            <h3>Aylık Sahne · Düzenli İçerik Hattı</h3>
+            <p class="kunye" style="color:rgba(232,230,223,.84)">İşletmenin her ay sıfırdan ajans yönetmek zorunda kalmadan düzenli video, tasarım ve ölçüm aldığı yayın sistemi.</p>
+            <ul class="basamak-liste">
+              <li>Aylık içerik planı, çekim/kurgu takvimi ve tür dağılımı</li>
+              <li>Sabit kapsamlı dikey video, kaydırmalı gönderi ve story seti</li>
+              <li>Yayın öncesi tek ekranda müşteri önizleme ve onay paketi</li>
+              <li>Yalnızca ölçülen gerçek verileri içeren tek sayfa aylık özet</li>
+            </ul>
+          </div>
+          <div>
+            <p class="basamak-sinir">Reklam bütçesi müşteri hesabındadır; ciro veya satış garantisi vaat edilmez.</p>
+            <p style="margin-top:16px"><a class="dugme dugme-cizgi paket-sec" data-paket="Aylık Sahne · Düzenli İçerik Hattı" href="#basvuru">Kapsama ekle</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="tekil-serit">
+        <div>
+          <p class="kunye" style="color:var(--buz)">Tekil uzmanlık teslimleri</p>
+          <p style="margin-top:6px;font-size:16px">İhtiyaca göre tek başına veya Tam Kapsam paketi içinde sunulan modüller:</p>
+        </div>
+        <div class="tekil-etiketler">
+          <span>Uzman ve eğitmen tanıtım videoları</span>
+          <span>Gayrimenkul proje ve danışman içeriği</span>
+          <span>Kurumsal kimlik kılavuzu ve baskı seti</span>
+          <span>Telefon öncelikli web sitesi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bolum 3: Ek Urun Modulleri -->
+  <section id="ek-moduller" class="bolum derin-zemin" aria-labelledby="modul-baslik">
+    <div class="kapsayici">
+      <header class="bolum-bas koyu-bas">
+        <div>
+          <p class="bolum-etiket">03 · Ek ürün modülleri</p>
+          <h2 id="modul-baslik">Operasyon yükünü azaltan küçük sistem parçaları.</h2>
+        </div>
+        <p class="bolum-aciklama">Kendi üretim hattımızda sınadığımız iş takibi, onay ve kaynak ölçümü araçlarını işletmenizin mevcut paketine ek modül olarak bağlıyoruz.</p>
+      </header>
+
+      <div class="modul-izgara">
+        <div class="modul-sol">
+          <div>
+            <p class="kunye" style="color:var(--buz)">İsteğe bağlı bakım ve güvence</p>
+            <h3 style="font-size:26px;font-weight:500;letter-spacing:-.03em;margin:10px 0 12px">Kurulum sizde kalır, bakım ihtiyaca göre açılır.</h3>
+            <p style="font-size:15.5px;color:rgba(232,230,223,.84)">Tek seferlik kurulum sonunda erişim ve kullanım notu işletmenize devredilir. İsteğe bağlı aylık bakım; akışın çalışırlık kontrolünü, hatalı kayıt incelemesini, şablon metin güncellemelerini ve tek sayfa kullanım özetini kapsar.</p>
+          </div>
+          <p class="kunye">Yeni şube, ek kanal veya ödeme bağlantısı ayrı değişiklik talebi olarak fiyatlandırılır.</p>
+        </div>
+
+        <div class="modul-liste">
+          <article class="modul-kart">
+            <p class="kunye" style="color:var(--buz)">Modül A · Takip</p>
+            <h3>Kanıtla kapanan hatırlatma ve geri arama listesi</h3>
+            <p>Teyit edilmiş kayıtlar ve vadesi gelen geri dönüşler için personelin ekranında günlük görev üretir. Kayıt yalnız görüşme sonucu girildiğinde kapanır.</p>
+          </article>
+          <article class="modul-kart">
+            <p class="kunye" style="color:var(--buz)">Modül B · Onay</p>
+            <h3>Tek ekran müşteri içerik onay döngüsü</h3>
+            <p>Mesajlaşma gruplarında kaybolan revizyonlar yerine; içeriğin tek bağlantıda görülüp onaylandığı veya yazılı düzeltme notuna dönüştüğü temiz teslim akışı.</p>
+          </article>
+          <article class="modul-kart">
+            <p class="kunye" style="color:var(--buz)">Modül C · Ölçüm</p>
+            <h3>Kaynak kodu ve kapanış eşleştirme defteri</h3>
+            <p>Hangi gönderi veya reklam bağlantısından gelen hazır mesajın hangi talebe dönüştüğünü kişisel veri yığmadan sayan işletme içi özet tablo.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bolum 4: Nasil Basliyoruz + Canli Basvuru Olusturucu -->
+  <section id="basvuru" class="bolum buz-zemin" aria-labelledby="basvuru-baslik">
+    <div class="kapsayici">
+      <header class="bolum-bas">
+        <div>
+          <p class="bolum-etiket" style="color:var(--kahve)">04 · Ön kullanım başvurusu</p>
+          <h2 id="basvuru-baslik">Önce mevcut bir talebinizi birlikte yürütelim.</h2>
+        </div>
+        <p class="bolum-aciklama">Son dönemde gelen bir talep üzerinden hangi adımı otomatikleştireceğimizi belirliyor ve yazılı teklif sunuyoruz.</p>
+      </header>
+
+      <div class="basvuru-izgara">
+        <ol class="adim-liste" aria-label="Başlangıç adımları">
+          <li>
+            <p class="kunye">Adım 01</p>
+            <h3>Gerçek vaka kontrolü</h3>
+            <p>Son gelen rezervasyon, ilan, belge ya da servis talebinde hangi bilginin nerede beklediğini ve kararı kimin verdiğini belirleriz.</p>
+          </li>
+          <li>
+            <p class="kunye">Adım 02</p>
+            <h3>Yazılı dar kapsam ve teklif</h3>
+            <p>Tek giriş kanalı, sorumlu kişi, teslim listesi, kapsam dışı kalemler ve bedel tek belgede yazılır.</p>
+          </li>
+          <li>
+            <p class="kunye">Adım 03</p>
+            <h3>Gölge prova ve kabul testi</h3>
+            <p>Mevcut düzeniniz bozulmadan örnek talepler, tekrar kayıt, iptal ve geç dönüş senaryoları işletme sorumlusuyla sınanır.</p>
+          </li>
+          <li style="border-bottom:0;padding-bottom:0">
+            <p class="kunye">Adım 04</p>
+            <h3>Canlı devir ve zaman ölçümü</h3>
+            <p>Talep başına harcanan aktif dakika ölçülür; sistem kullanım notuyla teslim edilir veya aylık bakıma bağlanır.</p>
+          </li>
+        </ol>
+
+        <div class="olusturucu" aria-labelledby="olusturucu-baslik">
+          <h3 id="olusturucu-baslik">Ön kullanım teklif mesajınızı hazırlayın</h3>
+          <p class="kunye">Seçiminize göre WhatsApp mesajınız aşağıda kendiliğinden hazırlanır.</p>
+
+          <div class="secim-grup">
+            <span class="secim-baslik">1. İşletmenizin alanı</span>
+            <div class="cip-liste" role="group" aria-label="İşletmenizin alanı">
+              <button type="button" class="cip-dugme" data-grup="sektor" data-deger="Restoran, salon, atölye" aria-pressed="true">Restoran, salon, atölye</button>
+              <button type="button" class="cip-dugme" data-grup="sektor" data-deger="Gayrimenkul ofisi" aria-pressed="false">Gayrimenkul ofisi</button>
+              <button type="button" class="cip-dugme" data-grup="sektor" data-deger="Mali müşavir" aria-pressed="false">Mali müşavir</button>
+              <button type="button" class="cip-dugme" data-grup="sektor" data-deger="Oto servis" aria-pressed="false">Oto servis</button>
+              <button type="button" class="cip-dugme" data-grup="sektor" data-deger="Marka / Kurumsal" aria-pressed="false">Marka / Kurumsal</button>
+            </div>
+          </div>
+
+          <div class="secim-grup">
+            <span class="secim-baslik">2. İlgilendiğiniz paket</span>
+            <div class="cip-liste" role="group" aria-label="İlgilendiğiniz paket">
+              <button type="button" class="cip-dugme" data-grup="paket" data-sektor="Restoran, salon, atölye" data-deger="Boşalan Yer Hattı" aria-pressed="true">Boşalan Yer</button>
+              <button type="button" class="cip-dugme" data-grup="paket" data-sektor="Gayrimenkul ofisi" data-deger="İlk Saat Hattı" aria-pressed="false">İlk Saat</button>
+              <button type="button" class="cip-dugme" data-grup="paket" data-sektor="Mali müşavir" data-deger="Ay Sonu Belge Hattı" aria-pressed="false">Ay Sonu Belge</button>
+              <button type="button" class="cip-dugme" data-grup="paket" data-sektor="Oto servis" data-deger="Araç Durum Hattı" aria-pressed="false">Araç Durum</button>
+              <button type="button" class="cip-dugme" data-grup="paket" data-deger="Marka Algı ve Vitrin Teşhisi" aria-pressed="false">Vitrin teşhisi</button>
+              <button type="button" class="cip-dugme" data-grup="paket" data-deger="İlk Sahne · 30 Günlük Kurulum" aria-pressed="false">İlk Sahne</button>
+              <button type="button" class="cip-dugme" data-grup="paket" data-deger="Aylık Sahne · Düzenli İçerik Hattı" aria-pressed="false">Aylık Sahne</button>
+            </div>
+          </div>
+
+          <div class="secim-grup">
+            <label class="secim-baslik" for="mevcut-akis">3. Bugün bu talepleri nasıl takip ediyorsunuz? (İsteğe bağlı)</label>
+            <input id="mevcut-akis" class="not-girdi" type="text" maxlength="300" placeholder="Örnek: WhatsApp mesajlarından deftere elle geçiriyoruz">
+          </div>
+
+          <div class="onizleme-kutu" id="wa-onizleme" aria-live="polite">
+            Merhaba, Cold Open ön kullanım sayfasından yazıyorum. Alanımız: Restoran, salon, atölye. İlgilendiğimiz paket: Boşalan Yer Hattı. Kapsam ve ön kullanım koşullarını görüşmek istiyoruz.
+          </div>
+
+          <p style="margin-top:18px">
+            <a id="wa-gonder" class="dugme dugme-acik" style="width:100%" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20%C3%B6n%20kullan%C4%B1m%20sayfas%C4%B1ndan%20yaz%C4%B1yorum.%20Alan%C4%B1m%C4%B1z%3A%20Restoran%2C%20salon%2C%20at%C3%B6lye.%20%C4%B0lgilendi%C4%9Fimiz%20paket%3A%20Bo%C5%9Falan%20Yer%20Hatt%C4%B1.%20Kapsam%20ve%20%C3%B6n%20kullan%C4%B1m%20ko%C5%9Fullar%C4%B1n%C4%B1%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyoruz." rel="noopener">WhatsApp’tan ön kullanım teklifi iste ↗</a>
+          </p>
+          <p class="kosul-satiri">Kurulum tarihi, erişim ihtiyaçları ve başlangıç koşulları yazılı teklifte netleşir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="kapanis" aria-label="Alt bilgi">
+  <div class="kapsayici kapanis-ic">
+    <div>
+      <p style="font-weight:500">Cold Open · Merkez Ankara</p>
+    </div>
+    <nav class="kapanis-bag" aria-label="Alt bağlantılar">
+      <a href="index.html">Ana sayfa</a>
+      <a href="isler/">İşler</a>
+      <a href="pafta/">Pafta</a>
+      <a href="kaynaklar/">Kaynaklar</a>
+      <a href="https://orkuntaskin.com/" data-yerel="../orkuntaskin_v2/index.html">Kurucu portföyü</a>
+      <a href="https://www.instagram.com/coldopentr/" rel="noopener">@coldopentr</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  if (location.protocol === "file:") {
+    const kurucu = document.querySelector("a[data-yerel]");
+    kurucu.setAttribute("href", kurucu.dataset.yerel);
+  }
+
+  const dugmeler = Array.from(document.querySelectorAll(".cip-dugme"));
+  const not = document.getElementById("mevcut-akis");
+  const onizleme = document.getElementById("wa-onizleme");
+  const gonder = document.getElementById("wa-gonder");
+  const hedef = new URL(gonder.href);
+
+  function sec(grup, deger) {
+    dugmeler.filter(dugme => dugme.dataset.grup === grup).forEach(dugme => {
+      dugme.setAttribute("aria-pressed", String(dugme.dataset.deger === deger));
+    });
+  }
+
+  function secili(grup) {
+    return dugmeler.find(dugme => dugme.dataset.grup === grup &&
+      dugme.getAttribute("aria-pressed") === "true");
+  }
+
+  function guncelle() {
+    const sektor = secili("sektor").dataset.deger;
+    const paket = secili("paket").dataset.deger;
+    const ek = not.value.trim() ? " Bugünkü takip şeklimiz: " + not.value.trim() : "";
+    const metin = "Merhaba, Cold Open ön kullanım sayfasından yazıyorum. Alanımız: " +
+      sektor + ". İlgilendiğimiz paket: " + paket +
+      ". Kapsam ve ön kullanım koşullarını görüşmek istiyoruz." + ek;
+    onizleme.textContent = metin;
+    hedef.searchParams.set("text", metin);
+    gonder.href = hedef.href;
+  }
+
+  function paketiSec(deger) {
+    sec("paket", deger);
+    const sektor = secili("paket").dataset.sektor;
+    if (sektor) sec("sektor", sektor);
+  }
+
+  dugmeler.forEach(dugme => {
+    dugme.addEventListener("click", function () {
+      if (dugme.dataset.grup === "paket") {
+        paketiSec(dugme.dataset.deger);
+      } else {
+        sec("sektor", dugme.dataset.deger);
+        const paket = secili("paket");
+        if (paket.dataset.sektor && paket.dataset.sektor !== dugme.dataset.deger) {
+          const uygun = dugmeler.find(aday => aday.dataset.sektor === dugme.dataset.deger) ||
+            dugmeler.find(aday => aday.dataset.grup === "paket" && !aday.dataset.sektor);
+          paketiSec(uygun.dataset.deger);
+        }
+      }
+      guncelle();
+    });
+  });
+
+  document.querySelectorAll('a.paket-sec[href="#basvuru"]').forEach(bag => {
+    bag.addEventListener("click", function () {
+      paketiSec(bag.dataset.paket);
+      guncelle();
+    });
+  });
+
+  function adrestenSec() {
+    const kart = document.getElementById(location.hash.slice(1));
+    const makale = kart?.closest("article");
+    const bag = makale && makale.querySelector(".paket-sec");
+    if (bag) paketiSec(bag.dataset.paket);
+    guncelle();
+  }
+
+  const hesapHaftalik = document.getElementById("hesap-haftalik");
+  const hesapOran = document.getElementById("hesap-oran");
+  const hesapSonuc = document.getElementById("hesap-sonuc");
+  function hesapla() {
+    const haftalik = parseFloat(hesapHaftalik.value);
+    const oran = parseFloat(hesapOran.value);
+    if (hesapHaftalik.value === "" || hesapOran.value === "" || !(haftalik >= 0) || !(oran >= 0)) {
+      hesapSonuc.textContent = "İki sayıyı girdiğinizde sonuç burada görünür.";
+      return;
+    }
+    const kayip = haftalik * Math.min(oran, 100) / 100;
+    const ay = Math.round(kayip * 52 / 12).toLocaleString("tr-TR");
+    const yil = Math.round(kayip * 52).toLocaleString("tr-TR");
+    hesapSonuc.textContent = "Ayda yaklaşık " + ay + ", yılda yaklaşık " + yil +
+      " talep ya da yer boşa gidiyor. Ön kullanım görüşmesinde bu sayı başlangıç ölçüsü olur.";
+  }
+  hesapHaftalik.addEventListener("input", hesapla);
+  hesapOran.addEventListener("input", hesapla);
+
+  not.addEventListener("input", guncelle);
+  window.addEventListener("hashchange", adrestenSec);
+  adrestenSec();
+})();
+</script>
+</body>
+</html>
