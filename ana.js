@@ -883,6 +883,21 @@
     });
   }
 
+  /* ---------- Vitrin: telefonda yatay kaydırma izi (kaçıncı kartta olduğunu gösteren üç çizgi) ---------- */
+  function vitrinIzKur() {
+    var liste = qs('.vt-liste'), iz = qs('.vt-iz');
+    if (!liste || !iz || masaustu) return;
+    var cizgiler = qsa('i', iz);
+    function guncelle() {
+      var kalan = liste.scrollWidth - liste.clientWidth;
+      var n = cizgiler.length;
+      var k = kalan > 0 ? Math.round(liste.scrollLeft / kalan * (n - 1)) : 0;
+      cizgiler.forEach(function (c, j) { c.classList.toggle('on', j === k); });
+    }
+    liste.addEventListener('scroll', function () { requestAnimationFrame(guncelle); }, { passive: true });
+    guncelle();
+  }
+
   /* ---------- Başlat ---------- */
   function basla() {
     if (gsapVar) {
@@ -891,6 +906,7 @@
     }
     siraKur();
     seriKur();
+    vitrinIzKur();
     kapilarKur();
     girisler();
     perdeHalkaKur();

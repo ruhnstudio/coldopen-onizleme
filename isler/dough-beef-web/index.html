@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dough &amp; Beef · web sitesi · Cold Open Studio</title>
+<meta name="description" content="Dough &amp; Beef için yapılan web sitesi: ana sayfa, menü sayfası, konum. Ankara, 2026.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#26211D">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../font/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../font/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../isler.css?v=1211h">
+<style>
+/* bu sayfaya özel, en az hali: eğik not (ana.css'teki .not ile aynı), ekran görüntüsü ilk ekranı, ekran ızgaraları, ölçüm tablosu */
+.not{display:inline-block;background:#E8E6DF;color:#26211D;font-family:var(--mono);font-size:var(--m);line-height:1;padding:8px 12px;transform:rotate(-3deg)}
+.kahraman-ic .not{grid-column:1/13;justify-self:start;margin:6px 0 4px 6px}
+.kahraman picture,.kahraman picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.ek-not{margin-top:16px;max-width:62ch}
+.ekran-masa{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,56px) var(--oluk);margin-top:clamp(28px,4vw,56px)}
+.ekran-masa figure,.ekran-tel figure{margin:0}
+.ekran-masa img{width:100%;height:auto;border:1px solid rgba(232,230,223,.28)}
+.ekran-tel{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 12px;margin-top:clamp(40px,6vw,88px);max-width:1180px}
+.ekran-tel img{width:100%;height:auto;border:1px solid rgba(232,230,223,.28)}
+.ekran-masa figcaption,.ekran-tel figcaption{margin-top:8px}
+.olc{width:100%;max-width:900px;border-collapse:collapse;margin-top:clamp(28px,4vw,56px);font-family:var(--mono);font-size:var(--m);line-height:1.4}
+.olc th,.olc td{text-align:left;font-weight:400;padding:14px 12px 14px 0;border-bottom:1px solid rgba(232,230,223,.28);vertical-align:top}
+.olc thead th{color:var(--gri);border-top:1px solid rgba(232,230,223,.28)}
+.olc tbody th{color:var(--kagit)}
+.olc-yontem{margin-top:24px;max-width:70ch}
+.olc-yontem+.olc-yontem{margin-top:12px}
+.eylem{margin-top:clamp(28px,4vw,48px)}
+@media (min-width:900px){
+  .ekran-masa{grid-template-columns:repeat(3,1fr)}
+  .ekran-masa .buyuk{grid-column:1/4}
+  .ekran-tel{grid-template-columns:repeat(4,1fr);gap:24px var(--oluk)}
+  .olc th,.olc td{padding-right:24px}
+}
+</style>
+<script src="../isler.js?v=1211h" defer></script>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust" aria-label="Üst şerit">
+  <button class="durdur" type="button" aria-label="Videoları durdur" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button>
+  <a class="ust-isaret" href="../../" aria-label="Cold Open Studio, ana sayfa"><img src="../../logo/co-yazi-kagit-v1.svg" alt="Cold Open" width="107" height="20"></a>
+  <nav class="ust-menu" aria-label="Ana menü">
+    <a href="../../isler/">İşler</a>
+    <a href="../../pafta/">Pafta</a>
+    <a class="ust-mas" href="../../#hizmetler">Hizmetler</a>
+    <a class="ust-yazin" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20Markam%C4%B1z%20i%C3%A7in%20web%20sitesi%20d%C3%BC%C5%9F%C3%BCn%C3%BCyoruz%3B%20i%C5%9Fimizi%20ve%20%C5%9Fimdiki%20sitemizi%20anlatmak%20istiyorum." rel="noopener">İletişim</a>
+  </nav>
+</header>
+<main id="icerik" tabindex="-1">
+<section class="kahraman" aria-labelledby="db-baslik">
+  <picture>
+    <source media="(max-width:899px)" srcset="g/tel-ilk.webp" width="780" height="1688">
+    <img src="g/masa-ilk.webp" alt="Dough &amp; Beef sitesinin ilk ekranı: turuncu zeminde pizza ve burger, &quot;Hamuru biz yapıyoruz. Ekmeği de.&quot; başlığı" width="1440" height="900" decoding="async" fetchpriority="high">
+  </picture>
+  <div class="kahraman-ic">
+    <p class="not">taslak · onay bekliyor</p>
+    <h1 class="baslik" id="db-baslik">Dough &amp; Beef</h1>
+    <dl class="kunye-liste">
+      <div><dt>Müşteri</dt><dd>Dough &amp; Beef · Ankara</dd></div>
+      <div><dt>İş türü</dt><dd>Web sitesi</dd></div>
+      <div><dt>Yıl</dt><dd>2026</dd></div>
+      <div><dt>Yayın</dt><dd><a href="https://doughandbeef.com/" target="_blank" rel="noopener">doughandbeef.com ↗<span class="gizli"> (yeni sekmede açılır)</span></a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="bolum" aria-labelledby="neyaptik">
+  <h2 class="h2" id="neyaptik">Ne yaptık</h2>
+  <dl class="alanlar">
+    <div><dt>Ana sayfa</dt><dd>&ldquo;Hamuru biz yapıyoruz.&rdquo; başlığıyla açılan tek akış: burgerin katman katman kuruluşu, malzeme anatomisi, pizza ya da burger seçimi, hamur, damga, içecek, menü özeti ve konum.</dd></div>
+    <div><dt>Menü sayfası</dt><dd>Ayrı bir menü sayfası: ürün arama alanı ve dokuz bölüm bağlantısı.</dd></div>
+    <div><dt>Konum</dt><dd>Adres, çalışma düzeni, Google Haritalar'da yol tarifi, WhatsApp ve Instagram bağlantıları. Harita sayfanın içinde çizili.</dd></div>
+    <div><dt>Telefon önce</dt><dd>Stil dar ekrandan başlıyor; geniş ekran düzenleri çoğunlukla min-width sorgusuyla ekleniyor.</dd></div>
+    <div><dt>Hareket</dt><dd>Kaydırmaya bağlı sahneler gsap, ScrollTrigger ve Lenis ile. Hareket azaltma ya da veri tasarrufu açık cihazda hareketli kip açılmıyor.</dd></div>
+    <div><dt>Arama motoru</dt><dd>Restoran şeması (JSON-LD), robots.txt, iki adresli sitemap.xml, 404 sayfası, paylaşım görselleri.</dd></div>
+    <div><dt>Teknik yapı</dt><dd>Düz HTML, CSS ve JavaScript dosyaları. Yazı tipleri ve betikler site alanından geliyor. Ziyaretçi ölçümü yapan kod yok.</dd></div>
+  </dl>
+</section>
+
+<section class="bolum koyu" aria-labelledby="ekranlar">
+  <h2 class="h2" id="ekranlar">Ekranlar</h2>
+  <p class="kunye ek-not">Canlı siteden alınmış ekran görüntüleri, 11 Aralık 2026. Logo ve görseller Dough &amp; Beef'in; olduğu gibi gösteriliyor.</p>
+  <div class="ekran-masa">
+    <figure class="buyuk"><img src="g/masa-ilk.webp" alt="Dough &amp; Beef ana sayfası, masaüstü ilk ekran" width="1440" height="900" loading="lazy" decoding="async"><figcaption class="kunye">Masaüstü · ilk ekran · 1440×900</figcaption></figure>
+    <figure><img src="g/masa-kurulum.webp" alt="Masaüstü: &quot;Kat kat kuruluyor.&quot; bölümü, lacivert zeminde köfte ve eriyen peynir karesi" width="1440" height="900" loading="lazy" decoding="async"><figcaption class="kunye">Masaüstü · burger kuruluşu</figcaption></figure>
+    <figure><img src="g/masa-vitrin.webp" alt="Masaüstü: &quot;Pizza mı burger mi?&quot; bölümü, Veni Vidi Crispy burger" width="1440" height="900" loading="lazy" decoding="async"><figcaption class="kunye">Masaüstü · pizza mı burger mi</figcaption></figure>
+    <figure><img src="g/masa-konum.webp" alt="Masaüstü: &quot;Silahtar'dayız.&quot; bölümü, adres, çalışma düzeni ve çizili harita" width="1440" height="900" loading="lazy" decoding="async"><figcaption class="kunye">Masaüstü · konum</figcaption></figure>
+  </div>
+  <div class="ekran-tel">
+    <figure><img src="g/tel-ilk.webp" alt="Telefon: ilk ekran, turuncu zeminde başlık, Menüye bak düğmesi ve pizza" width="780" height="1688" loading="lazy" decoding="async"><figcaption class="kunye">Telefon · ilk ekran · 390×844</figcaption></figure>
+    <figure><img src="g/tel-kurulum.webp" alt="Telefon: &quot;Kat kat kuruluyor.&quot; bölümü, köfte ve eriyen peynir karesi" width="780" height="1688" loading="lazy" decoding="async"><figcaption class="kunye">Telefon · burger kuruluşu</figcaption></figure>
+    <figure><img src="g/tel-vitrin.webp" alt="Telefon: &quot;Pizza mı burger mi?&quot; bölümü, Veni Vidi Crispy burger" width="780" height="1688" loading="lazy" decoding="async"><figcaption class="kunye">Telefon · pizza mı burger mi</figcaption></figure>
+    <figure><img src="g/tel-konum.webp" alt="Telefon: &quot;Silahtar'dayız.&quot; bölümü, adres, çalışma düzeni ve yol tarifi düğmeleri" width="780" height="1688" loading="lazy" decoding="async"><figcaption class="kunye">Telefon · konum</figcaption></figure>
+  </div>
+  <p class="eylem"><a class="dugme" href="https://doughandbeef.com/" target="_blank" rel="noopener">Siteyi aç ↗<span class="gizli"> (yeni sekmede açılır)</span></a></p>
+</section>
+
+<section class="bolum" aria-labelledby="olcum">
+  <h2 class="h2" id="olcum">Ölçüm</h2>
+  <table class="olc">
+    <thead><tr><th scope="col">Canlı site</th><th scope="col">Telefon 390×844</th><th scope="col">Masaüstü 1440×900</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">En büyük öğe (LCP), ortanca ve aralık</th><td>1,1 sn (0,6 – 2,3)</td><td>1,3 sn (0,7 – 2,9)</td></tr>
+      <tr><th scope="row">İndirilen, video hariç</th><td>1,2 MB</td><td>1,9 MB</td></tr>
+      <tr><th scope="row">Mutfak videosu</th><td>1,0 MB</td><td>1,0 MB</td></tr>
+      <tr><th scope="row">İstek sayısı</th><td>57</td><td>58</td></tr>
+      <tr><th scope="row">Yerleşim kayması</th><td>0</td><td>0,001</td></tr>
+    </tbody>
+  </table>
+  <p class="kunye olc-yontem">ölçüm: 11 Aralık 2026, başsız Chrome, telefon profili ve masaüstü, doughandbeef.com. Sayfa açıldıktan sonra kaydırmadan 11 sn beklendi; beş tekrar. LCP'de beş ölçümün ortancası ve parantez içinde en düşüğü ile en yükseği var; ölçümler arasında epey oynadı. Öteki satırlar beş tekrarda aynı çıktı (indirilen bayt en çok 10 KB oynadı). İstek sayısı video dahil.</p>
+  <p class="kunye olc-yontem">Ağ ve işlemci kısıtlaması yok; gerçek telefon ve Safari ölçümü yok. Ziyaretçi sayısı yazılmadı: ölçüm kaydı bulunamadı.</p>
+</section>
+
+<section class="yaz" aria-labelledby="yaz-b">
+  <h2 class="h2" id="yaz-b">Bir site için yazın.</h2>
+  <div class="yaz-sag"><a class="dugme" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20Markam%C4%B1z%20i%C3%A7in%20web%20sitesi%20d%C3%BC%C5%9F%C3%BCn%C3%BCyoruz%3B%20i%C5%9Fimizi%20ve%20%C5%9Fimdiki%20sitemizi%20anlatmak%20istiyorum." rel="noopener">Sitenizi konuşalım</a></div>
+</section>
+</main>
+<footer class="kapanis" aria-label="Alt bilgi">
+  <div class="kapanis-ust">
+    <dl class="jenerik-satir">
+      <div><dt>Yapım</dt><dd>Cold Open Studio</dd></div>
+      <div><dt>Merkez</dt><dd>Ankara</dd></div>
+    </dl>
+    <svg class="kapanis-halka" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="81" transform="rotate(-25)"/></svg>
+  </div>
+  <div class="kapanis-orta">
+    <p class="kapanis-soz">Kimse jenerikle doğmaz.</p>
+    <p class="kunye kapanis-iletisim"><a href="https://www.instagram.com/coldopentr/" rel="noopener">@coldopentr</a><a href="tel:+905403120661">+90 540 312 06 61</a></p>
+    <p class="kunye kapanis-bag"><a href="../../isler/">İşler</a><a href="../../pafta/">Pafta</a><a href="../../kaynaklar/">Kaynaklar</a></p>
+  </div>
+  <img class="kapanis-yazi" src="../../logo/co-yazi-kahve-v1.svg" alt="Cold Open" width="981" height="186" loading="lazy">
+</footer>
+</body>
+</html>

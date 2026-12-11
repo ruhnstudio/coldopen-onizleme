@@ -198,6 +198,7 @@ section[id]{scroll-margin-top:64px}
 /* ---------- Vitrin: üç seçme iş ---------- */
 .vitrin{padding:var(--bosluk) var(--kenar) calc(var(--bosluk)*.5)}
 .vt-ust{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
+.vt-iz{display:none}
 .vt-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--oluk)}
 .vt-liste li:nth-child(2){margin-top:clamp(24px,5vw,80px)}
 .vt-is{display:block;text-decoration:none}
@@ -283,7 +284,7 @@ section[id]{scroll-margin-top:64px}
 .ol-is-tel{grid-column:10/12;border:1px solid var(--cizgi)}
 .ol-is-tel img{width:100%;height:auto}
 .ol-is figcaption{grid-column:1/13;margin-top:12px;position:relative;z-index:1;background:var(--derin)}
-.ol-canli{margin-left:.4em;min-height:0;padding:10px 0}
+.ol-canli{margin-left:.4em;min-height:0;padding:12px 0}
 
 /* ---------- 7 Kimlik: yatay seri ---------- */
 .seri{position:relative;padding:var(--bosluk) 0 clamp(48px,6vw,96px)}
@@ -349,7 +350,7 @@ section[id]{scroll-margin-top:64px}
 .kapanis-soz{font-size:var(--d2);font-weight:600;letter-spacing:-.045em;line-height:.96}
 .kapanis-iletisim,.kapanis-bag{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:4px 28px;flex-wrap:wrap}
 .kapanis-bag{margin-top:0}
-.kapanis-iletisim a,.kapanis-bag a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.kapanis-iletisim a,.kapanis-bag a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-underline-offset:4px}
 .kapanis-yazi{width:100%;height:auto}
 
 /* ---------- durdur ve imleç ---------- */
@@ -391,7 +392,7 @@ section[id]{scroll-margin-top:64px}
   .ust-ana .ust-yazi{height:16px}
   .ust-ana .ust-menu a:not(.ust-yazin){padding:0 7px}
   .ust-ana .ust-yazin{padding:0 12px!important;margin-left:2px}
-  .ust-ana .durdur{width:40px;height:40px;margin-right:0}
+  .ust-ana .durdur{width:44px;height:44px;margin-right:0}
   /* perde halkası telefonda şeridin altında ince bir satır: yüzen daire yok, içerik örtülmez */
   .perde-halka{position:absolute;left:0;right:0;top:100%;height:36px;min-height:0;margin:0;padding:0 var(--kenar);gap:8px;background:var(--ustbg,transparent)}
   .perde-halka svg{width:20px;height:20px;margin:0}
@@ -403,6 +404,8 @@ section[id]{scroll-margin-top:64px}
   .film{display:block}
   .film-kol{position:absolute;inset:0;opacity:0;transition:opacity .7s}
   .film-kol.on{opacity:1}
+  /* telefon: dikey video kaynağı 720×1280; ekranı doldurmak için büyütülmez, genişliğe oturur (en çok 9:16), üst şeridin altından başlar */
+  .film-kol video{position:absolute;left:0;top:var(--ust-y);width:100%;height:min(calc(100% - var(--ust-y)),177.78vw)}
   .ac-metin{top:calc(var(--ust-y) + 20px);bottom:auto}
   .ac-soru{font-size:clamp(44px,13.4vw,64px)}
   .ac-kir{display:none}
@@ -465,6 +468,22 @@ section[id]{scroll-margin-top:64px}
   .vt-liste{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--kenar);-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(var(--kenar)*-1);padding:0 var(--kenar)}
   .vt-liste::-webkit-scrollbar{display:none}
   .vt-liste li{flex:0 0 76%;scroll-snap-align:start;margin-top:0!important}
+  /* kaydırma izi: hangi kartta olunduğunu üç çizgi gösterir; durumu betik günceller */
+  .vt-tur{min-height:3em}
+  .vt-iz{display:flex;gap:6px;margin-top:18px}
+  .vt-iz i{display:block;width:24px;height:2px;background:var(--kagit);opacity:.3}
+  .vt-iz i.on{background:var(--buz);opacity:1}
+  /* perde halkası bağlantısı: görünen satır 36 px, dokunma alanı 44 px */
+  .perde-halka::after{content:"";position:absolute;left:0;right:0;top:0;bottom:-8px}
+}
+@media (max-width:379px){
+  .ust-ana .ust-menu a:not(.ust-yazin){padding:0 5px}
+}
+/* telefon: Kimlik şeridinde sıradaki maket görünsün; yatay maket genişliğin %80'i, dikey %60'ı, tabanları hizalı */
+@media (max-width:599px){
+  .seri-serit{align-items:flex-end;gap:14px}
+  .seri-serit img{height:auto;width:60vw;aspect-ratio:4/5}
+  .seri-serit .yatay img{width:80vw;aspect-ratio:3/2}
 }
 @media (max-width:359px){
   .ust-ana{padding-left:14px;padding-right:14px}

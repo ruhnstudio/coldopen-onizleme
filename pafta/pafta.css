@@ -89,6 +89,7 @@ html.pafta-kok,.pafta-sayfa{background:var(--kagit)}
 .yz-kaynakca li{counter-increment:k;position:relative;padding:12px 0 12px 3em;border-top:1px solid rgba(38,33,29,.16);overflow-wrap:anywhere}
 .yz-kaynakca li::before{content:counter(k,decimal-leading-zero);position:absolute;left:0;color:var(--petrol)}
 .yz-kaynakca em{font-style:italic}
+.yz-kaynakca code,.yz-kenar code{font-size:1em}
 .yz-kaynakca li{scroll-margin-top:calc(var(--ust-y) + 24px)}
 .yz-kaynakca li:target{background:rgba(38,33,29,.08)}
 .yz-geri{display:inline-grid;place-items:center;min-width:24px;min-height:24px;margin-left:.4em;text-decoration:none;border:1px solid rgba(38,33,29,.3)}
@@ -97,7 +98,7 @@ html.pafta-kok,.pafta-sayfa{background:var(--kagit)}
 /* kaynak işareti ve kenar notu: geniş ekranda not sağ kenarda, işaretin satırında;
    dar ekranda işarete dokununca paragrafın içinde açılır; betiksiz kipte bağ kaynakçaya iner */
 .yz-is{font-family:var(--mono);font-size:.6em;line-height:0;vertical-align:super;font-weight:400;letter-spacing:0}
-.yz-is a{display:inline-block;padding:.3em .35em;margin:-.3em 0;text-decoration:none;scroll-margin-top:calc(var(--ust-y) + 40vh)}
+.yz-is a{display:inline-block;line-height:1;padding:.2em .35em;margin:-.5em 0;text-decoration:none;scroll-margin-top:calc(var(--ust-y) + 40vh)}
 .yz-is a:hover,.yz-is a[aria-expanded="true"]{background:var(--petrol);color:var(--kagit)}
 .yz-is a:target{background:var(--petrol);color:var(--kagit)}
 .yz-kenar{display:none;font-family:var(--mono);font-size:var(--m);font-weight:400;line-height:1.45;letter-spacing:0;color:rgba(38,33,29,.74);overflow-wrap:anywhere}
@@ -142,7 +143,19 @@ html.pafta-kok,.pafta-sayfa{background:var(--kagit)}
   .yz-duzen{display:block}
   .yz-dizin{position:static;margin-bottom:36px}
   .yz-dizin a{min-height:44px;display:flex;align-items:center}
-  .yz-okuma{width:34px;height:34px;right:6px;background:var(--kagit);border-radius:50%}
+  /* halka sağ kenar boşluğunda durur, metne binmez (ölçü: sağ boşluk 26px, halka 30px) */
+  .pafta-sayfa main{padding-right:max(var(--kenar),26px)}
+  .pafta-sayfa .ust-menu a{min-width:44px;justify-content:center}
+  .yz-okuma{width:30px;height:30px;right:0}
+  /* kaynak işareti: görünür boyut 13px'ten küçük olmaz, dokunma alanı 44x44 */
+  .yz-is{font-size:.72em}
+  .yz-is a{position:relative}
+  .yz-is a::after{content:"";position:absolute;left:-14px;right:-14px;top:-14px;bottom:-14px}
+  .yz-geri{position:relative}
+  .yz-geri::after{content:"";position:absolute;inset:-12px}
+  .yz-kunye a{min-width:44px}
+  .yz-kaynak-durum a{position:relative}
+  .yz-kaynak-durum a::after{content:"";position:absolute;left:-6px;right:-6px;top:-14px;bottom:-14px}
   .yz-sn{grid-template-columns:minmax(0,1fr)}
   .yz-sn .kunye{grid-column:1}
   .yz-sn-ok{display:none}

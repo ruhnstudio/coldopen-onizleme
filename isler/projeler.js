@@ -96,6 +96,12 @@
     window.addEventListener('scroll', istek, { passive: true });
     window.addEventListener('resize', istek);
     document.addEventListener('visibilitychange', guncelle);
+    /* durdur yalnız videolu ızgara görünürken durur: altbilgideki dev yazıya binmez */
+    if (dugme && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (k) {
+        dugme.hidden = !k[k.length - 1].isIntersecting;
+      }, { threshold: 0 }).observe(izgara);
+    }
     if (dugme) {
       dugme.addEventListener('click', function () {
         elle = !elle;

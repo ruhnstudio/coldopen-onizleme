@@ -36,7 +36,7 @@ main:focus{outline:none}
 .ust-isaret{min-height:44px;min-width:44px;display:flex;align-items:center;text-decoration:none}
 .ust-isaret img{height:20px;width:auto}
 .ust-menu{display:flex;gap:clamp(4px,1.5vw,28px);font-family:var(--mono);font-size:var(--m)}
-.ust-menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none}
+.ust-menu a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 10px;text-decoration:none}
 .ust-menu a:hover,.ust-menu a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 .ust-yazin{border:1px solid currentColor;border-radius:999px;padding:0 16px!important}
 
@@ -174,7 +174,7 @@ body{padding-bottom:0!important}
 .kapanis-soz{font-size:var(--d2);font-weight:600;letter-spacing:-.045em;line-height:.96}
 .kapanis-iletisim,.kapanis-bag{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:4px 28px;flex-wrap:wrap}
 .kapanis-bag{margin-top:0}
-.kapanis-iletisim a,.kapanis-bag a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.kapanis-iletisim a,.kapanis-bag a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-underline-offset:4px}
 .kapanis-yazi{width:100%;height:auto}
   .jenerik-satir div{grid-template-columns:minmax(0,9em) 1fr}
   .kapanis-halka{width:52px;height:52px}
