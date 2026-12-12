@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ön kullanım ve ürünleştirilmiş paketler · Cold Open Studio</title>
+<title>Ön kullanım ve ürünleştirilmiş paketler · Cold Open</title>
 <meta name="description" content="Restoran, salon, atölye, gayrimenkul ofisi, mali müşavir ve oto servis için sektör hatları ile sabit kapsamlı film, web ve içerik paketleri.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#26211D">
-<meta property="og:title" content="Ön kullanım ve ürünleştirilmiş paketler · Cold Open Studio">
+<meta property="og:title" content="Ön kullanım ve ürünleştirilmiş paketler · Cold Open">
 <meta property="og:description" content="Boşa giden talep için dört sektör hattı ve sabit kapsamlı stüdyo paketleri. Merkez Ankara.">
 <meta property="og:image" content="og.png">
 <meta property="og:type" content="website">
@@ -195,14 +195,14 @@ button,input,textarea{font:inherit;color:inherit}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
 </style>
-<script src="gecis.js?v=1212b"></script>
+<script src="gecis.js?v=1212c"></script>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 
 <header class="ust" aria-label="Üst şerit">
   <div class="kapsayici ust-ic">
-    <a class="ust-isaret" href="index.html" aria-label="Cold Open Studio, ana sayfa">
+    <a class="ust-isaret" href="index.html" aria-label="Cold Open, ana sayfa">
       <img src="logo/co-yazi-kagit-v4.svg" alt="Cold Open" width="118" height="22">
     </a>
     <nav class="ust-menu" aria-label="Ana menü">
@@ -233,7 +233,6 @@ button,input,textarea{font:inherit;color:inherit}
     </div>
   </section>
 
-  <!-- Bolum 1: Sektor hatlari (11 Ara arastirma turu: v2_pazar_arastirmasi_11ara/00_SENTEZ) -->
   <section id="otomasyon" class="bolum acik-zemin" aria-labelledby="oto-baslik">
     <div class="kapsayici">
       <header class="bolum-bas">
@@ -277,7 +276,7 @@ button,input,textarea{font:inherit;color:inherit}
         <div>
           <p class="paket-no">Hat 02 · Gayrimenkul ofisi</p>
           <h3>İlk Saat Hattı</h3>
-          <p class="paket-soru">“İlandaki daire hala satılık mı?”</p>
+          <p class="paket-soru">“İlandaki daire hâlâ satılık mı?”</p>
         </div>
         <div class="paket-sag">
           <p>Ofisin WhatsApp hattına gelen talebe ilk yanıt otomatik gider: hangi ilan, ne zaman görmek istediği, nasıl ulaşılacağı sorulur ve sorumlu danışmana düşer. İlk saatte dönüş yapılmazsa ofis sorumlusu uyarılır. Gösterim saati seçilir, bir gün önce hatırlatılır.</p>
@@ -586,7 +585,7 @@ button,input,textarea{font:inherit;color:inherit}
       <a href="isler/">İşler</a>
       <a href="pafta/">Pafta</a>
       <a href="kaynaklar/">Kaynaklar</a>
-      <a href="https://orkuntaskin.com/" data-yerel="../orkuntaskin_v2/index.html">Kurucu portföyü</a>
+      <a href="https://orkuntaskin.com/">Kurucu portföyü</a>
       <a href="https://www.instagram.com/coldopentr/" rel="noopener">@coldopentr</a>
     </nav>
   </div>
@@ -594,11 +593,6 @@ button,input,textarea{font:inherit;color:inherit}
 
 <script>
 (function () {
-  if (location.protocol === "file:") {
-    const kurucu = document.querySelector("a[data-yerel]");
-    kurucu.setAttribute("href", kurucu.dataset.yerel);
-  }
-
   const dugmeler = Array.from(document.querySelectorAll(".cip-dugme"));
   const not = document.getElementById("mevcut-akis");
   const onizleme = document.getElementById("wa-onizleme");

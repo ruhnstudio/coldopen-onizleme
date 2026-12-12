@@ -1,4 +1,4 @@
-/* Cold Open Studio · sürüm 8 · tek ana zemin kahve; kağıt yalnız Pafta, buz yalnız kapanış */
+/* Cold Open · sürüm 8 · tek ana zemin kahve; kağıt yalnız Pafta, buz yalnız kapanış */
 @font-face{font-family:"Geist";src:url("font/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url("font/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
 /* ölçülü yedek yazı: Geist gelene kadar aynı genişlik ve aynı satır yüksekliği (upm 1000, çıkış 1005, iniş 295; ilerleme oranı fontTools ile ölçüldü) */

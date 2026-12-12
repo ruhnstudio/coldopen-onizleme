@@ -1,4 +1,4 @@
-/* Cold Open Studio · v7 · Kaynaklar rafı (projeler.css üstüne; aynı yazı tipleri ve renkler) */
+/* Cold Open · v7 · Kaynaklar rafı (projeler.css üstüne; aynı yazı tipleri ve renkler) */
 .raf-not{max-width:62ch;color:var(--gri)}
 .grup{padding:clamp(48px,7vw,104px) var(--kenar);border-top:1px solid rgba(232,230,223,.18)}
 .grup:nth-of-type(even){background:var(--kahve2)}

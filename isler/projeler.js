@@ -1,4 +1,4 @@
-/* Cold Open Studio · v7 · Projeler: sektör filtresi, kart açılışı, video politikası */
+/* Cold Open · v7 · Projeler: sektör filtresi, kart açılışı, video politikası */
 (function () {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var kok = document.documentElement;

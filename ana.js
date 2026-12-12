@@ -1,4 +1,4 @@
-/* Cold Open Studio · sürüm 8 */
+/* Cold Open · sürüm 8 */
 (function () {
   'use strict';
   var H = document.documentElement;
@@ -730,7 +730,7 @@
       el.istek.textContent = String(n);
       var alanSay = Object.keys(alan).length;
       bi.istek.textContent = alanSay <= 1 ? 'istek · hepsi bu alan adından' : 'istek · ' + alanSay + ' alan adından';
-      if (clsVar) { el.cls.textContent = sayi(cls, 2); bi.cls.textContent = 'puan · sıfır en iyisi'; }
+      if (clsVar) { el.cls.textContent = sayi(cls, 2); bi.cls.textContent = 'puan · sıfır = kayma yok'; }
       else { el.cls.textContent = 'yok'; bi.cls.textContent = 'bu tarayıcı ölçmüyor'; }
     }
     var gorunur = false, bekliyor = false;

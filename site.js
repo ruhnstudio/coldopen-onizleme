@@ -1,4 +1,4 @@
-/* Cold Open Studio · sürüm 7 */
+/* Cold Open · sürüm 7 */
 (function () {
   'use strict';
   var H = document.documentElement;
