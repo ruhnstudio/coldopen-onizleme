@@ -84,8 +84,6 @@ main:focus{outline:none}
 .k-gb{grid-column:1/4}
 .k-vega{grid-column:4/10;align-self:center}
 .k-db{grid-column:10/13;margin-top:clamp(0px,4vw,64px)}
-.k-oyak{grid-column:1/8;align-self:center}
-.k-etk{grid-column:8/13;margin-top:clamp(0px,6vw,96px)}
 .k-mcrm{grid-column:1/4}
 .k-dil{grid-column:4/7;margin-top:clamp(0px,6vw,96px)}
 .k-eti{grid-column:7/10}
