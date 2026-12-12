@@ -18,14 +18,15 @@
 <link rel="preload" href="font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="medya/sahne-restoran-poster.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="ana.css?v=1211g">
+<link rel="stylesheet" href="ana.css?v=1212a">
 <script>document.documentElement.classList.replace('nojs','js');setTimeout(function(){document.documentElement.classList.add('acildi')},9000)</script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="ana.js?v=1211g" defer></script>
+<script src="ana.js?v=1212a" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Cold Open Studio","description":"Film, web, kimlik ve yayın.","telephone":"+905403120661","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"sameAs":["https://www.instagram.com/coldopentr/"],"knowsAbout":["Çekim","İçerik","Kurgu","Reklam yönetimi","Web sitesi","Marka kimliği","Yapay zeka filmi"]}
 </script>
+<script src="gecis.js?v=1212a"></script>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -98,33 +99,27 @@
 
 <div class="perdeler">
 
-<!-- Perde 1 Film: aynı üç kare iki sırayla dizilir; kaydırınca 1 ile 3 yer değiştirir -->
+<!-- Perde 1 Film: kesit filmi (showreel). Masaüstünde kaydırdıkça pencere tam ekrana açılır; künye ekrandaki işi yazar -->
 <section id="film" class="perde pfilm" aria-labelledby="film-baslik" data-ust="#26211D">
   <header class="perde-bas">
     <p class="kunye perde-no"><span>Perde 1 / 4</span><span class="perde-cizgi" aria-hidden="true"></span></p>
     <h2 id="film-baslik" class="d0" data-yuksel>Film.</h2>
-    <p class="perde-iddia">Aynı üç kare, iki ayrı gece.</p>
+    <p class="perde-iddia" data-reel-iddia>Seçme işlerden kesitler.</p>
   </header>
-  <div class="sira">
-    <div class="sira-sahne">
-      <div class="sira-ust">
-        <p class="kunye sira-kunye">Es Cubells · etkinlik çekimi · üç kare</p>
-        <button class="sira-cevir" type="button" aria-describedby="sira-ipucu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg>Sırayı çevir</button>
+  <div class="reel" data-reel>
+    <div class="reel-sahne">
+      <div class="reel-kadraj">
+        <video class="reel-video" aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/showreel/reel-poster.webp" data-poster-tel="medya/showreel/reel-poster-tel.webp" data-masa="medya/showreel/reel-masa.mp4" data-tel="medya/showreel/reel-tel.mp4"></video><noscript><picture><source media="(max-width: 899px)" srcset="medya/showreel/reel-poster-tel.webp"><img class="nojs-poster" src="medya/showreel/reel-poster.webp" alt="" loading="lazy"></picture></noscript>
+        <button class="reel-oyna" type="button" hidden>Filmi oynat</button>
       </div>
-      <ol class="sira-kareler">
-        <li class="sira-k"><img src="medya/es-cubells/ec-09-mekan-genis.webp" alt="Geniş plan: kırmızı ışıkta dolu mekan" width="1600" height="1067" loading="lazy" decoding="async"><span class="kunye sira-et"><b>1</b>mekan</span></li>
-        <li class="sira-k"><img src="medya/es-cubells/ec-08-sahne-isigi-eller.webp" alt="Yakın plan: mikserin üstünde iki el" width="1600" height="1067" loading="lazy" decoding="async"><span class="kunye sira-et"><b>2</b>el</span></li>
-        <li class="sira-k"><img src="medya/es-cubells/ec-11-gece-eller-havada.webp" alt="Kalabalık: eller havada" width="1600" height="1067" loading="lazy" decoding="async"><span class="kunye sira-et"><b>3</b>kalabalık</span></li>
-      </ol>
-      <p id="sira-ipucu" hidden>Kareleri ok tuşlarıyla ya da sürükleyerek yeniden sıralayabilirsiniz.</p>
-      <p class="gorunmez sira-duyuru" aria-live="polite"></p>
-      <div class="sira-sozler">
-        <p class="sira-s sira-s1"><span class="kunye">1 · 2 · 3</span>Gece yükseliyor.</p>
-        <p class="sira-s sira-s2"><span class="kunye">3 · 2 · 1</span>Gece iniyor.</p>
+      <div class="reel-alt">
+        <p class="kunye reel-kunye" aria-hidden="true"><svg class="reel-halka" viewBox="-50 -50 100 100"><circle class="rh-iz" r="40" pathLength="360" transform="rotate(-25)"/><circle class="rh-yay" r="40" pathLength="360" transform="rotate(-25)"/></svg><span class="reel-no"></span><span class="reel-ad"></span><span class="reel-tur"></span></p>
+        <p class="kunye reel-imza">Çoğu Cold Open öncesi, Orkun Taşkın imzasıyla. <a class="eylem" href="isler/">Bütün işler →</a></p>
       </div>
-      <p class="sira-son"><span>Kareler aynı. Değişen yalnız <span class="cizili">sıra.<svg class="el el-alt" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 15C38 7 73 20 112 12S186 5 224 13 270 16 295 9"/></svg></span></span> <a class="eylem" href="pafta/plan-sirasi-anlam-kurar/">Pafta 03: plan sırası →</a></p>
+      <p class="gorunmez" data-reel-liste>Filmde geçen işler: Marka gecesi, OYAK Çimento, Danış Bodrum, Fabrika şenliği, Vega Cadde, Sahil etkinliği, Ruins Luxury Resort.</p>
     </div>
   </div>
+  <script type="application/json" id="reel-plan">{"masa":[{"b":0.0,"ad":"Marka gecesi","tur":"etkinlik filmi"},{"b":2.0,"ad":"OYAK Çimento","tur":"kurumsal film"},{"b":3.8,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":4.84,"ad":"Fabrika şenliği","tur":"etkinlik filmi"},{"b":5.6,"ad":"Vega Cadde","tur":"gayrimenkul filmi · havadan"},{"b":7.4,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":8.4,"ad":"Marka gecesi","tur":"etkinlik filmi"},{"b":9.28,"ad":"Sahil etkinliği","tur":"saha filmi"},{"b":10.08,"ad":"OYAK Çimento","tur":"kurumsal film"},{"b":11.88,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":13.04,"ad":"Fabrika şenliği","tur":"etkinlik filmi"},{"b":13.76,"ad":"Sahil etkinliği","tur":"saha filmi"},{"b":14.4,"ad":"Vega Cadde","tur":"gayrimenkul filmi · havadan"},{"b":16.0,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":16.56,"ad":"Sahil etkinliği","tur":"saha filmi"},{"b":17.36,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":18.4,"ad":"Vega Cadde","tur":"gayrimenkul filmi · havadan"},{"b":20.0,"ad":"Sahil etkinliği","tur":"saha filmi"},{"b":20.56,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":21.52,"ad":"OYAK Çimento","tur":"kurumsal film"}],"tel":[{"b":0.0,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":1.8,"ad":"Fabrika şenliği","tur":"etkinlik filmi"},{"b":2.56,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":3.6,"ad":"Sahil etkinliği","tur":"saha filmi"},{"b":4.4,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":6.32,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":7.48,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":9.08,"ad":"Sahil etkinliği","tur":"saha filmi"},{"b":9.88,"ad":"Ruins Luxury Resort","tur":"etkinlik filmi · konser"},{"b":11.28,"ad":"Fabrika şenliği","tur":"etkinlik filmi"},{"b":12.0,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":13.0,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":13.72,"ad":"Marka gecesi","tur":"etkinlik filmi"},{"b":14.6,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":16.36,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":16.92,"ad":"Sahil etkinliği","tur":"saha filmi"},{"b":17.48,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":19.28,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":20.24,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"}],"poster":{"masa":1,"tel":0}}</script>
 </section>
 
 <!-- Perde 2 Web: bu sayfa, ziyaretçinin cihazında ölçülür -->
@@ -174,16 +169,14 @@
       <p class="seri-satir">Kendi kimliğimizi de aynı kılavuzla kurduk. Nesneler makettir; sahneler yapay zeka ile üretildi, logo kodla basıldı.</p>
     </div>
     <ul class="seri-serit">
-      <li class="yatay"><img src="medya/kimlik/k-01-sapka.webp" alt="Maket: set kasasının üstünde, önünde açık halka işareti olan kahve şapka" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · şapka</span></li>
-      <li><img src="medya/kimlik/k-02-kibrit.webp" alt="Maket: üstünde Cold Open Studio yazan kibrit kutusu" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · kibrit</span></li>
-      <li class="yatay"><img src="medya/kimlik/k-03-set-masasi.webp" alt="Maket: set masasında etiketli ekipman kasası ve objektif" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · ekipman etiketi</span></li>
-      <li><img src="medya/kimlik/k-04-ayakli-tabela.webp" alt="Maket: stüdyo girişinde ayaklı tabela" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · ayaklı tabela</span></li>
-      <li class="yatay"><img src="medya/kimlik/k-05-buz-kutusu.webp" alt="Maket: sette, üstünde Cold Open Studio yazan buz kutusu" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · buz kutusu</span></li>
-      <li><img src="medya/kimlik/k-06-telefon.webp" alt="Maket: masada, açılış ekranında işaret olan telefon" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · açılış ekranı</span></li>
-      <li class="yatay"><img src="medya/kimlik/k-07-isikli-kutu.webp" alt="Maket: kapı üstünde ışıklı kutu tabela" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · ışıklı kutu</span></li>
-      <li><img src="medya/kimlik/k-08-sandalye.webp" alt="Maket: sırtında Cold Open yazan set sandalyesi" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · set sandalyesi</span></li>
-      <li class="yatay"><img src="medya/kimlik/k-09-kurgu-masasi.webp" alt="Maket: kurgu masasında, kapağında işaret çıkartması olan dizüstü" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · çıkartma</span></li>
-      <li><img src="medya/kimlik/k-10-canta.webp" alt="Maket: askıda, üstünde Cold Open yazan bez çanta" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · bez çanta</span></li>
+      <li class="yatay"><img src="medya/kimlik_v2/k2-09-neon-duvari.webp" alt="Maket: koyu duvarda arkadan aydınlatılmış açık halka işareti" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · ışıklı duvar işareti</span></li>
+      <li><img src="medya/kimlik_v2/k2-01-kabartma.webp" alt="Maket: krem kağıtta kabartma açık halka işareti" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · kabartma kağıt</span></li>
+      <li><img src="medya/kimlik_v2/k2-05-tabela.webp" alt="Maket: duvarda kahve zeminli yuvarlak çıkma tabela" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · çıkma tabela</span></li>
+      <li class="yatay"><img src="medya/kimlik_v2/k2-08-film-kutusu.webp" alt="Maket: masa lambası altında etiketinde işaret olan film kutusu" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · film kutusu</span></li>
+      <li><img src="medya/kimlik_v2/k2-06-isik.webp" alt="Maket: açık duvara düşen açık halka biçiminde ışık" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · ışık izi</span></li>
+      <li><img src="medya/kimlik_v2/k2-04-tisort.webp" alt="Maket: sırtında büyük açık halka işareti olan krem tişört" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · tişört</span></li>
+      <li class="yatay"><img src="medya/kimlik_v2/k2-07-kupa.webp" alt="Maket: sette ekipman arabasının üstünde işaretli emaye kupa" width="1350" height="900" loading="lazy" decoding="async"><span class="kunye">maket · emaye kupa</span></li>
+      <li><img src="medya/kimlik_v2/k2-10-kartvizit.webp" alt="Maket: mermer üstünde kahve kartvizit ve zarf" width="720" height="900" loading="lazy" decoding="async"><span class="kunye">maket · kartvizit</span></li>
     </ul>
   </div>
   </div>
@@ -208,11 +201,11 @@
 
 </div>
 
-<!-- Vitrin: üç seçme iş; ayrıntı ayrı sayfada -->
+<!-- Vitrin: üç seçme müşteri işi; Es Cubells vaka sayfasına, ötekiler İşler sayfasındaki kartına gider -->
 <section id="isler" class="plaka vitrin" aria-labelledby="isler-baslik" data-ust="#26211D" style="--zem:#26211D;--onceki:#E8E6DF">
   <div class="zemin" aria-hidden="true"></div><svg class="zemin-halka" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49.5" pathLength="360" transform="rotate(-25)"/></svg>
   <div class="vt-ust">
-    <div><p class="kunye etiket">Vitrin</p><h2 id="isler-baslik" class="d2" data-yuksel>Seçili işler</h2></div>
+    <div><p class="kunye etiket">Vitrin</p><h2 id="isler-baslik" class="d2" data-yuksel>Seçili işler</h2><p class="kunye vt-imza">Üçü de Cold Open öncesi, Orkun Taşkın imzasıyla.</p></div>
     <a class="eylem" href="isler/">Bütün işler →</a>
   </div>
   <ul class="vt-liste">
@@ -222,17 +215,17 @@
       <span class="vt-ad">Es Cubells</span>
       <span class="vt-satir">Reklam yönetimi, duyuru filmleri, etkinlik çekimi, canlı set.</span>
     </a></li>
-    <li><a class="vt-is" href="isler/uzman-atolye/">
-      <span class="vt-medya"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/uzman/uzman-duvar-poster.webp" data-src="medya/uzman/uzman-duvar-dongu.mp4"></video><noscript><img class="nojs-poster" src="medya/uzman/uzman-duvar-poster.webp" alt="" loading="lazy"></noscript></span>
-      <span class="kunye vt-tur"><span>02</span>Reels kurgusu · Ankara · 2026</span>
-      <span class="vt-ad">Sunset Social Club</span>
-      <span class="vt-satir">23 hocanın Reels kurgusu ve kapanış filmi.</span>
+    <li><a class="vt-is" href="isler/#ruins">
+      <span class="vt-medya"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/ruins-hava-dikey-poster.webp" data-src="medya/ruins-hava-dikey.mp4"></video><noscript><img class="nojs-poster" src="medya/ruins-hava-dikey-poster.webp" alt="" loading="lazy"></noscript></span>
+      <span class="kunye vt-tur"><span>02</span>Konaklama · Bodrum · havadan</span>
+      <span class="vt-ad">Ruins Luxury Resort</span>
+      <span class="vt-satir">Konaklama filmi: havadan kıyı, iskele ve koy.</span>
     </a></li>
-    <li><a class="vt-is" href="isler/ssc-kimlik/">
-      <span class="vt-medya"><img src="isler/ssc-kimlik/g/ssc-01-kasim-kapak.webp" alt="Sunset Social Club Kasım atölye takvimi kapağı" width="1080" height="1350" loading="lazy" decoding="async"></span>
-      <span class="kunye vt-tur"><span>03</span>Kimlik · Ankara · 2026</span>
-      <span class="vt-ad">Sunset Social Club</span>
-      <span class="vt-satir">Kulübün takvim, kapak ve afiş şablonu.</span>
+    <li><a class="vt-is" href="isler/#danis">
+      <span class="vt-medya"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/danis-vitrin-poster.webp" data-src="medya/danis-vitrin.mp4"></video><noscript><img class="nojs-poster" src="medya/danis-vitrin-poster.webp" alt="" loading="lazy"></noscript></span>
+      <span class="kunye vt-tur"><span>03</span>Gastronomi · Bodrum</span>
+      <span class="vt-ad">Danış Bodrum</span>
+      <span class="vt-satir">Fırın, bar ve sofra: mekânın gastronomi filmi.</span>
     </a></li>
   </ul>
   <div class="vt-iz" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -247,13 +240,13 @@
     <li class="hz" data-i="1"><p class="kunye hz-no">02</p><h3>İçerik</h3><p class="hz-satir">Konuşan kafa Reels'lerinden etkinlik filmlerine, düzenli sosyal medya içeriği.</p>
       <figure class="hz-kanit"><img src="medya/icerik-db-gonderi.webp" alt="Dough &amp; Beef site duyurusu gönderisi: pizza ve telefonda site" width="720" height="900" loading="lazy" decoding="async"><figcaption class="kunye">Dough &amp; Beef · site duyurusu</figcaption></figure></li>
     <li class="hz" data-i="2"><p class="kunye hz-no">03</p><h3>Kurgu ve edit</h3><p class="hz-satir">Çektiğiniz görüntüyü keser, altyazılar, sesini ve rengini dengeleriz.</p>
-      <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/uzman/uzman-duvar-poster.webp" data-src="medya/uzman/uzman-duvar-dongu.mp4"></video><noscript><img class="nojs-poster" src="medya/uzman/uzman-duvar-poster.webp" alt="" loading="lazy"></noscript><figcaption class="kunye">Sunset Social Club · hoca Reels'leri</figcaption></figure></li>
+      <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/showreel/kurgu-kesit-poster.webp" data-src="medya/showreel/kurgu-kesit.mp4"></video><noscript><img class="nojs-poster" src="medya/showreel/kurgu-kesit-poster.webp" alt="" loading="lazy"></noscript><figcaption class="kunye">Kesit filmi · müşteri işlerinden kurgu</figcaption></figure></li>
     <li class="hz" data-i="3"><p class="kunye hz-no">04</p><h3>Reklam yönetimi</h3><p class="hz-satir">Instagram ve Facebook reklamını kurarız; çıkan sayıyı olduğu gibi raporlarız.</p>
       <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/duyuru-dikey-poster.webp" data-src="medya/duyuru-dikey-dongu.mp4"></video><noscript><img class="nojs-poster" src="medya/duyuru-dikey-poster.webp" alt="" loading="lazy"></noscript><figcaption class="kunye">Es Cubells · duyuru filmi</figcaption></figure></li>
     <li class="hz" data-i="4"><p class="kunye hz-no">05</p><h3>Web sitesi</h3><p class="hz-satir">Önce telefon için tasarlanır; alan adı sizin adınıza alınır.</p>
       <figure class="hz-kanit"><img src="medya/web-db-telefon.webp" alt="Dough &amp; Beef sitesinin telefon ilk ekranı" width="390" height="844" loading="lazy" decoding="async"><figcaption class="kunye">Dough &amp; Beef · web sitesi</figcaption></figure></li>
     <li class="hz" data-i="5"><p class="kunye hz-no">06</p><h3>Marka kimliği</h3><p class="hz-satir">Logo, renk, yazı düzeni ve nerede nasıl kullanılacağını gösteren kılavuz.</p>
-      <figure class="hz-kanit"><img src="isler/ssc-kimlik/g/ssc-01-kasim-kapak.webp" alt="Sunset Social Club Kasım atölye takvimi kapağı" width="1080" height="1350" loading="lazy" decoding="async"><figcaption class="kunye">Sunset Social Club · takvim kapağı</figcaption></figure></li>
+      <figure class="hz-kanit"><img src="medya/kimlik_v2/k2-01-kabartma.webp" alt="Maket: krem kağıtta kabartma açık halka işareti" width="720" height="900" loading="lazy" decoding="async"><figcaption class="kunye">Cold Open · kendi kimliğimiz · maket</figcaption></figure></li>
     <li class="hz" data-i="6"><p class="kunye hz-no">07</p><h3>Yapay zeka filmi</h3><p class="hz-satir">Çekilemeyen sahne için, gerçek kareden. Hangi sahnenin üretildiği teslimde yazılır.</p>
       <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="isler/ssc-kimlik/g/ssc-09-krizalit-hareketli-poster.webp" data-src="isler/ssc-kimlik/g/ssc-09-krizalit-hareketli.mp4"></video><noscript><img class="nojs-poster" src="isler/ssc-kimlik/g/ssc-09-krizalit-hareketli-poster.webp" alt="" loading="lazy"></noscript><figcaption class="kunye">Sunset Social Club · Krizalit · yapay zeka ile üretildi</figcaption></figure></li>
   </ul>
