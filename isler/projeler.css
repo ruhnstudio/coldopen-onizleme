@@ -154,6 +154,8 @@ main:focus{outline:none}
 @view-transition{navigation:auto}
 .yaz{background:var(--buz);color:#26211D}
 .yaz .dugme{background:#26211D;color:var(--buz)}
+.yaz-yol{margin:14px 0 0;color:rgba(38,33,29,.8);display:flex;flex-wrap:wrap;column-gap:24px}
+.yaz-yol a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 .yaz :focus-visible,.alt :focus-visible{outline-color:#26211D}
 .alt{background:var(--buz);color:#26211D;border-top:1px solid rgba(38,33,29,.22)}
 .alt .kunye,.alt a{color:#26211D}

@@ -195,7 +195,7 @@ button,input,textarea{font:inherit;color:inherit}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
 </style>
-<script src="gecis.js?v=1212c"></script>
+<script src="gecis.js?v=1214b"></script>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -534,7 +534,7 @@ button,input,textarea{font:inherit;color:inherit}
           <div class="secim-grup">
             <span class="secim-baslik">1. İşletmenizin alanı</span>
             <div class="cip-liste" role="group" aria-label="İşletmenizin alanı">
-              <button type="button" class="cip-dugme" data-grup="sektor" data-deger="Restoran, salon, atölye" aria-pressed="true">Restoran, salon, atölye</button>
+              <button type="button" class="cip-dugme" data-grup="sektor" data-deger="Restoran, salon, atölye" aria-pressed="false">Restoran, salon, atölye</button>
               <button type="button" class="cip-dugme" data-grup="sektor" data-deger="Gayrimenkul ofisi" aria-pressed="false">Gayrimenkul ofisi</button>
               <button type="button" class="cip-dugme" data-grup="sektor" data-deger="Mali müşavir" aria-pressed="false">Mali müşavir</button>
               <button type="button" class="cip-dugme" data-grup="sektor" data-deger="Oto servis" aria-pressed="false">Oto servis</button>
@@ -545,7 +545,7 @@ button,input,textarea{font:inherit;color:inherit}
           <div class="secim-grup">
             <span class="secim-baslik">2. İlgilendiğiniz paket</span>
             <div class="cip-liste" role="group" aria-label="İlgilendiğiniz paket">
-              <button type="button" class="cip-dugme" data-grup="paket" data-sektor="Restoran, salon, atölye" data-deger="Boşalan Yer Hattı" aria-pressed="true">Boşalan Yer</button>
+              <button type="button" class="cip-dugme" data-grup="paket" data-sektor="Restoran, salon, atölye" data-deger="Boşalan Yer Hattı" aria-pressed="false">Boşalan Yer</button>
               <button type="button" class="cip-dugme" data-grup="paket" data-sektor="Gayrimenkul ofisi" data-deger="İlk Saat Hattı" aria-pressed="false">İlk Saat</button>
               <button type="button" class="cip-dugme" data-grup="paket" data-sektor="Mali müşavir" data-deger="Ay Sonu Belge Hattı" aria-pressed="false">Ay Sonu Belge</button>
               <button type="button" class="cip-dugme" data-grup="paket" data-sektor="Oto servis" data-deger="Araç Durum Hattı" aria-pressed="false">Araç Durum</button>
@@ -561,11 +561,11 @@ button,input,textarea{font:inherit;color:inherit}
           </div>
 
           <div class="onizleme-kutu" id="wa-onizleme" aria-live="polite">
-            Merhaba, Cold Open ön kullanım sayfasından yazıyorum. Alanımız: Restoran, salon, atölye. İlgilendiğimiz paket: Boşalan Yer Hattı. Kapsam ve ön kullanım koşullarını görüşmek istiyoruz.
+            Merhaba, Cold Open ön kullanım sayfasından yazıyorum. Hangi hattın bize uyduğunu konuşmak istiyoruz.
           </div>
 
           <p style="margin-top:18px">
-            <a id="wa-gonder" class="dugme dugme-acik" style="width:100%" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20%C3%B6n%20kullan%C4%B1m%20sayfas%C4%B1ndan%20yaz%C4%B1yorum.%20Alan%C4%B1m%C4%B1z%3A%20Restoran%2C%20salon%2C%20at%C3%B6lye.%20%C4%B0lgilendi%C4%9Fimiz%20paket%3A%20Bo%C5%9Falan%20Yer%20Hatt%C4%B1.%20Kapsam%20ve%20%C3%B6n%20kullan%C4%B1m%20ko%C5%9Fullar%C4%B1n%C4%B1%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyoruz." rel="noopener">WhatsApp’tan ön kullanım teklifi iste ↗</a>
+            <a id="wa-gonder" class="dugme dugme-acik" style="width:100%" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20%C3%B6n%20kullan%C4%B1m%20sayfas%C4%B1ndan%20yaz%C4%B1yorum.%20Hangi%20hatt%C4%B1n%20bize%20uydu%C4%9Funu%20konu%C5%9Fmak%20istiyoruz." rel="noopener">WhatsApp’tan ön kullanım teklifi iste ↗</a>
           </p>
           <p class="kosul-satiri">Kurulum tarihi, erişim ihtiyaçları ve başlangıç koşulları yazılı teklifte netleşir.</p>
         </div>
@@ -611,21 +611,25 @@ button,input,textarea{font:inherit;color:inherit}
   }
 
   function guncelle() {
-    const sektor = secili("sektor").dataset.deger;
-    const paket = secili("paket").dataset.deger;
+    // seçim isteğe bağlı: hiçbir şey seçilmezse genel mesaj gider
+    const sektorDugme = secili("sektor");
+    const paketDugme = secili("paket");
     const ek = not.value.trim() ? " Bugünkü takip şeklimiz: " + not.value.trim() : "";
-    const metin = "Merhaba, Cold Open ön kullanım sayfasından yazıyorum. Alanımız: " +
-      sektor + ". İlgilendiğimiz paket: " + paket +
-      ". Kapsam ve ön kullanım koşullarını görüşmek istiyoruz." + ek;
+    let metin = "Merhaba, Cold Open ön kullanım sayfasından yazıyorum.";
+    if (sektorDugme) metin += " Alanımız: " + sektorDugme.dataset.deger + ".";
+    metin += paketDugme
+      ? " İlgilendiğimiz paket: " + paketDugme.dataset.deger + ". Kapsam ve ön kullanım koşullarını görüşmek istiyoruz."
+      : " Hangi hattın bize uyduğunu konuşmak istiyoruz.";
+    metin += ek;
     onizleme.textContent = metin;
-    hedef.searchParams.set("text", metin);
-    gonder.href = hedef.href;
+    // boşluk %20 olarak kodlanır; searchParams "+" yazar, bazı WhatsApp istemcileri onu harf olarak gösterir
+    gonder.href = hedef.origin + hedef.pathname + "?text=" + encodeURIComponent(metin);
   }
 
   function paketiSec(deger) {
     sec("paket", deger);
-    const sektor = secili("paket").dataset.sektor;
-    if (sektor) sec("sektor", sektor);
+    const paket = secili("paket");
+    if (paket && paket.dataset.sektor) sec("sektor", paket.dataset.sektor);
   }
 
   dugmeler.forEach(dugme => {
@@ -635,7 +639,7 @@ button,input,textarea{font:inherit;color:inherit}
       } else {
         sec("sektor", dugme.dataset.deger);
         const paket = secili("paket");
-        if (paket.dataset.sektor && paket.dataset.sektor !== dugme.dataset.deger) {
+        if (paket && paket.dataset.sektor && paket.dataset.sektor !== dugme.dataset.deger) {
           const uygun = dugmeler.find(aday => aday.dataset.sektor === dugme.dataset.deger) ||
             dugmeler.find(aday => aday.dataset.grup === "paket" && !aday.dataset.sektor);
           paketiSec(uygun.dataset.deger);

@@ -103,4 +103,79 @@
     }).catch(function () {});
     e.viewTransition.finished.finally(function () { d.classList.remove('kapi-gecis'); });
   });
+
+  /* Telefonda sabit yazma çubuğu (14 Ara 2026; nöropazarlama raporu 01, madde 1).
+     Yalnız 899 px ve altında. İlk ekran geçilince görünür; iletişim bölümü, başvuru formu ve alt bilgi ekrandayken çekilir.
+     Mesaj sayfanın kendi WhatsApp bağlantısından alınır: vaka sayfasında vakanın mesajı, ana sayfada seçilen türün mesajı. */
+  var CUBUK_GENEL = 'https://wa.me/905403120661?text=' +
+    encodeURIComponent('Merhaba, Cold Open sitesinden yazıyorum. İşimizi anlatmak istiyorum.');
+  function yazCubugu() {
+    if (!document.body || !window.IntersectionObserver || !window.matchMedia || document.querySelector('.yaz-cubuk')) return;
+    var dar = matchMedia('(max-width: 899px)');
+    var kaynakSec = '.ust-yazin[href*="wa.me/905403120661"], #wa-dugme, #wa-gonder, .yaz a[href*="wa.me/905403120661"]';
+
+    var cs = document.createElement('style');
+    cs.textContent =
+      '.yaz-cubuk{display:none}' +
+      '@media (max-width:899px){' +
+      '.yaz-cubuk{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;justify-content:center;' +
+      'min-height:52px;padding:0 20px;border:1px solid #26211D;border-radius:999px;background:#E8E6DF;color:#26211D;' +
+      'font:500 16px/1.2 "Geist","Geist Yedek",system-ui,sans-serif;text-decoration:none;' +
+      'opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .3s cubic-bezier(.65,0,.35,1),visibility 0s linear .3s}' +
+      '.yaz-cubuk.acik{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.65,0,.35,1)}' +
+      '.yaz-cubuk.sag-bos{right:68px}' +
+      '.yaz-cubuk:focus-visible{outline:2px solid #26211D;outline-offset:-6px}}' +
+      '@media (prefers-reduced-motion:reduce){.yaz-cubuk,.yaz-cubuk.acik{transition:none;transform:none}}' +
+      '@media print{.yaz-cubuk{display:none!important}}';
+    document.head.appendChild(cs);
+
+    var a = document.createElement('a');
+    a.className = 'yaz-cubuk';
+    a.rel = 'noopener';
+    a.textContent = "WhatsApp'tan yazın";
+    function hedef() {
+      var k = document.querySelector(kaynakSec);
+      return k ? k.getAttribute('href') : CUBUK_GENEL;
+    }
+    a.href = hedef();
+    // ana sayfada tür seçilince mesaj değişir: tıklama anında güncel bağlantı alınır
+    a.addEventListener('click', function () { a.href = hedef(); });
+    document.body.appendChild(a);
+
+    var ekranda = 0;
+    var gozcu = new IntersectionObserver(function (girdiler) {
+      girdiler.forEach(function (g) {
+        if (g.isIntersecting !== !!g.target._cubukGor) {
+          g.target._cubukGor = g.isIntersecting;
+          ekranda += g.isIntersecting ? 1 : -1;
+        }
+      });
+      guncelle();
+    });
+    document.querySelectorAll('#yazin, .yaz, .kapanis, #basvuru').forEach(function (el) { gozcu.observe(el); });
+
+    var engel = document.querySelectorAll('.durdur, .yz-okuma, .alt-cubuk');
+    function guncelle() {
+      var goster = dar.matches && window.scrollY > innerHeight * 0.6 && ekranda === 0;
+      if (goster) {
+        // sağ altta görünür sabit düğme varsa (durdur, okuma halkası) çubuk ona yer bırakır
+        var sag = false;
+        for (var i = 0; i < engel.length; i++) {
+          if (engel[i].getClientRects().length && getComputedStyle(engel[i]).position === 'fixed') { sag = true; break; }
+        }
+        a.classList.toggle('sag-bos', sag);
+      }
+      a.classList.toggle('acik', goster);
+    }
+    var bekliyor = false;
+    addEventListener('scroll', function () {
+      if (bekliyor) return;
+      bekliyor = true;
+      requestAnimationFrame(function () { bekliyor = false; guncelle(); });
+    }, { passive: true });
+    if (dar.addEventListener) dar.addEventListener('change', guncelle);
+    guncelle();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', yazCubugu);
+  else yazCubugu();
 })();
