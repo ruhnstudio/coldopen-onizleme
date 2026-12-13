@@ -436,7 +436,7 @@
         if (basladi && esik.matches === masaustu && genis.matches === genisIlk) konumSon = (i === 0 && scrollY < 40) ? null : { i: i, o: (y - r.top) / r.height };
         renk = el.getAttribute('data-ust');
         a = el.hasAttribute('data-acik');
-        // kapı açılmadan plaka hâlâ önceki zemindedir
+        // kapı açılmadan plaka hala önceki zemindedir
         if (el.classList.contains('plaka') && H.classList.contains('kapili') && !el.classList.contains('acik')) {
           renk = getComputedStyle(el).getPropertyValue('--onceki').trim() || renk;
           a = renk.toUpperCase() !== '#26211D' && renk.toUpperCase() !== '#1B1714';
