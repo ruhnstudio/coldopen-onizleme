@@ -184,6 +184,21 @@
   var acAlt = qs('.ac-alt');
   var filmKollar = qsa('.film-kol');
   var filmAdlar = qsa('.film-ad');
+  // açılış kolonları kesit filmidir: etiket o an ekrandaki işin adını yazar (data-kunye: [[başlangıç sn, ad], ...])
+  filmKollar.forEach(function (kol) {
+    var v = qs('video', kol), ad = qs('.film-ad', kol), plan = [], son = -1;
+    try { plan = JSON.parse(kol.getAttribute('data-kunye') || '[]'); } catch (e) { plan = []; }
+    if (!v || !ad || plan.length < 2) return;
+    function yaz() {
+      var t = v.currentTime || 0, i = 0;
+      for (var j = 0; j < plan.length; j++) if (t >= plan[j][0] - 0.04) i = j;
+      if (i !== son) { son = i; ad.textContent = plan[i][1]; }
+    }
+    if (v.requestVideoFrameCallback) {
+      var kare = function () { yaz(); v.requestVideoFrameCallback(kare); };
+      v.requestVideoFrameCallback(kare);
+    } else v.addEventListener('timeupdate', yaz);
+  });
   var h1 = null;
   var acTl = null, acBasladi = false;
   var md = { g: 0, yay: 90, tik: 0 };      // giriş oranı, yay açısı, tık dönüşü

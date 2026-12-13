@@ -17,12 +17,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="medya/sahne-restoran-poster.webp" as="image" type="image/webp">
+<link rel="preload" href="medya/sahne-emlak-poster.webp?v=1213a" as="image" type="image/webp">
 <link rel="stylesheet" href="ana.css?v=1212c">
 <script>document.documentElement.classList.replace('nojs','js');setTimeout(function(){document.documentElement.classList.add('acildi')},9000)</script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="ana.js?v=1212c" defer></script>
+<script src="ana.js?v=1213a" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://coldopen.tr/#kurulus","name":"Cold Open","url":"https://coldopen.tr/","founder":{"@type":"Person","@id":"https://orkuntaskin.com/#kisi","name":"Orkun Taşkın","url":"https://orkuntaskin.com/"},"description":"Film, web, kimlik ve yayın.","telephone":"+905403120661","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"sameAs":["https://www.instagram.com/coldopentr/"],"knowsAbout":["Çekim","İçerik","Kurgu","Reklam yönetimi","Web sitesi","Marka kimliği","Yapay zeka filmi"]}
 </script>
@@ -60,17 +60,17 @@
 <section id="acilis" class="acilis" aria-labelledby="soru" data-ust="transparent">
   <div class="ac-sahne">
     <div class="film" aria-hidden="true">
-      <div class="film-kol">
-        <video muted loop playsinline preload="none" data-poster="medya/sahne-emlak-poster.webp" data-masa="medya/sahne-emlak-masa.mp4" data-tel="medya/sahne-emlak-tel.mp4"></video><noscript><img class="nojs-poster" src="medya/sahne-emlak-poster.webp" alt="" loading="lazy"></noscript>
-        <p class="kunye film-ad">Grand Blanco Villaları</p>
-      </div>
-      <div class="film-kol">
-        <video muted loop playsinline preload="none" data-poster="medya/sahne-konaklama-poster.webp" data-masa="medya/sahne-konaklama-masa.mp4" data-tel="medya/sahne-konaklama-tel.mp4"></video><noscript><img class="nojs-poster" src="medya/sahne-konaklama-poster.webp" alt="" loading="lazy"></noscript>
-        <p class="kunye film-ad">Ruins Luxury Resort</p>
-      </div>
-      <div class="film-kol on">
-        <video muted loop playsinline preload="none" poster="medya/sahne-restoran-poster.webp" data-masa="medya/sahne-restoran-masa.mp4" data-tel="medya/sahne-restoran-tel.mp4"></video>
+      <div class="film-kol" data-kunye="[[0.0,&quot;Ruins Luxury Resort&quot;],[1.28,&quot;Danış Bodrum&quot;],[2.32,&quot;Ruins Luxury Resort&quot;],[3.6,&quot;Danış Bodrum&quot;],[4.76,&quot;Ruins Luxury Resort&quot;],[6.04,&quot;Danış Bodrum&quot;],[7.04,&quot;Ruins Luxury Resort&quot;],[8.32,&quot;Danış Bodrum&quot;],[9.36,&quot;Ruins Luxury Resort&quot;],[10.64,&quot;Danış Bodrum&quot;]]">
+        <video muted loop playsinline preload="none" data-poster="medya/sahne-konaklama-poster.webp?v=1213a" data-masa="medya/sahne-konaklama-masa.mp4?v=1213a" data-tel="medya/sahne-konaklama-tel.mp4?v=1213a"></video><noscript><img class="nojs-poster" src="medya/sahne-konaklama-poster.webp?v=1213a" alt="" loading="lazy"></noscript>
         <p class="kunye film-ad">Danış Bodrum</p>
+      </div>
+      <div class="film-kol">
+        <video muted loop playsinline preload="none" data-poster="medya/sahne-atolye-poster.webp" data-masa="medya/sahne-atolye-masa.mp4" data-tel="medya/sahne-atolye-tel.mp4"></video><noscript><img class="nojs-poster" src="medya/sahne-atolye-poster.webp" alt="" loading="lazy"></noscript>
+        <p class="kunye film-ad">Sunset Social Club</p>
+      </div>
+      <div class="film-kol on" data-kunye="[[0.0,&quot;Aydın Kardeşler&quot;],[1.28,&quot;Sunset Vision Group&quot;],[2.56,&quot;Aydın Kardeşler&quot;],[3.84,&quot;Sunset Vision Group&quot;],[6.32,&quot;Aydın Kardeşler&quot;],[7.6,&quot;Sunset Vision Group&quot;],[9.8,&quot;Aydın Kardeşler&quot;],[11.08,&quot;Sunset Vision Group&quot;]]">
+        <video muted loop playsinline preload="none" poster="medya/sahne-emlak-poster.webp?v=1213a" data-masa="medya/sahne-emlak-masa.mp4?v=1213a" data-tel="medya/sahne-emlak-tel.mp4?v=1213a"></video>
+        <p class="kunye film-ad">Aydın Kardeşler</p>
       </div>
     </div>
     <svg class="mercek" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="50" pathLength="360"/></svg>
@@ -109,17 +109,17 @@
   <div class="reel" data-reel>
     <div class="reel-sahne">
       <div class="reel-kadraj">
-        <video class="reel-video" aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/showreel/reel-poster.webp" data-poster-tel="medya/showreel/reel-poster-tel.webp" data-masa="medya/showreel/reel-masa.mp4" data-tel="medya/showreel/reel-tel.mp4"></video><noscript><picture><source media="(max-width: 899px)" srcset="medya/showreel/reel-poster-tel.webp"><img class="nojs-poster" src="medya/showreel/reel-poster.webp" alt="" loading="lazy"></picture></noscript>
+        <video class="reel-video" aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/showreel/reel-poster.webp?v=1213a" data-poster-tel="medya/showreel/reel-poster-tel.webp?v=1213a" data-masa="medya/showreel/reel-masa.mp4?v=1213a" data-tel="medya/showreel/reel-tel.mp4?v=1213a"></video><noscript><picture><source media="(max-width: 899px)" srcset="medya/showreel/reel-poster-tel.webp?v=1213a"><img class="nojs-poster" src="medya/showreel/reel-poster.webp?v=1213a" alt="" loading="lazy"></picture></noscript>
         <button class="reel-oyna" type="button" hidden>Filmi oynat</button>
       </div>
       <div class="reel-alt">
         <p class="kunye reel-kunye" aria-hidden="true"><svg class="reel-halka" viewBox="-50 -50 100 100"><circle class="rh-iz" r="40" pathLength="360" transform="rotate(-25)"/><circle class="rh-yay" r="40" pathLength="360" transform="rotate(-25)"/></svg><span class="reel-no"></span><span class="reel-ad"></span><span class="reel-tur"></span></p>
         <p class="kunye reel-imza">Çoğu Cold Open öncesi, Orkun Taşkın imzasıyla. <a class="eylem" href="isler/">Bütün işler →</a></p>
       </div>
-      <p class="gorunmez" data-reel-liste>Filmde geçen işler: Vega Cadde, Danış Bodrum, Es Cubells, Ruins Luxury Resort, Grand Blanco Villaları.</p>
+      <p class="gorunmez" data-reel-liste>Filmde geçen işler: Aydın Kardeşler, Danış Bodrum, Es Cubells, Ruins Luxury Resort, Sunset Vision Group.</p>
     </div>
   </div>
-  <script type="application/json" id="reel-plan">{"masa":[{"b":0.0,"ad":"Vega Cadde","tur":"gayrimenkul filmi · havadan"},{"b":1.8,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":2.84,"ad":"Es Cubells","tur":"gece etkinliği · canlı set"},{"b":4.36,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":5.36,"ad":"Vega Cadde","tur":"gayrimenkul filmi · havadan"},{"b":6.96,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":8.12,"ad":"Vega Cadde","tur":"gayrimenkul filmi · havadan"},{"b":9.72,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":10.28,"ad":"Es Cubells","tur":"gece etkinliği · canlı set"},{"b":11.8,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":12.84,"ad":"Vega Cadde","tur":"gayrimenkul filmi · havadan"},{"b":14.44,"ad":"Danış Bodrum","tur":"gastronomi filmi"}],"tel":[{"b":0.0,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":1.8,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":2.84,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":4.76,"ad":"Grand Blanco Villaları","tur":"gayrimenkul · iç mekan"},{"b":6.56,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":7.72,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":9.32,"ad":"Es Cubells","tur":"gece etkinliği · canlı set"},{"b":10.84,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":11.84,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":13.6,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":14.16,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":14.88,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":16.68,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":17.64,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":19.44,"ad":"Danış Bodrum","tur":"gastronomi filmi"}],"poster":{"masa":1,"tel":0}}</script>
+  <script type="application/json" id="reel-plan">{"masa":[{"b":0.0,"ad":"Aydın Kardeşler","tur":"gayrimenkul filmi · havadan"},{"b":1.6,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":2.64,"ad":"Es Cubells","tur":"gece etkinliği · canlı set"},{"b":4.16,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":5.16,"ad":"Aydın Kardeşler","tur":"gayrimenkul filmi · havadan"},{"b":6.76,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":7.92,"ad":"Aydın Kardeşler","tur":"gayrimenkul filmi · havadan"},{"b":9.52,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":10.08,"ad":"Es Cubells","tur":"gece etkinliği · canlı set"},{"b":11.6,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":12.64,"ad":"Aydın Kardeşler","tur":"gayrimenkul filmi · havadan"},{"b":14.24,"ad":"Danış Bodrum","tur":"gastronomi filmi"}],"tel":[{"b":0.0,"ad":"Aydın Kardeşler","tur":"gayrimenkul filmi · havadan"},{"b":1.28,"ad":"Sunset Social Club","tur":"atölye akşamı"},{"b":2.4,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":3.44,"ad":"Sunset Vision Group","tur":"gayrimenkul · iç mekan"},{"b":4.64,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":5.92,"ad":"Sunset Social Club","tur":"lansman filmi · animasyon"},{"b":7.12,"ad":"Es Cubells","tur":"gece etkinliği · canlı set"},{"b":8.4,"ad":"Aydın Kardeşler","tur":"gayrimenkul filmi · havadan"},{"b":9.68,"ad":"Danış Bodrum","tur":"gastronomi filmi"},{"b":10.84,"ad":"Sunset Social Club","tur":"atölye akşamı"},{"b":11.96,"ad":"Sunset Vision Group","tur":"gayrimenkul · proje filmi"},{"b":13.24,"ad":"Ruins Luxury Resort","tur":"konaklama filmi · havadan"},{"b":14.52,"ad":"Sunset Social Club","tur":"atölye duyurusu · animasyon"},{"b":15.72,"ad":"Aydın Kardeşler","tur":"gayrimenkul filmi · havadan"},{"b":17.0,"ad":"Es Cubells","tur":"gece etkinliği · canlı set"},{"b":18.28,"ad":"Sunset Social Club","tur":"atölye akşamı"},{"b":19.28,"ad":"Danış Bodrum","tur":"gastronomi filmi"}],"poster":{"masa":1,"tel":0}}</script>
 </section>
 
 <!-- Perde 2 Web: bu sayfa, ziyaretçinin cihazında ölçülür -->
@@ -240,7 +240,7 @@
     <li class="hz" data-i="1"><p class="kunye hz-no">02</p><h3>İçerik</h3><p class="hz-satir">Konuşan kafa Reels'lerinden etkinlik filmlerine, düzenli sosyal medya içeriği.</p>
       <figure class="hz-kanit"><img src="medya/icerik-db-gonderi.webp" alt="Dough &amp; Beef site duyurusu gönderisi: pizza ve telefonda site" width="720" height="900" loading="lazy" decoding="async"><figcaption class="kunye">Dough &amp; Beef · site duyurusu</figcaption></figure></li>
     <li class="hz" data-i="2"><p class="kunye hz-no">03</p><h3>Kurgu ve edit</h3><p class="hz-satir">Çektiğiniz görüntüyü keser, altyazılar, sesini ve rengini dengeleriz.</p>
-      <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/showreel/kurgu-kesit-poster.webp" data-src="medya/showreel/kurgu-kesit.mp4"></video><noscript><img class="nojs-poster" src="medya/showreel/kurgu-kesit-poster.webp" alt="" loading="lazy"></noscript><figcaption class="kunye">Kesit filmi · seçme işlerden kurgu</figcaption></figure></li>
+      <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/showreel/kurgu-kesit-poster.webp?v=1213a" data-src="medya/showreel/kurgu-kesit.mp4?v=1213a"></video><noscript><img class="nojs-poster" src="medya/showreel/kurgu-kesit-poster.webp?v=1213a" alt="" loading="lazy"></noscript><figcaption class="kunye">Kesit filmi · seçme işlerden kurgu</figcaption></figure></li>
     <li class="hz" data-i="3"><p class="kunye hz-no">04</p><h3>Reklam yönetimi</h3><p class="hz-satir">Instagram ve Facebook reklamını kurarız; çıkan sayıyı olduğu gibi raporlarız.</p>
       <figure class="hz-kanit"><video aria-hidden="true" muted loop playsinline preload="none" data-poster="medya/duyuru-dikey-poster.webp" data-src="medya/duyuru-dikey-dongu.mp4"></video><noscript><img class="nojs-poster" src="medya/duyuru-dikey-poster.webp" alt="" loading="lazy"></noscript><figcaption class="kunye">Es Cubells · duyuru filmi</figcaption></figure></li>
     <li class="hz" data-i="4"><p class="kunye hz-no">05</p><h3>Web sitesi</h3><p class="hz-satir">Önce telefon için tasarlanır; alan adı sizin adınıza alınır.</p>
