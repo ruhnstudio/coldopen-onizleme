@@ -1,4 +1,5 @@
-/* Pafta bülteni: formu sayfadan ayrılmadan gönderir. Adres boşsa gönderim kapalı. */
+/* Pafta bülteni: formu sayfadan ayrılmadan gönderir. Adres boşsa gönderim kapalı.
+   data-kip="bekletme": kayıt alınır, onay e-postası gönderen adres kurulunca gider (13 Ara, 1213p). */
 (function () {
   'use strict';
   var form = document.querySelector('.abone-form');
@@ -18,7 +19,10 @@
       .then(function () {
         form.reset();
         form.querySelector('[name=kaynak]').value = location.pathname;
-        yaz('Onay e-postası gönderdik. Gelen kutunuzdaki bağlantıya basınca abonelik başlar.');
+        /* bekletme kipi: gönderen adres kurulana dek onay e-postası sonradan gider */
+        yaz(form.getAttribute('data-kip') === 'bekletme'
+          ? 'Kaydınız alındı. İlk bülten çıkmadan önce adresinizi doğrulamak için e-posta göndereceğiz.'
+          : 'Onay e-postası gönderdik. Gelen kutunuzdaki bağlantıya basınca abonelik başlar.');
       })
       .catch(function () { yaz('Gönderilemedi. Bağlantınızı kontrol edip yeniden deneyin.', true); })
       .then(function () { dugme.disabled = false; });

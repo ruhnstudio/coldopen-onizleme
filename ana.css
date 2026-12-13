@@ -327,6 +327,7 @@ section[id]{scroll-margin-top:64px}
 /* ikinci yol: WhatsApp düğmesinin altında telefon ve Instagram (14 Ara) */
 .yaz-yol{margin:14px 0 0;color:rgba(38,33,29,.8);display:flex;flex-wrap:wrap;column-gap:24px}
 .yaz-yol a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.yaz-donus{flex-basis:100%;display:flex;align-items:center;min-height:44px}
 .kapi .dugme{background:var(--kahve);color:var(--buz)}
 
 /* ---------- alt bilgi (buz, iletişimle tek yüzey) ---------- */
