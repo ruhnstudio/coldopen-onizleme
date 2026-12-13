@@ -48,6 +48,7 @@
   }
   var oran = new Map();
   var elle = false;
+  var telefon = matchMedia("(max-width: 760px)");
   function sec() {
     var en = null, enOran = 0.3;
     videolar.forEach(function (v) {
@@ -56,7 +57,11 @@
     });
     if (dugme) dugme.hidden = !en;
     videolar.forEach(function (v) {
-      if (v === en && !elle && !document.hidden) {
+      if ((v === en || (v.closest(".atolye-secimleri") && oran.get(v) >= 0.3)) && !elle && !document.hidden) {
+        if (!v.hasAttribute("src")) {
+          var kaynak = v.getAttribute("data-src") || v.getAttribute(telefon.matches ? "data-tel" : "data-masa");
+          if (kaynak) v.src = kaynak;
+        }
         var p = v.play();
         if (p && p.catch) p.catch(function () {});
       } else if (!v.paused) {

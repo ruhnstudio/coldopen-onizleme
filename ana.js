@@ -132,8 +132,9 @@
       var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
       return Math.abs(ra.top + ra.height / 2 - vh / 2) - Math.abs(rb.top + rb.height / 2 - vh / 2);
     }).slice(0, enFazla);
+    var webGorunur = adaylar.some(function (v) { return v.closest(".ol-is"); });
     videolar.forEach(function (v) {
-      if (adaylar.indexOf(v) > -1) {
+      if (adaylar.indexOf(v) > -1 || (webGorunur && v.closest(".ol-is") && uygunlar.indexOf(v) > -1)) {
         yukle(v);
         if (v.paused && v.getAttribute('data-yuklendi')) {
           var p = v.play();
