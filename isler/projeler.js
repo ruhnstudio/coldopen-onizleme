@@ -123,7 +123,8 @@
       if (id !== sayac) return;
       var n = 0;
       kartlar.forEach(function (c) {
-        var ok = s === 'hepsi' || c.dataset.sektor === s;
+        // bir kart birden çok alana girebilir (ör. "atolye kimlik")
+        var ok = s === 'hepsi' || (' ' + c.dataset.sektor + ' ').indexOf(' ' + s + ' ') > -1;
         c.hidden = !ok;
         if (ok) { n++; c.classList.add('gor'); }
       });

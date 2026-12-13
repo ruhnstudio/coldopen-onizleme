@@ -44,7 +44,7 @@ main:focus{outline:none}
 .giris{padding:clamp(120px,14vw,210px) var(--kenar) clamp(36px,5vw,72px);display:grid;gap:clamp(20px,2.6vw,36px)}
 .baslik{font-size:clamp(56px,.6rem + 11vw,208px);font-weight:500;line-height:.94;letter-spacing:-.05em}
 .cumle{font-size:var(--t1);letter-spacing:-.02em;line-height:1.25;max-width:26ch;text-wrap:balance}
-.k{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.k{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.22em;margin-bottom:-.22em}
 .k>span{display:inline-block}
 .baslik .k{padding-bottom:.18em;margin-bottom:-.18em}
 
@@ -88,6 +88,8 @@ main:focus{outline:none}
 .k-dil{grid-column:4/7;margin-top:clamp(0px,6vw,96px)}
 .k-eti{grid-column:7/10}
 .k-bca{grid-column:10/13;margin-top:clamp(0px,6vw,96px)}
+/* kapanış kartı: açılıştaki Es Cubells ile aynı kenardan geniş (14 Ara) */
+.k-meral{grid-column:1/9;margin-top:clamp(0px,4vw,64px)}
 
 /* süzülmüş: otomatik yerleşim */
 .izgara.suzulu .kart{grid-column:auto/span 4;margin-top:0;align-self:start}

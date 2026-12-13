@@ -99,6 +99,7 @@ section[id]{scroll-margin-top:64px}
 .film-kol video{width:100%;height:100%;object-fit:cover}
 .film-ad{position:absolute;left:14px;bottom:14px;background:var(--kahve);color:var(--kagit);padding:6px 10px;line-height:1;opacity:0;transition:opacity .35s}
 .film.acik .film-ad{opacity:1}
+.film.acik .film-ad.ust-alti{opacity:0}
 .mercek{position:absolute;left:var(--mx);top:var(--my);width:calc(var(--r)*2 + 28px);height:calc(var(--r)*2 + 28px);margin:calc(var(--r)*-1 - 14px) 0 0 calc(var(--r)*-1 - 14px);max-width:none;overflow:visible;pointer-events:none;z-index:3;transform:rotate(-25deg)}
 .mercek circle{fill:none;stroke:var(--buz);stroke-width:.62;stroke-dasharray:320 40}
 .js.gsap-hazir:not(.sakin) .mercek{left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;transform:translate(-300px,-300px)}

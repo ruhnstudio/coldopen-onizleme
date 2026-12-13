@@ -200,6 +200,13 @@
       v.requestVideoFrameCallback(kare);
     } else v.addEventListener('timeupdate', yaz);
   });
+  // kaydırırken etiket üst şeridin altına girerse çekilir; logo ve menüyle üst üste binmez (jüri raporu 02, madde 4)
+  if (window.IntersectionObserver && filmAdlar.length) {
+    var adGozcu = new IntersectionObserver(function (girdiler) {
+      girdiler.forEach(function (g) { g.target.classList.toggle('ust-alti', g.intersectionRatio < 1 && g.boundingClientRect.top < 90); });
+    }, { rootMargin: '-72px 0px 0px 0px', threshold: [0, 1] });
+    filmAdlar.forEach(function (ad) { adGozcu.observe(ad); });
+  }
   // masaüstü: üç kolon tek saate bağlı, vuruşlar aynı anda kesilir (üçü de 11 sn; kareler 1 sn'de bir anahtar kare)
   if (masaustu && filmKollar.length > 1) {
     var filmT0 = performance.now();
