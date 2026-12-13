@@ -199,6 +199,27 @@
       v.requestVideoFrameCallback(kare);
     } else v.addEventListener('timeupdate', yaz);
   });
+  // masaüstü: üç kolon tek saate bağlı, vuruşlar aynı anda kesilir (üçü de 11 sn; kareler 1 sn'de bir anahtar kare)
+  if (masaustu && filmKollar.length > 1) {
+    var filmT0 = performance.now();
+    var filmEsle = function (v) {
+      if (!v || v.paused || !v.duration) return;
+      var simdi = performance.now();
+      // yavaş ağda arama zinciri olmasın: aynı videoda 1,5 sn'de en çok bir arama
+      if (v._esle && simdi - v._esle < 1500) return;
+      var hedef = ((simdi - filmT0) / 1000) % v.duration;
+      var fark = Math.abs(v.currentTime - hedef);
+      if (fark > 0.12 && fark < v.duration - 0.12) { v._esle = simdi; v.currentTime = hedef; }
+    };
+    filmKollar.forEach(function (kol) {
+      var v = qs('video', kol);
+      if (v) v.addEventListener('playing', function () { filmEsle(v); });
+    });
+    setInterval(function () {
+      if (document.hidden) return;
+      filmKollar.forEach(function (kol) { filmEsle(qs('video', kol)); });
+    }, 2000);
+  }
   var h1 = null;
   var acTl = null, acBasladi = false;
   var md = { g: 0, yay: 90, tik: 0 };      // giriş oranı, yay açısı, tık dönüşü
