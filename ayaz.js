@@ -1,5 +1,5 @@
 // Aynı çizicide bir defa üretilen kristal dokusu, iki iz tamponu ve son geçiş.
-import * as U from './vendor/three.module.min.js?v=1216c'
+import * as U from './vendor/three.module.min.js?v=1216d'
 
 const kose=`
 varying vec2 konum;

@@ -1,5 +1,5 @@
-import * as U from './vendor/three.module.min.js?v=1216c'
-import {ayaz} from './ayaz.js?v=1216c'
+import * as U from './vendor/three.module.min.js?v=1216d'
+import {ayaz} from './ayaz.js?v=1216d'
 
 // Şeridin boyuna koordinatı tur açısı, enine koordinatı filmin genişliğidir.
 // Kamera yaklaşınca aynı yüzey bobinden çözülüp kesitlerin önüne serilir.
@@ -112,8 +112,8 @@ void main(){
   vec2 ekran=gl_FragCoord.xy/piksel;
   float eksen=dikey ? 1.-ekran.y : ekran.x;
   float orta=dikey ? .42+.24*maske.z : .46+.12*maske.z-.12*maske.y;
-  float bas=dikey ? .26+.27*maske.z : .35;
-  float son=dikey ? .62+.33*maske.z : .55;
+  float bas=dikey ? .34+.19*maske.z : .36;
+  float son=dikey ? .58+.37*maske.z : .51;
   float saydamlik=mix(maske.x,1.,smoothstep(bas,max(bas+.001,orta),eksen));
   saydamlik*=1.-maske.y*smoothstep(min(orta,son-.001),son,eksen);
   gl_FragColor=vec4(renk*saydamlik,saydamlik);
@@ -245,7 +245,9 @@ export async function dunya(tuval,baglam,dar,hata){
   function ciz(fark=0){
     if(!en||!boy||bitti)return
     const mobil=dar.matches,kes=sinir(simdi,0,4)
-    const i=Math.min(3,Math.floor(kes)),t=yumusak(kes-i)
+    const i=Math.min(3,Math.floor(kes))
+    // İlk kaydırmada bobini yana taşı. Son dilimde yalnızca yönünü tamamla.
+    const t=i===0 ? .85*yumusak(kes/.58)+.15*yumusak(kes) : yumusak(kes-i)
     const deger=d=>karistir(d[i],d[i+1],t)
     const galeri=yumusak((kes-3.18)/.65)
     if(tuval.dataset.bolum!==String(Math.round(kes)))tuval.dataset.bolum=Math.round(kes)
@@ -260,17 +262,18 @@ export async function dunya(tuval,baglam,dar,hata){
     }
     if(onceBuz!==buzAcik||!tuval.dataset.buz)tuval.dataset.buz=buzAcik?'acik':'kapali'
     const agirlik=n=>yumusak(1-Math.abs(n-kes)*1.85)
-    const biz=yumusak((hedef-.49)/.19)*(1-yumusak((hedef-1.2)/.29))
+    const biz=yumusak((hedef-.135)/.19)*(1-yumusak((hedef-1.2)/.29))
     ayar.dikey.value=mobil
-    ayar.maske.value.set(1-agirlik(2)-(mobil?agirlik(0):0),biz,agirlik(2))
+    ayar.maske.value.set(1-agirlik(2)-(1-yumusak(kes/.35)),biz,agirlik(2))
     if(buzAcik)ayar.piksel.value.copy(buz.piksel)
     else cizici.getDrawingBufferSize(ayar.piksel.value)
     if(tuval.dataset.konum!==kes.toFixed(3))tuval.dataset.konum=kes.toFixed(3)
     const uzaklik=deger(mobil?[11.4,11.3,14.6,28.5,10.2]:[9.95,9.3,11.6,22.7,10.4])
-    const gecis=Math.sin(Math.PI*t)*(i<2?1:0)
+    const gecis=i===1?Math.sin(Math.PI*t):0
+    const yay=i===0?Math.sin(Math.PI*t):0
     const boyutOrani=en/boy
     const duzelt=mobil?Math.max(1,.79/boyutOrani):Math.max(1,1.42/boyutOrani)
-    const z=karistir(uzaklik*duzelt,uzaklik,galeri)-gecis*4.5
+    const z=karistir(uzaklik*duzelt,uzaklik,galeri)-gecis*4.5+yay*(mobil?2.2:1.65)
     const kaydirX=deger(mobil?[.53,.47,.56,.697,.5]:[.732,.14,.857,.816,.5])
     const kaydirY=deger(mobil?[.625,.276,.846,.665,.487]:[.492,.53,.50,.527,.492])
     const sapma=(1-galeri)*Math.min(1,Math.abs(kes-3)*1.5+.1)
@@ -280,8 +283,8 @@ export async function dunya(tuval,baglam,dar,hata){
     kamera.setViewOffset(en,boy,en*(.5-kaydirX),boy*(.5-kaydirY)+Math.max(0,simdi-4)*boy,en,boy)
     kamera.updateProjectionMatrix()
     serit.rotation.set(
-      deger([-.32,.56,-.22,-.32,0])+dikey*.18+gecis*.82,
-      deger([-.12,-.34,.61,-.12,0])+yatay*.27+gecis*.85,
+      deger([-.5,.56,-.22,-.32,0])+dikey*.18+gecis*.82,
+      deger([-.12,-.34,.61,-.12,0])+yay*.21+yatay*.27+gecis*.85,
       deger([.34,-.5,1.09,.34,0])+yatay*.066+gecis*.65+Math.sin(sure*.31)*.037*sapma
     )
     ayar.mesafe.value=z

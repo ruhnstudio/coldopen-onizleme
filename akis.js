@@ -42,9 +42,13 @@ function olc(){
   const yer = dikdortgenler[sira]
   konum = Math.max(0,Math.min(7,sira-yer.top/yer.height))
   const sinirla = deger => Math.min(1,Math.max(0,deger))
-  const giris = sinirla(1-konum/(dar.matches ? .105 : .18))
+  const giris = sinirla(1-konum/(dar.matches ? .14 : .22))
   govde.style.setProperty('--giris',giris)
-  govde.style.setProperty('--biz',sinirla((konum-.68)/.20)*sinirla((1.20-konum)/.16))
+  // Biz satırı şerit yerini açarken belirir. Bölüm yerine oturunca taşıma biter.
+  const kalan = Math.max(0,dikdortgenler[1].top)
+  govde.style.setProperty('--biz-yol',(-kalan*.92)+'px')
+  govde.style.setProperty('--etiket',sinirla((konum-.19)/.13))
+  govde.style.setProperty('--biz',sinirla((konum-.29)/.15)*sinirla((1.20-konum)/.16))
   const asagi=bul('.asagi')
   asagi.hidden=govde.classList.contains('hazir') && !giris && asagi!==document.activeElement
   const bolum = Math.round(konum)
@@ -74,7 +78,7 @@ async function kur(){
     const tuval=bul('#perde')
     const baglam=tuval.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
     if(!baglam)return
-    const {dunya}=await import('./serit.js?v=1216c')
+    const {dunya}=await import('./serit.js?v=1216d')
     if(sakin.matches||yatay.matches)return
     sahne=await dunya(tuval,baglam,dar,()=>yedek())
     if(sakin.matches||yatay.matches){yedek();return}

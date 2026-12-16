@@ -197,7 +197,10 @@ body:not(.etkin) header{position:absolute}
 
 /* Açılışta metin kamera hareketinden önce çekilir. Afişli sürüm hep okunur. */
 .hazir .giris,.hazir .asagi{opacity:var(--giris,1)}
-.hazir #biz>div{opacity:var(--biz,1)}
+.hazir #biz>div{transform:translateY(var(--biz-yol,0));pointer-events:none}
+.hazir #biz .etiket{opacity:var(--etiket,1)}
+.hazir #biz p{opacity:var(--biz,1)}
+.hazir #biz:target>div{pointer-events:auto}
 .hazir .asagi:focus-visible{opacity:1}
 main :is(a,button){scroll-margin-block:calc(var(--ust) + 10px) calc(var(--alt) + 56px)}
 /* Ana sayfanın kendi çağrıları var. Geçiş betiğinin eklediği çubuk onları örtmesin. */
