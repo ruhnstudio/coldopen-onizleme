@@ -1,12 +1,10 @@
-/* Cold Open · v7 · Projeler: sektör filtresi, kart açılışı, video politikası */
+/* Cold Open · v9 · Projeler: kart açılışı, video politikası */
 (function () {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var kok = document.documentElement;
   var sakin = kok.classList.contains('sabit');
   var izgara = document.getElementById('izgara');
   var kartlar = [].slice.call(izgara.querySelectorAll('.kart'));
-  var durum = document.getElementById('durum');
-  var dugmeler = [].slice.call(document.querySelectorAll('.filtre button'));
   var tel = window.matchMedia('(max-width:899px)');
 
   /* ---------- kart açılışı: görününce bir kez ---------- */
@@ -63,7 +61,7 @@
   function merkeziBul() {
     var vh = window.innerHeight, en = null, enMesafe = 1e9;
     kartlar.forEach(function (c) {
-      if (c.hidden || !videoOf(c)) return;
+      if (!videoOf(c)) return;
       var r = c.querySelector('.kart-medya').getBoundingClientRect();
       if (r.bottom < vh * 0.3 || r.top > vh * 0.7) return;
       var m = Math.abs((r.top + r.bottom) / 2 - vh / 2);
@@ -113,30 +111,4 @@
     }
     istek();
   }
-
-  /* ---------- sektör filtresi: yalnız opaklık ---------- */
-  var sayac = 0;
-  function sec(s) {
-    dugmeler.forEach(function (d) { d.setAttribute('aria-pressed', d.dataset.s === s ? 'true' : 'false'); });
-    var id = ++sayac;
-    function uygula() {
-      if (id !== sayac) return;
-      var n = 0;
-      kartlar.forEach(function (c) {
-        // bir kart birden çok alana girebilir (ör. "atolye kimlik")
-        var ok = s === 'hepsi' || (' ' + c.dataset.sektor + ' ').indexOf(' ' + s + ' ') > -1;
-        c.hidden = !ok;
-        if (ok) { n++; c.classList.add('gor'); }
-      });
-      izgara.setAttribute('data-f', s);
-      izgara.classList.toggle('suzulu', s !== 'hepsi');
-      izgara.classList.remove('solar');
-      if (durum) durum.textContent = n + ' proje gösteriliyor';
-      merkez = null; uzerinde = null; guncelle(); istek();
-    }
-    if (sakin) { uygula(); return; }
-    izgara.classList.add('solar');
-    setTimeout(uygula, 400);
-  }
-  dugmeler.forEach(function (d) { d.addEventListener('click', function () { sec(d.dataset.s); }); });
 })();

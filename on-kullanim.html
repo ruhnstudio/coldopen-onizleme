@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ön kullanım ve ürünleştirilmiş paketler · Cold Open</title>
-<meta name="description" content="Restoran, salon, atölye, gayrimenkul ofisi, mali müşavir ve oto servis için sektör hatları ile sabit kapsamlı film, web ve içerik paketleri.">
+<title>Paketler · sektör hatları ve sabit kapsam · Cold Open</title>
+<meta name="description" content="Restoran, salon, atölye, gayrimenkul ofisi, mali müşavir ve oto servis için sektör hatları; sabit kapsamlı film, web ve içerik paketleri.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#26211D">
 <meta property="og:title" content="Ön kullanım ve ürünleştirilmiş paketler · Cold Open">
-<meta property="og:description" content="Boşa giden talep için dört sektör hattı ve sabit kapsamlı stüdyo paketleri. Merkez Ankara.">
-<meta property="og:image" content="og.png">
+<meta property="og:description" content="Restoran, salon, atölye, gayrimenkul ofisi, mali müşavir ve oto servis için sektör hatları; sabit kapsamlı film, web ve içerik paketleri.">
+<meta property="og:image" content="https://coldopen.tr/og.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -194,8 +195,32 @@ button,input,textarea{font:inherit;color:inherit}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
+
+/* Nasıl çalışıyoruz ve uzaktan çalışma (ana sayfadan taşındı, 15 Ara) */
+.calisma-adimlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(32px,4vw,52px)}
+.calisma-adimlar li{position:relative;padding-top:22px;border-top:2px solid var(--kagit)}
+.calisma-adimlar .kunye{font-size:clamp(40px,.5rem + 4vw,80px);line-height:1;letter-spacing:-.05em;color:var(--buz);margin-bottom:clamp(12px,1.6vw,22px)}
+.calisma-adimlar h3{margin:0 0 10px;font-size:clamp(22px,2vw,28px);font-weight:600;line-height:1.05;letter-spacing:-.03em}
+.calisma-adimlar p:last-child{max-width:30ch;line-height:1.4;color:rgba(232,230,223,.88)}
+.kapilar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:clamp(48px,7vw,104px)}
+.kapi-kart{border-top:1px solid var(--cizgi-koyu);padding-top:clamp(20px,2.4vw,32px)}
+.kapi-kart>.kunye{margin-bottom:10px}
+.kapi-bas{font-size:clamp(26px,3vw,40px);font-weight:600;line-height:1;letter-spacing:-.035em;margin-bottom:14px;text-wrap:balance}
+.kapi-satir{max-width:40ch}
+.kapi-eylem{margin-top:clamp(20px,2.4vw,32px)}
+.kapi-pdf{margin-top:8px}
+.kapi-pdf a{display:inline-flex;align-items:center;min-height:44px;color:var(--buz);text-underline-offset:4px}
+@media (max-width:940px){.calisma-adimlar{grid-template-columns:repeat(2,minmax(0,1fr))}.kapilar{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media (max-width:560px){.calisma-adimlar{grid-template-columns:minmax(0,1fr)}}
 </style>
-<script src="gecis.js?v=1214b"></script>
+<script src="gecis.js?v=1216a"></script>
+<link rel="canonical" href="https://coldopen.tr/on-kullanim.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ön kullanım ve ürünleştirilmiş paketler · Cold Open">
+<meta property="og:url" content="https://coldopen.tr/on-kullanim.html">
+<meta property="og:site_name" content="Cold Open">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -229,6 +254,7 @@ button,input,textarea{font:inherit;color:inherit}
         <a class="sekme-bag" href="#studyo-paketleri">02 · Stüdyo paketleri</a>
         <a class="sekme-bag" href="#ek-moduller">03 · Ek ürün modülleri</a>
         <a class="sekme-bag" href="#basvuru">04 · Ön kullanım başvurusu</a>
+        <a class="sekme-bag" href="#calisma">05 · Çalışma biçimi</a>
       </nav>
     </div>
   </section>
@@ -573,6 +599,39 @@ button,input,textarea{font:inherit;color:inherit}
     </div>
   </section>
 
+  <!-- Bölüm 5: Nasıl çalışıyoruz ve uzaktan çalışma (ana sayfadan taşındı, metin aynen) -->
+  <section id="calisma" class="bolum derin-zemin" aria-labelledby="calisma-baslik">
+    <div class="kapsayici">
+      <header class="bolum-bas koyu-bas">
+        <div>
+          <p class="bolum-etiket">05 · Çalışma biçimi</p>
+          <h2 id="calisma-baslik">Nasıl çalışıyoruz.</h2>
+        </div>
+      </header>
+      <ol class="calisma-adimlar">
+        <li><p class="kunye">01</p><h3>İlk bakış.</h3><p>Profilinize ve işinize bakıp neyin eksik olduğunu yazarız.</p></li>
+        <li><p class="kunye">02</p><h3>Yazılı plan.</h3><p>Ne çekileceği, ne teslim edileceği ve takvim gün gün yazılır.</p></li>
+        <li><p class="kunye">03</p><h3>Çekim ve kurgu.</h3><p>Mekanınızda çekeriz; kurgu ve tasarım arkasından gelir.</p></li>
+        <li><p class="kunye">04</p><h3>Teslim.</h3><p>Dosyalar ve hesaplar sizde kalır.</p></li>
+      </ol>
+      <div class="kapilar" aria-label="Uzaktan çalışma">
+        <div class="kapi-kart">
+          <p class="kunye">Uzaktan çalışma</p>
+          <h3 class="kapi-bas">Siz çekin, kurgu bizde.</h3>
+          <p class="kapi-satir">Görüntüyü ve kısa notunuzu gönderin; kurgulu ve altyazılı teslim alın.</p>
+          <p class="kapi-eylem"><a class="dugme dugme-acik" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20Kendi%20%C3%A7ekti%C4%9Fimiz%20g%C3%B6r%C3%BCnt%C3%BClerin%20kurgusunu%20istiyoruz%3B%20ne%20%C3%A7ekti%C4%9Fimizi%20ve%20ne%20istedi%C4%9Fimizi%20anlatmak%20istiyorum." rel="noopener">Görüntünüzü gönderin</a></p>
+          <p class="kunye kapi-pdf"><a href="indir/cekim-kilavuzu.pdf" download>Çekim kılavuzu · PDF</a></p>
+        </div>
+        <div class="kapi-kart">
+          <p class="kunye">Uzaktan çalışma</p>
+          <h3 class="kapi-bas">Site ve kimlik bizde.</h3>
+          <p class="kapi-satir">Logonuzu ve bilgilerinizi gönderin; ilk taslağı birlikte gözden geçirelim.</p>
+          <p class="kapi-eylem"><a class="dugme dugme-acik" href="https://wa.me/905403120661?text=Merhaba%2C%20Cold%20Open%20sitesinden%20yaz%C4%B1yorum.%20Markam%C4%B1z%20i%C3%A7in%20site%20ve%20kimlik%20kurdurmak%20istiyoruz%3B%20marka%20bilgilerimizi%20ve%20logomuzu%20g%C3%B6ndermeye%20haz%C4%B1r%C4%B1z." rel="noopener">Bilgilerinizi gönderin</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="kapanis" aria-label="Alt bilgi">
@@ -585,7 +644,6 @@ button,input,textarea{font:inherit;color:inherit}
       <a href="isler/">İşler</a>
       <a href="pafta/">Pafta</a>
       <a href="kaynaklar/">Kaynaklar</a>
-      <a href="https://orkuntaskin.com/">Kurucu portföyü</a>
       <a href="https://www.instagram.com/coldopentr/" rel="noopener">@coldopentr</a>
     </nav>
   </div>

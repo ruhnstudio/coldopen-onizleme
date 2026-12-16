@@ -23,3 +23,7 @@
   .sat-konu,.sat-olc,.sat-bul{grid-column:1/-1}
   .sat p:not(.et){max-width:none}
 }
+
+/* dar ekran: üst menü ekrana sığar (projeler.css ile aynı kural) */
+@media (max-width:420px){.ust-menu{gap:0}.ust-menu a{padding:0 7px;min-width:40px}.ust-yazin{padding:0 11px!important}.ust-isaret img{height:16px}}
+@media (max-width:340px){.ust{padding-inline:12px}.ust-menu{font-size:12px}.ust-menu a{padding:0 5px;min-width:36px}.ust-yazin{padding:0 9px!important}}

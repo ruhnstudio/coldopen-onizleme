@@ -249,3 +249,26 @@ body{padding-bottom:0!important}
 .kapanis :focus-visible{outline-color:#26211D}
 .kapanis-iletisim a[href^="tel:"]{text-decoration:none}
 @media (max-width:899px){.kapanis-halka{width:52px;height:52px}.jenerik-satir div{grid-template-columns:minmax(0,9em) 1fr}}
+
+/* dar ekran: üst menü ekrana sığar (projeler.css ile aynı kural) */
+@media (max-width:420px){.ust-menu{gap:0}.ust-menu a{padding:0 7px;min-width:40px}.ust-yazin{padding:0 11px!important}.ust-isaret img{height:16px}}
+@media (max-width:340px){.ust{padding-inline:12px}.ust-menu{font-size:12px}.ust-menu a{padding:0 5px;min-width:36px}.ust-yazin{padding:0 9px!important}}
+
+/* ---------- v10 vaka şablonu: İş · Ne yaptık · Teslim edilenler · Teknik not ---------- */
+.vaka-h{font-weight:500;line-height:1;letter-spacing:-.035em;font-size:clamp(28px,.6rem + 2.8vw,56px);text-wrap:balance}
+.vaka-is{margin-top:clamp(20px,3vw,36px);max-width:62ch}
+.yapildi{list-style:none;padding:0;counter-reset:y;margin-top:clamp(24px,3.4vw,44px);max-width:900px;border-top:1px solid rgba(232,230,223,.28)}
+.yapildi li{counter-increment:y;display:grid;grid-template-columns:3.2em minmax(0,1fr);padding:18px 0;border-bottom:1px solid rgba(232,230,223,.28);font-size:var(--t1);letter-spacing:-.02em;line-height:1.2}
+.yapildi li::before{content:counter(y,decimal-leading-zero);font-family:var(--mono);font-size:var(--m);letter-spacing:0;color:var(--gri);padding-top:.5em}
+.paket-bag{margin-top:20px;max-width:62ch}
+.paket-bag a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.teknik-not{max-width:70ch;margin-top:18px}
+.uzman-ilk{min-height:0;justify-content:flex-start}
+.uzman-gorsel{display:grid;gap:clamp(32px,4vw,64px)}
+@media (max-width:899px){.yapildi li{grid-template-columns:2.6em minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.bolum:not(.koyu)+.bolum:not(.koyu){padding-top:0}
+/* dar ekranda sağ altta duran duraklat düğmesi yazıya binmesin */
+@media (max-width:899px){
+  main .bolum>p,main .vaka-h,main .yapildi li,main .teslim li,main .cumle,main .teknik-not,main .paket-bag,main .kunye-liste dd,main .uzman-kunye dd,main .yaz-yol,main .sonraki-metin>*,main .yaz .h2,main .baslik,main .ek-not{padding-right:52px}
+}

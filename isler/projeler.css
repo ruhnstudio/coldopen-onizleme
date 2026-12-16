@@ -1,4 +1,4 @@
-/* Cold Open · v7 · Projeler sayfası (bağımsız; ortak değişkenler site.css ile aynı değerde) */
+/* Cold Open · v9 · Projeler sayfası (bağımsız; ortak değişkenler site.css ile aynı değerde) */
 @font-face{font-family:"Geist";src:url("../font/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url("../font/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
@@ -18,8 +18,8 @@
 html{-webkit-text-size-adjust:100%;background:var(--kahve);scroll-padding-top:72px}
 body{margin:0;background:var(--kahve);color:var(--kagit);font:400 var(--g)/1.5 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video,svg{display:block;max-width:100%}
-h1,h2,p,ul,figure{margin:0}
-ul{padding:0;list-style:none}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--buz);outline-offset:3px}
@@ -48,25 +48,18 @@ main:focus{outline:none}
 .k>span{display:inline-block}
 .baslik .k{padding-bottom:.18em;margin-bottom:-.18em}
 
-/* filtre */
-.filtre{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:clamp(8px,2vw,28px)}
-.filtre button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(232,230,223,.4);border-radius:999px;font-family:var(--mono);font-size:var(--m);color:rgba(232,230,223,.78);transition:color .2s,border-color .2s}
-.filtre button:hover{color:var(--kagit);border-color:var(--kagit)}
-.filtre button[aria-pressed=true]{background:var(--buz);border-color:var(--buz);color:var(--kahve)}
-
-/* ızgara: 12 sütun, asimetrik */
-.liste{padding:clamp(28px,4vw,56px) var(--kenar) var(--bosluk)}
-.izgara{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--oluk);row-gap:clamp(56px,7vw,112px);align-items:start;transition:opacity .4s}
-.izgara.solar{opacity:0}
+/* vaka çalışmaları: iki sütun, eşit kapak oranı; diğer işler: üç küme, dört sütun */
+.liste{padding:clamp(28px,4vw,56px) var(--kenar) clamp(36px,5vw,72px)}
+.h2k{font-size:clamp(28px,.7rem + 3.2vw,64px);font-weight:500;line-height:1;letter-spacing:-.04em;text-wrap:balance;margin-bottom:clamp(28px,4vw,56px)}
+.izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--oluk);row-gap:clamp(56px,7vw,100px);align-items:start}
 .kart{content-visibility:auto;contain-intrinsic-size:auto 640px;min-width:0}
-.kart[hidden]{display:none}
 .kart-bag,.kart-ic{display:block;text-decoration:none;color:inherit}
 .kart-medya{position:relative;display:block;width:100%;max-width:var(--mw);aspect-ratio:var(--oran);overflow:hidden;background:var(--kahve2)}
 .kart-medya img,.kart-medya video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kart-medya video{opacity:0;transition:opacity .3s}
 .kart-medya.canli video{opacity:1}
 .kart-ad{display:block;margin-top:6px;font-size:clamp(24px,.8rem + 1.7vw,46px);font-weight:500;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
-/* künye satırı: numara · tür ve yer · yıl (yıl yalnız bilinen işlerde); ad hemen altında */
+/* künye satırı: numara · iş türü ve yer · yıl (yer ve yıl yalnız sayfada yazılı olan işlerde); marka adı hemen altında */
 .kart-kunye{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(232,230,223,.28)}
 .kart-no{color:var(--kagit)}
 .kart-tur{flex:1 1 auto;min-width:0}
@@ -76,26 +69,32 @@ main:focus{outline:none}
 .kart-bag:hover .kart-ad,.kart-bag:focus-visible .kart-ad{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.1em}
 .kart-bag:focus-visible{outline-offset:6px}
 
-.k-es{grid-column:1/10}
-.k-ruins{grid-column:10/13;margin-top:clamp(0px,3vw,48px)}
-.k-uzman{grid-column:1/5}
-.k-ssc{grid-column:6/10;margin-top:clamp(0px,7vw,110px)}
-.k-danis{grid-column:10/13}
-.k-gb{grid-column:1/4}
-.k-havadan{grid-column:4/10;align-self:center}
-.k-db{grid-column:10/13;margin-top:clamp(0px,4vw,64px)}
-.k-mcrm{grid-column:1/4}
-.k-dil{grid-column:4/7;margin-top:clamp(0px,6vw,96px)}
-.k-eti{grid-column:7/10}
-.k-bca{grid-column:10/13;margin-top:clamp(0px,6vw,96px)}
-/* kapanış kartı: açılıştaki Es Cubells ile aynı kenardan geniş (14 Ara) */
-.k-meral{grid-column:1/9;margin-top:clamp(0px,4vw,64px)}
+/* vaka kartı: numara CSS sayacından gelir; kart eklenip çıkarılınca numaralar kendiliğinden kayar */
+.vaka-liste{counter-reset:vaka}
+.vaka{counter-increment:vaka}
+.vaka .kart-no::before{content:counter(vaka,decimal-leading-zero)}
+.vaka .kart-medya img{background:var(--kahve2)}
+.kart-ozet{display:block;margin-top:12px;max-width:52ch;color:rgba(232,230,223,.88);font-size:var(--g);line-height:1.4}
+.vaka .kart-rol{max-width:60ch}
 
-/* süzülmüş: otomatik yerleşim */
-.izgara.suzulu .kart{grid-column:auto/span 4;margin-top:0;align-self:start}
-.izgara.suzulu .kart.genis{grid-column:auto/span 8}
-.izgara.suzulu[data-f=reklam] .kart{grid-column:auto/span 3}
-.izgara.suzulu{grid-auto-flow:dense}
+/* diğer işler */
+.diger .kume{margin-top:clamp(40px,5vw,72px)}
+.diger .kume:first-of-type{margin-top:0}
+.kume-ad{padding-top:10px;border-top:1px solid rgba(232,230,223,.28);margin-bottom:clamp(20px,2.4vw,32px);font-weight:400}
+.kume-liste{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--oluk);row-gap:clamp(36px,4vw,56px);align-items:start}
+.kume .kart-ad{font-size:clamp(18px,.8rem + .6vw,24px);line-height:1.1}
+.kume .kart-rol{margin-top:6px}
+.kume .j-liste{margin-top:0;border-top:0}
+
+/* nasıl çalışıyoruz */
+.calisma{padding:var(--bosluk) var(--kenar);background:var(--kahve2)}
+.calisma .h2k{margin-bottom:clamp(20px,3vw,40px)}
+.cal-adimlar{counter-reset:cal;border-top:1px solid rgba(232,230,223,.28)}
+.cal-adimlar li{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1.4fr);column-gap:var(--oluk);align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(232,230,223,.28)}
+.cal-adimlar h3{margin:0;font-size:var(--t1);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.cal-adimlar p{color:rgba(232,230,223,.88)}
+.cal-bag{margin-top:20px}
+.cal-bag a{display:inline-flex;align-items:center;min-height:44px;color:var(--buz);text-underline-offset:4px}
 
 .imza-not{margin:0}
 
@@ -108,7 +107,7 @@ main:focus{outline:none}
 @keyframes yuksel{from{transform:translateY(112%)}to{transform:none}}
 
 /* jenerik listesi */
-.jenerik{padding:var(--bosluk) var(--kenar);background:var(--kahve2)}
+
 .j-liste{margin-top:20px;border-top:1px solid rgba(232,230,223,.28);columns:2;column-gap:var(--oluk)}
 .j-liste li{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(232,230,223,.28)}
 .j-rol{font-family:var(--mono);font-size:var(--m);color:var(--gri);line-height:1.5}
@@ -138,15 +137,23 @@ main:focus{outline:none}
   .ust-mas{display:none!important}
   .giris{padding-top:112px}
   .cumle{max-width:20ch}
-  .izgara{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:56px}
-  .izgara .kart,.izgara.suzulu .kart,.izgara.suzulu .kart.genis,.izgara.suzulu[data-f=reklam] .kart{grid-column:1/-1;margin-top:0;align-self:start}
-  .izgara .kart.k-rek,.izgara.suzulu[data-f=reklam] .kart.k-rek{grid-column:auto/span 1}
+  .izgara{grid-template-columns:minmax(0,1fr);row-gap:56px}
+  .kume-liste{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
   .kart-ad{font-size:clamp(22px,.9rem + 1.6vw,32px)}
-  .k-rek .kart-ad{font-size:20px}
+  .kume .kart-ad{font-size:20px}
   .j-liste{columns:1}
   .j-liste li{grid-template-columns:1fr;gap:2px}
   .h2,.yaz-sag{grid-column:1/-1}
   .durdur{right:12px}
+  /* sabit durdur düğmesi sağ altta durur; tam genişlikli kartın yazısı ve satırlar onun sütununa girmez */
+  .izgara .kart-ad{padding-right:56px}
+  .izgara .kart-kunye,.izgara .kart-rol,.izgara .kart-ozet,.j-liste li,.cal-adimlar li{padding-right:56px}
+  .cal-adimlar li{grid-template-columns:2.4em minmax(0,1fr);row-gap:4px}
+  .cal-adimlar p{grid-column:2}
+}
+@media (max-width:380px){
+  /* sağ sütundaki küçük kartların yazısı sabit durdur düğmesinin altına girmesin */
+  .kume-liste .kart:nth-child(even) .kart-ad,.kume-liste .kart:nth-child(even) .kart-rol{padding-right:50px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation:none!important}
@@ -187,3 +194,5 @@ body{padding-bottom:0!important}
 .kapanis :focus-visible{outline-color:#26211D}
 .kapanis-iletisim a[href^="tel:"]{text-decoration:none}
 @media (max-width:899px){.kapanis-halka{width:52px;height:52px}.jenerik-satir div{grid-template-columns:minmax(0,9em) 1fr}}
+@media (max-width:420px){.ust-menu{gap:0}.ust-menu a{padding:0 7px;min-width:40px}.ust-yazin{padding:0 11px!important}.ust-isaret img{height:16px}}
+@media (max-width:340px){.ust{padding-inline:12px}.ust-menu{font-size:12px}.ust-menu a{padding:0 5px;min-width:36px}.ust-yazin{padding:0 9px!important}}

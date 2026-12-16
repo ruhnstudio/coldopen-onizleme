@@ -1,46 +1,14 @@
 [
  {
   "no": "01",
-  "slug": "yz-gorseli-neden-ayni",
-  "tur": "yazı",
-  "erisim": "acik",
-  "baslik": "YZ görseli neden hep aynı görünüyor",
-  "kategori": "zanaat",
-  "tarih": "9 Aralık 2026",
-  "taslak": true,
-  "kelime": 894
- },
- {
-  "no": "02",
-  "slug": "sekiz-saniye-efsanesi",
-  "tur": "yazı",
-  "erisim": "acik",
-  "baslik": "\"Sekiz saniyelik dikkat süresi\" nereden çıktı",
-  "kategori": "dikkat ve nöropazarlama",
-  "tarih": "9 Aralık 2026",
-  "taslak": true,
-  "kelime": 920
- },
- {
-  "no": "03",
   "slug": "plan-sirasi-anlam-kurar",
   "tur": "yazı",
   "erisim": "acik",
   "baslik": "Aynı kare, iki anlam: plan sırası neden brifin ilk maddesi",
   "kategori": "video zanaatı",
-  "tarih": "9 Aralık 2026",
-  "taslak": true,
-  "kelime": 913
- },
- {
-  "no": "04",
-  "slug": "insan-yapimi-etiketinin-alti",
-  "tur": "yazı",
-  "erisim": "acik",
-  "baslik": "İnsan yapımı yazıyorsa altında ne yazmalı: dört maddelik kontrol",
-  "kategori": "marka ve güven",
-  "tarih": "9 Aralık 2026",
-  "taslak": true,
-  "kelime": 692
+  "tarih": "16 Aralık 2026",
+  "taslak": false,
+  "kelime": 895,
+  "yayin": "2026-12-16"
  }
 ]
