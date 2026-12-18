@@ -119,7 +119,7 @@
       '.yaz-cubuk{display:none}' +
       '@media (max-width:899px){' +
       '.yaz-cubuk{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;justify-content:center;' +
-      'min-height:52px;padding:0 20px;border:1px solid #26211D;border-radius:2px;background:#E8E6DF;color:#26211D;' +
+      'min-height:52px;padding:0 20px;border:1px solid #26211D;border-radius:999px;background:#E8E6DF;color:#26211D;' +
       'font:500 16px/1.2 "Geist","Geist Yedek",system-ui,sans-serif;text-decoration:none;' +
       'opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .3s cubic-bezier(.65,0,.35,1),visibility 0s linear .3s}' +
       '.yaz-cubuk.acik{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.65,0,.35,1)}' +

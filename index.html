@@ -18,12 +18,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="medya/showreel/reel-poster.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width:801px) and (min-aspect-ratio:9/10)">
-<link rel="preload" href="medya/showreel/reel-poster-tel.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width:800px),(max-aspect-ratio:9/10)">
-<link rel="stylesheet" href="vitrin.css?v=1218d">
+<link rel="preload" href="medya/sahne-mekan-poster.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="sahne.css?v=1216d">
 <script>document.documentElement.classList.replace('nojs','js')</script>
-<script type="module" src="vitrin.js?v=1218d"></script>
-<script src="gecis.js?v=1218a"></script>
+<script type="module" src="akis.js?v=1216d"></script>
+<script src="gecis.js?v=1216d"></script>
 <link rel="canonical" href="https://coldopen.tr/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -37,48 +36,37 @@
 <a href="#acilis" class="atla">İçeriğe geç</a>
 <header>
   <a href="#acilis" class="imza" aria-label="Cold Open, başa dön"><img src="logo/co-yazi-kagit-v4.svg" alt="Cold Open"></a>
+  <button id="hareket" class="kucuk" hidden><i aria-hidden="true"></i><span>Hareketi durdur</span></button>
   <nav id="yollar" aria-label="Ana menü">
-    <a href="isler/">İşler</a><a href="#biz">Biz</a><a href="#hizmetler">Hizmetler</a><a href="pafta/">Pafta</a>
+    <a href="#biz">Biz</a><a href="#hizmetler">Hizmetler</a><a href="isler/">İşler</a><a href="pafta/">Pafta</a>
   </nav>
-  <button id="hareket" class="kucuk" hidden aria-pressed="false"><i aria-hidden="true"></i><span>Hareketi durdur</span></button>
   <a href="#iletisim" class="ulas">İletişim <span aria-hidden="true">↗</span></a>
   <button id="menu" aria-controls="yollar" aria-expanded="false" hidden>Menü <i></i></button>
 </header>
 <main>
+<div id="dunya">
+  <div class="arka" aria-hidden="true"><canvas id="perde"></canvas></div>
   <section id="acilis" aria-label="Soğuk açılış">
-    <div class="perde">
-      <video id="reel" muted playsinline loop preload="none" poster="medya/showreel/reel-poster.webp" aria-label="Kesit filmi: işlerimizden sessiz bir derleme"></video>
-      <a class="simdi" href="isler/" hidden><b>Dough &amp; Beef</b><span class="tur">mutfak filmi</span><span aria-hidden="true">↗</span></a>
-    </div>
     <div class="giris">
-      <h1><span class="satir"><span>Film, web,</span></span> <span class="satir"><span>kimlik ve yayın<i>.</i></span></span></h1>
+      <h1>Film, web, <br>kimlik ve <br>yayın<span>.</span></h1>
       <p>Çekim, kurgu, reklam yönetimi, web sitesi ve marka kimliği. Ankara.</p>
     </div>
+    <div class="afis yedek" aria-hidden="true"><img src="medya/sahne-mutfak-poster.webp" alt=""><img src="medya/sahne-mekan-poster.webp" alt=""><img src="medya/ruins-hava-dikey-poster.webp" alt=""></div>
+    <a class="asagi kucuk" href="#biz"><span aria-hidden="true">↓</span> Kaydır</a>
   </section>
-
   <section id="biz">
-    <h2 class="etiket">Biz</h2>
-    <p class="soz">Soğuk açılış, filmin jenerikten önce başlayan sahnesidir. Biz o sahneyi işletmeler için kurarız: film, web sitesi, kimlik ve yayın, tek elden.</p>
+    <div>
+      <h2 class="etiket">Biz</h2>
+      <p>Soğuk açılış, filmin jenerikten önce başlayan sahnesidir. <span>Biz o sahneyi işletmeler için kurarız: film, web sitesi, kimlik ve yayın, tek elden.</span></p>
+    </div>
+    <img class="yedek" loading="lazy" src="medya/showreel/reel-poster.webp" alt="">
   </section>
-
-  <section id="isler" class="iki">
-    <div class="baslik yapis"><h2>Seçili işler</h2><a class="cizgi" href="isler/">Bütün işler →</a></div>
-    <ol class="liste">
-      <li><a href="isler/" data-video="medya/db-dikey-dongu.mp4"><b>Dough &amp; Beef</b><span class="tur">mutfak filmi · web sitesi</span><img class="vt-medya" loading="lazy" src="medya/db-dikey-poster.webp" alt=""></a></li>
-      <li><a href="isler/#k-konak" data-video="medya/danis-dikey-dongu.mp4"><b>Danış Bodrum</b><span class="tur">gastronomi filmi</span><img class="vt-medya" loading="lazy" src="medya/danis-dikey-poster.webp" alt=""></a></li>
-      <li><a href="isler/es-cubells/" data-video="medya/es-cubells-dikey-dongu.mp4"><b>Es Cubells</b><span class="tur">gece etkinliği</span><img class="vt-medya" loading="lazy" src="medya/es-cubells-dikey-poster.webp" alt=""></a></li>
-      <li><a href="isler/#k-konak" data-video="medya/ruins-hava-dikey.mp4"><b>Ruins Luxury Resort</b><span class="tur">havadan film</span><img class="vt-medya" loading="lazy" src="medya/ruins-hava-dikey-poster.webp" alt=""></a></li>
-      <li><a href="isler/uzman-atolye/" data-video="medya/uzman/uzman-duvar-dongu.mp4"><b>Sunset Social Club</b><span class="tur">atölye tanıtımları</span><img class="vt-medya" loading="lazy" src="medya/uzman/uzman-duvar-poster.webp" alt=""></a></li>
-      <li><a href="isler/meral-ceylan/"><b>Meral Ceylan Akademi</b><span class="tur">kurumsal kimlik</span><img class="vt-medya kagit-zemin" loading="lazy" src="isler/meral-ceylan/g/kartvizit.webp" alt=""></a></li>
-    </ol>
-    <div class="onizleme" aria-hidden="true"></div>
+  <section id="hizmetler">
+    <div>
+    <h2 class="etiket">Hizmetler</h2>
+    <ol><li>Çekim</li><li>İçerik</li><li>Kurgu</li><li>Reklam yönetimi</li><li>Web sitesi</li><li>Marka kimliği</li><li>Yapay zeka filmi</li></ol>
+    </div>
   </section>
-
-  <section id="hizmetler" class="iki">
-    <h2 class="yapis">Hizmetler</h2>
-    <ol class="hizmet"><li>Çekim</li><li>İçerik</li><li>Kurgu</li><li>Reklam yönetimi</li><li>Web sitesi</li><li>Marka kimliği</li><li>Yapay zeka filmi</li></ol>
-  </section>
-
   <section id="web">
     <div class="cagri">
       <h2>Bu siteyi <br>biz yaptık.</h2>
@@ -86,33 +74,38 @@
     </div>
     <div class="pencere" aria-hidden="true">
       <div class="cubuk"><i></i><i></i><i></i><span>coldopen.tr</span></div>
-      <div class="ornek">
-        <img class="ornek-imza" src="logo/co-yazi-kagit-v4.svg" alt="">
-        <img class="ornek-perde" loading="lazy" src="medya/showreel/reel-poster.webp" alt="">
-        <p>Film, web,<br>kimlik ve yayın<i>.</i></p>
-      </div>
+      <div class="ornek"><img src="logo/co-yazi-kagit-v4.svg" alt=""><p>Film, web,<br>kimlik ve<br>yayın<span>.</span></p><img class="yedek" src="medya/sahne-mekan-poster.webp" alt=""></div>
     </div>
   </section>
-
-  <section id="pafta" class="kagit">
-    <div><h2 class="etiket">Pafta</h2>
-    <a class="yazi" href="pafta/plan-sirasi-anlam-kurar/">Aynı kare, iki anlam: plan sırası neden brifin ilk maddesi <span aria-hidden="true">↗</span></a>
-    <a class="cizgi" href="pafta/">Pafta’ya git</a></div>
-    <div class="baski" aria-hidden="true"><div><img loading="lazy" src="medya/sahne-mutfak-poster.webp" alt=""><img loading="lazy" src="medya/sahne-mekan-poster.webp" alt=""><span class="kucuk">01 · önce bar, sonra deniz</span></div><div><img loading="lazy" src="medya/sahne-mekan-poster.webp" alt=""><img loading="lazy" src="medya/sahne-mutfak-poster.webp" alt=""><span class="kucuk">02 · önce deniz, sonra bar</span></div></div>
-  </section>
-
-  <section id="ilkeler" class="kagit">
-    <h2 class="etiket">İlkeler</h2>
-    <div><p>Gerçek kare.</p><p>Yazılı kapsam.</p><p>Kaynaklı söz.</p><p>Fiyat yazışmada.</p></div>
-    <img src="logo/co-isaret-kahve-v1.svg" loading="lazy" alt="">
-  </section>
-
-  <section id="iletisim">
-    <div class="son"><h2>İşinizi konuşalım.</h2>
-      <div><a href="https://wa.me/905403120661" class="dugme">WhatsApp <span aria-hidden="true">↗</span></a><a href="tel:+905403120661">+90 540 312 06 61</a><a href="https://www.instagram.com/coldopentr/">@coldopentr</a></div>
+  <section id="isler">
+    <div class="baslik"><h2>İşler</h2><a class="cizgi" href="isler/">Bütün işler →</a></div>
+    <div class="serit" aria-label="İşlerden kesitler">
+      <figure><img loading="lazy" src="medya/danis-dikey-poster.webp" alt=""><figcaption>Danış Bodrum <span>gastronomi filmi</span></figcaption></figure>
+      <figure><img loading="lazy" src="medya/es-cubells/ec-08-sahne-isigi-eller.webp" alt=""><figcaption>Es Cubells <span>gece etkinliği</span></figcaption></figure>
+      <figure><img loading="lazy" src="medya/ruins-hava-dikey-poster.webp" alt=""><figcaption>Ruins Luxury Resort <span>havadan kıyı</span></figcaption></figure>
+      <figure><img loading="lazy" src="isler/meral-ceylan/g/kartvizit.webp" alt=""><figcaption>Meral Ceylan Akademi <span>kurumsal kimlik</span></figcaption></figure>
     </div>
-    <div class="jenerik"><img src="logo/co-yazi-kagit-v4.svg" alt="Cold Open"><div><p>Kimse jenerikle doğmaz.</p><a href="#acilis" class="kucuk">Başa dön ↑</a></div></div>
+    <div class="secim" hidden><p aria-live="polite"></p><div><button aria-label="Önceki kesit">←</button><button aria-label="Sonraki kesit">→</button></div></div>
   </section>
+</div>
+<section id="pafta" class="kagit">
+  <div><h2 class="etiket">Pafta</h2>
+  <a class="yazi" href="pafta/plan-sirasi-anlam-kurar/">Aynı kare, iki anlam: plan sırası neden brifin ilk maddesi <span aria-hidden="true">↗</span></a>
+  <a class="cizgi" href="pafta/">Pafta’ya git</a></div>
+  <div class="baski" aria-hidden="true"><div><img loading="lazy" src="medya/sahne-mutfak-poster.webp" alt=""><img loading="lazy" src="medya/sahne-mekan-poster.webp" alt=""></div><div><img loading="lazy" src="medya/sahne-mekan-poster.webp" alt=""><img loading="lazy" src="medya/sahne-mutfak-poster.webp" alt=""></div></div>
+</section>
+<section id="ilkeler" class="kagit">
+  <h2 class="etiket">İlkeler</h2>
+  <div><p>Gerçek kare.</p><p>Yazılı kapsam.</p><p>Kaynaklı söz.</p><p>Fiyat yazışmada.</p></div>
+  <img src="logo/co-isaret-kahve-v1.svg" loading="lazy" alt="">
+</section>
+<section id="iletisim">
+  <div class="son"><h2>İşinizi konuşalım.</h2>
+    <div><a href="https://wa.me/905403120661" class="dugme">WhatsApp <span aria-hidden="true">↗</span></a><a href="tel:+905403120661">+90 540 312 06 61</a><a href="https://www.instagram.com/coldopentr/">@coldopentr</a></div>
+  </div>
+  <div class="jenerik"><img src="logo/co-yazi-kagit-v4.svg" alt="Cold Open"><div><p>Kimse jenerikle doğmaz.</p><a href="#acilis" class="kucuk">Başa dön ↑</a></div></div>
+</section>
 </main>
+<div class="sayac kucuk" hidden aria-hidden="true"><span>01</span><i></i>08</div>
 </body>
 </html>
