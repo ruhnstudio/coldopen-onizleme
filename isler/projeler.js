@@ -6,6 +6,7 @@
   var izgara = document.getElementById('izgara');
   var kartlar = [].slice.call(izgara.querySelectorAll('.kart'));
   var tel = window.matchMedia('(max-width:899px)');
+  var dizinKip = window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
 
   /* ---------- kart açılışı: görününce bir kez ---------- */
   if (!sakin && 'IntersectionObserver' in window) {
@@ -61,7 +62,7 @@
   function merkeziBul() {
     var vh = window.innerHeight, en = null, enMesafe = 1e9;
     kartlar.forEach(function (c) {
-      if (!videoOf(c)) return;
+      if (!videoOf(c) || (dizinKip.matches && c.classList.contains('s'))) return;
       var r = c.querySelector('.kart-medya').getBoundingClientRect();
       if (r.bottom < vh * 0.3 || r.top > vh * 0.7) return;
       var m = Math.abs((r.top + r.bottom) / 2 - vh / 2);
@@ -88,6 +89,7 @@
         clearTimeout(bekleme);
         if (uzerinde === c) { uzerinde = null; guncelle(); }
       });
+      c.addEventListener('co-ac', function () { uzerinde = c; guncelle(); });
       c.addEventListener('focusin', function () { uzerinde = c; guncelle(); });
       c.addEventListener('focusout', function () { if (uzerinde === c) { uzerinde = null; guncelle(); } });
     });
@@ -111,4 +113,84 @@
     }
     istek();
   }
+})();
+
+/* master · işler dizini: satırın görüntüsü imleci izler (fare varsa); klavyede ve #bağlantıda satırın sağında durur */
+(function () {
+  var d = document.querySelector('.dizin'), kok = document.documentElement;
+  if (!d || kok.classList.contains('sabit')) return;
+  var mq = matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
+  var satirlar = [].slice.call(d.querySelectorAll('.kart.s'));
+  var acik = null, sonX = -1, sonY = -1, klavye = false, hx = 0, hy = 0, x = 0, y = 0, dongu = 0;
+  satirlar.forEach(function (c) {
+    var i = c.querySelector('.kart-medya img');
+    if (i && +i.getAttribute('width') > +i.getAttribute('height')) c.classList.add('genis');
+  });
+  function sinir() {
+    var m = acik && acik.querySelector('.kart-medya');
+    if (!m) return;
+    var w = m.offsetWidth, h = m.offsetHeight;
+    hx = Math.max(12, Math.min(innerWidth - w - 12, hx));
+    hy = Math.max(68, Math.min(innerHeight - h - 12, hy));
+  }
+  function yaz() {
+    x += (hx - x) * .16; y += (hy - y) * .16;
+    d.style.setProperty('--x', x.toFixed(1) + 'px'); d.style.setProperty('--y', y.toFixed(1) + 'px');
+    dongu = Math.abs(hx - x) + Math.abs(hy - y) > .3 ? requestAnimationFrame(yaz) : 0;
+  }
+  function git() { if (!dongu) dongu = requestAnimationFrame(yaz); }
+  function ac(c, atla) {
+    if (acik === c) return;
+    if (acik) acik.classList.remove('acik');
+    acik = c;
+    d.classList.toggle('uzerinde', !!c);
+    if (!c) return;
+    c.classList.add('acik');
+    if (atla) { sinir(); x = hx; y = hy; }
+  }
+  function imlec(e) {
+    sonX = e.clientX; sonY = e.clientY; klavye = false;
+    var m = acik && acik.querySelector('.kart-medya');
+    if (!m) return;
+    var w = m.offsetWidth;
+    hx = e.clientX + 36 + w > innerWidth - 12 ? e.clientX - w - 36 : e.clientX + 36;
+    hy = e.clientY - m.offsetHeight / 2;
+    sinir(); git();
+  }
+  d.addEventListener('pointerover', function (e) {
+    if (!mq.matches || e.pointerType !== 'mouse') return;
+    var c = e.target.closest('.kart.s'), bos = !acik;
+    if (!c) return;
+    ac(c); imlec(e);
+    if (bos) { x = hx; y = hy; git(); }
+  });
+  d.addEventListener('pointermove', function (e) { if (mq.matches && e.pointerType === 'mouse') imlec(e); }, { passive: true });
+  d.addEventListener('pointerleave', function () { ac(null); });
+  function yanda(c) {
+    klavye = true;
+    var r = c.getBoundingClientRect(), m = c.querySelector('.kart-medya');
+    hx = innerWidth * .6; hy = r.top + r.height / 2 - (m ? m.offsetHeight / 2 : 0);
+  }
+  d.addEventListener('focusin', function (e) {
+    if (!mq.matches || !e.target.matches(':focus-visible')) return;
+    var c = e.target.closest('.kart.s'); if (c) { yanda(c); ac(c, true); git(); }
+  });
+  d.addEventListener('focusout', function () { ac(null); });
+  /* ana sayfadaki şeritten gelen: isler/#ruins gibi */
+  function hedef() {
+    var c = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!c || !c.matches('.kart.s') || !mq.matches) return;
+    c.scrollIntoView({ block: 'center' });
+    yanda(c); ac(c, true); git();
+    c.dispatchEvent(new Event('co-ac'));
+  }
+  addEventListener('hashchange', hedef);
+  requestAnimationFrame(hedef);
+  /* sayfa kayınca imlecin altında başka satır kalır: önizleme onu izler, satır yoksa kapanır */
+  addEventListener('scroll', function () {
+    if (!acik) return;
+    if (klavye) { var r = acik.getBoundingClientRect(); if (Math.abs(r.top - innerHeight / 2) > innerHeight * .4) ac(null); else { yanda(acik); git(); } return; }
+    var n = document.elementFromPoint(sonX, sonY), c = n && n.closest('.dizin .kart.s');
+    if (c) ac(c); else ac(null);
+  }, { passive: true });
 })();

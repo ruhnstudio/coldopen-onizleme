@@ -272,3 +272,58 @@ body{padding-bottom:0!important}
 @media (max-width:899px){
   main .bolum>p,main .vaka-h,main .yapildi li,main .teslim li,main .cumle,main .teknik-not,main .paket-bag,main .kunye-liste dd,main .uzman-kunye dd,main .yaz-yol,main .sonraki-metin>*,main .yaz .h2,main .baslik,main .ek-not{padding-right:52px}
 }
+
+/* ---------- master · Es Cubells: bütün iş tek ekranda ---------- */
+.bakis{background:#1B1714;padding:clamp(14px,1.8vw,24px) 8px 8px;display:grid;gap:clamp(12px,1.4vw,20px)}
+.bakis-ust{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:0 calc(var(--kenar) - 8px)}
+.bakis-ad{font-size:var(--t1);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.bakis-izgara{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.bk-sira{display:flex;gap:6px;min-width:0}
+.bk{flex:var(--a) 1 0;min-width:0;aspect-ratio:var(--a);display:block;overflow:hidden;background:#26211D;cursor:zoom-in}
+.bk{position:relative}
+.bk img,.bk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),opacity .4s}
+.bk:focus-visible{outline-offset:-4px}
+@media (hover:hover){
+  .bakis-izgara:hover .bk:not(:hover)>*{opacity:.42}
+  .bk:hover>*{transform:scale(1.045)}
+}
+/* kareler, gecede flaş patlar gibi sırasız açılır */
+.bakis.kur .bk>*{opacity:0}
+.bakis.kur.yandi .bk>*{opacity:1;transition:opacity .5s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--s)*70ms),0s}
+.bakis.kur.yandi.bitti .bk>*{transition-delay:0s}
+@media (hover:hover){.bakis.kur.yandi.bitti .bakis-izgara:hover .bk:not(:hover)>*{opacity:.42}}
+
+.vaka-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,96px) clamp(32px,6vw,110px)}
+.seri .izgara{margin-top:clamp(28px,4vw,56px);gap:clamp(12px,1.7vw,24px)}
+.bolum#canli-b{padding-top:0}
+
+/* büyütme */
+.buyut{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1B1714;color:#E8E6DF;overflow:hidden}
+.buyut::backdrop{background:#1B1714}
+.buyut-sahne{position:absolute;inset:56px 0 64px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
+.buyut-sahne>*{width:100%;height:100%;max-width:calc(100vw - 32px);object-fit:contain}
+.buyut-alt{position:absolute;inset:auto 0 0;height:64px;padding:0 var(--kenar);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.buyut-alt p{min-width:0;color:#B2AFA9}
+.buyut-dug{display:flex;gap:4px;flex:none}
+.buyut button{min-width:44px;min-height:44px;font:400 var(--m)/1 var(--mono);color:#E8E6DF;background:none;border:0;padding:0 12px;cursor:pointer}
+.buyut button:hover{text-decoration:underline;text-underline-offset:5px}
+.buyut-kapat{position:absolute;right:calc(var(--kenar) - 12px);top:6px}
+.buyut-no{position:absolute;left:var(--kenar);top:20px;color:#B2AFA9}
+
+@media (max-width:899px){
+  .bakis{padding-inline:4px}
+  .bakis-ust{padding:0 calc(var(--kenar) - 4px);flex-direction:column;gap:4px}
+  .bakis-izgara{display:flex;flex-wrap:wrap;gap:4px}
+  .bk-sira{display:contents}
+  .bk{flex:var(--a) 1 calc(var(--a)*31vw)}
+  .vaka-iki{grid-template-columns:minmax(0,1fr)}
+  .buyut-sahne>*{max-width:100vw}
+}
+
+/* Dough & Beef · kimlik */
+.db-kapak{padding-top:clamp(40px,5vw,76px);padding-bottom:0}
+.dokuz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:900px;margin:clamp(28px,5vw,72px) auto 0}
+.ssc-galeri .dokuz figure{flex:none}
+.dokuz-alt{max-width:900px;margin:0 auto;width:100%}
+.ssc-galeri .rz.iki figure,.ssc-galeri .rz.iki:last-child figure:last-child{max-width:none}
+@media (max-width:899px){.ssc-galeri .rz.iki{flex-wrap:nowrap}.ssc-galeri .rz.iki figure,.ssc-galeri .rz.iki:last-child figure{flex-basis:0}}

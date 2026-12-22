@@ -196,3 +196,64 @@ body{padding-bottom:0!important}
 @media (max-width:899px){.kapanis-halka{width:52px;height:52px}.jenerik-satir div{grid-template-columns:minmax(0,9em) 1fr}}
 @media (max-width:420px){.ust-menu{gap:0}.ust-menu a{padding:0 7px;min-width:40px}.ust-yazin{padding:0 11px!important}.ust-isaret img{height:16px}}
 @media (max-width:340px){.ust{padding-inline:12px}.ust-menu{font-size:12px}.ust-menu a{padding:0 5px;min-width:36px}.ust-yazin{padding:0 9px!important}}
+
+/* ---------- master · işler dizini: türe göre satırlar, görüntü imleci izler ---------- */
+.giris{padding:clamp(96px,8.4vw,132px) var(--kenar) clamp(20px,2.4vw,36px);grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(10px,1.2vw,18px) var(--oluk)}
+.giris .baslik{font-size:clamp(56px,1rem + 7.4vw,136px)}
+.giris .cumle{font-size:clamp(18px,1rem + .35vw,24px);max-width:none}
+.giris .kat-menu,.giris .imza-not{grid-column:1/-1}
+.vakalar{padding-top:0}
+.vakalar .h2k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:899px){.giris{grid-template-columns:minmax(0,1fr)}}
+.kat-menu{display:flex;flex-wrap:wrap;gap:0 clamp(16px,2vw,32px)}
+.kat-menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--kagit);text-decoration:none;border-bottom:1px solid transparent}
+.kat-menu a:hover{border-color:currentColor}
+.dizin .kume{scroll-margin-top:84px}
+.dizin .kume-ad{font:400 var(--m)/1.5 var(--mono);color:var(--gri)}
+.dizin .kart{scroll-margin-top:120px;content-visibility:visible}
+.dizin .kart-ad{margin:0}
+.dizin .kart-ac{margin:0;white-space:nowrap}
+
+/* kart düzeni: dokunmatik ekran, sakin kip, betiksiz */
+.dizin .kume-liste{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dizin .kart-ic{display:grid;gap:8px}
+.dizin .kart-medya{aspect-ratio:3/4}
+.dizin .kume{padding-bottom:clamp(36px,4vw,64px)}
+
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  .js:not(.sabit) .dizin .kume{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:var(--oluk);margin:0;border-top:1px solid rgba(232,230,223,.28);padding:clamp(14px,1.5vw,22px) 0 clamp(28px,3vw,48px)}
+  .js:not(.sabit) .dizin .kume-ad{position:sticky;top:84px;align-self:start;border:0;padding:0;margin:clamp(10px,1.1vw,18px) 0 0}
+  .js:not(.sabit) .dizin .kume-liste{display:block}
+  .js:not(.sabit) .dizin .kart,.gozlem:not(.sabit) .dizin .kart:not(.gor){opacity:1;transform:none;transition:none}
+  .js:not(.sabit) .dizin .kart-ic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) 10.5em;column-gap:var(--oluk);align-items:baseline;padding:clamp(6px,.7vw,12px) 0;transition:color .25s,transform .45s var(--ease)}
+  .js:not(.sabit) .dizin .kart-ad{font-size:clamp(28px,.7rem + 2.2vw,56px);line-height:1.08;letter-spacing:-.035em}
+  .js:not(.sabit) .dizin .kart-rol{margin:0}
+  .js:not(.sabit) .dizin .kart-ac{grid-column:3;justify-self:end;min-height:0}
+  .js:not(.sabit) .dizin.uzerinde .kart:not(.acik) .kart-ic{color:rgba(232,230,223,.34)}
+  .js:not(.sabit) .dizin.uzerinde .kart:not(.acik) .kart-rol,.js:not(.sabit) .dizin.uzerinde .kart:not(.acik) .kart-ac{color:rgba(232,230,223,.34)}
+  .js:not(.sabit) .dizin .kart.acik .kart-ic{transform:none}
+  .js:not(.sabit) .dizin .kart.acik .kart-ad{color:var(--kagit)}
+  .js:not(.sabit) .dizin .kart-ic:hover .kart-ad{text-decoration:none}
+  .js:not(.sabit) .dizin .kart-medya{position:fixed;left:0;top:0;z-index:40;aspect-ratio:var(--oran);width:auto;height:min(46vh,430px);max-width:44vw;pointer-events:none;opacity:0;visibility:hidden;clip-path:inset(12% 12% 12% 12%);
+    transform:translate3d(var(--x,0),var(--y,0),0);transition:opacity .22s,clip-path .5s var(--ease),visibility 0s linear .22s}
+  .js:not(.sabit) .dizin .kart.genis .kart-medya{height:min(34vh,320px)}
+  .js:not(.sabit) .dizin .kart.acik .kart-medya{opacity:1;visibility:visible;clip-path:inset(0);transition:opacity .22s,clip-path .5s var(--ease)}
+}
+@media (max-width:899px){
+  .dizin .kume-liste{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .dizin .goruntusuz{border-top:1px solid rgba(232,230,223,.28);padding-top:10px}
+  .kat-menu{gap:0 20px}
+}
+
+/* logo kırpılmaz: kartvizit kendi zemininde tam görünür */
+.kart.marka .kart-medya{background:#F6EAE0}
+.kart.marka .kart-medya img{object-fit:contain;background:none}
+@media (max-width:899px){
+  .dizin .kart-rol{margin:0}
+  .vaka .kart-kunye{gap:0 14px}
+  .vaka .kart-no{display:none}
+  .vaka .kart-kunye{padding-right:0;justify-content:space-between}
+}
+
+/* İ harfinin noktası kesilmesin */
+.baslik .k{padding-top:.14em;margin-top:-.14em}
