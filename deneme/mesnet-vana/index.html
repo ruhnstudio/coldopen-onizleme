@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e8ebed"><meta name="robots" content="noindex,nofollow">
+<title>Mesnet Vana · Tam geçişli küresel vana</title>
+<link rel="icon" href="medya/isaret.svg"><link rel="preload" as="font" type="font/woff2" href="font/archivo.woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<meta name="description" content="Vana üreticisi için ürün sitesi denemesi. Kolu çevirince akış açılır. Kurgusal marka, müşteri siparişi yok.">
+<meta property="og:title" content="Mesnet Vana · Stüdyo denemesi">
+<meta property="og:description" content="Vana üreticisi için ürün sitesi denemesi. Kolu çevirince akış açılır. Kurgusal marka, müşteri siparişi yok.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://coldopen.tr/medya/deneme/mesnet-vana-kart.jpg">
+<link rel="canonical" href="https://coldopen.tr/deneme/mesnet-vana/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mesnet Vana · Stüdyo denemesi">
+<meta property="og:url" content="https://coldopen.tr/deneme/mesnet-vana/">
+<meta property="og:site_name" content="Cold Open">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="marka" href="#bas" aria-label="Mesnet Vana, başlangıç"><img src="medya/isaret.svg" width="45" height="36" alt="">Mesnet<span>Vana</span></a>
+<button id="menu" aria-expanded="false" aria-controls="bolumler">Menü <i></i></button>
+<nav id="bolumler" aria-label="Bölümler">
+<a href="#parcalar">Parçalar</a><a href="#kesit">Kesit</a><a href="#secim">Vana seçimi</a><a href="#cizim">Teknik çizim <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2 14 14m-10 0h10V4"/></svg></a>
+</nav>
+</header>
+<div id="masa" aria-hidden="true">
+<img id="yedek" src="medya/vana.webp" alt="">
+<canvas id="model"></canvas>
+<svg id="cetvel" width="100%" height="100%"></svg>
+</div>
+<div id="kol" role="slider" aria-label="Vana kolu" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" aria-orientation="horizontal" tabindex="0"></div>
+<main>
+<section id="bas">
+<div class="yazi">
+<div class="tur"><svg viewBox="0 0 34 24"><path d="M1 5 33 23V5L1 23ZM17 14V1M10 1h14"/></svg>Tam geçişli küresel vana</div>
+<h1>Kolu çevir,<br><span>akışı aç<span class="vurgu">.</span></span></h1>
+</div>
+<div class="kumanda">
+<button class="ac"><svg viewBox="0 0 24 24"><path d="M19 11a8 8 0 1 0-2 7M19 4v7h-7"/></svg><span>Aç</span></button>
+<div class="okuma"><b class="aci">0°</b><span class="durum">Kapalı</span><i></i></div>
+</div>
+<div class="alt"><a href="#parcalar"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M9 1v19m-7-7 7 7 7-7"/></svg>Parçaları incele</a><small>Stüdyo denemesi. Kurgusal marka, müşteri siparişi yok.</small></div>
+</section>
+<div id="parcalar" aria-label="Parçaların görevleri">
+<article><div><span class="ust">Parçalar</span><h2>Gövde ve flanş</h2><p>İki parçalı gövde küreyi sarar. Flanş, vanayı boruya bağlar.</p><p>Bağlantı yüzeyi hasar görürse ek yerinden kaçak olabilir.</p></div></article>
+<article><div><span class="ust">Parçalar</span><h2>Yatak halkaları</h2><p>İki halka küreye oturur ve kapalı konumda geçişi keser.</p><p>Yatak aşınırsa vana kapalıyken bile akış sürebilir.</p></div></article>
+<article><div><span class="ust">Parçalar</span><h2>Küre</h2><p>Kürenin içindeki delik boruyla hizalandığında geçiş açılır.</p><p>Yüzey çizilirse küre ile yatak arasından kaçak olabilir.</p></div></article>
+<article><div><span class="ust">Parçalar</span><h2>Mil ve contalar</h2><p>Mil dönüşü küreye iletir. Contalar mil çevresini sızdırmaz tutar.</p><p>Contalar aşındığında mil dibinden akışkan sızabilir.</p></div></article>
+<article><div><span class="ust">Parçalar</span><h2>Kol</h2><p>Kol çeyrek tur döner. Boruya paralel durduğunda vana açıktır.</p><p>Mil bağlantısı gevşerse kol boşluk yapabilir.</p></div></article>
+<div id="adim"><button aria-label="Önceki parça">←</button><div></div><button aria-label="Sonraki parça">→</button></div>
+</div>
+<section id="kesit">
+<div class="yazi"><span class="ust">Kesit</span><h2>Geçişi izle.</h2><p id="anlat">Kürenin dolu yüzü akışı keser. Kolu çevirerek deliği boruyla hizala.</p></div>
+<div class="kumanda"><button class="ac"><svg viewBox="0 0 24 24"><path d="M19 11a8 8 0 1 0-2 7M19 4v7h-7"/></svg><span>Aç</span></button><div class="okuma"><b class="aci">0°</b><span class="durum">Kapalı</span><i></i></div></div>
+</section>
+<section id="secim">
+<div class="yazi"><h2>Vana seçimi</h2>
+<form>
+<label>Anma çapı<select id="cap" name="cap"><option>DN 15</option><option>DN 20</option><option>DN 25</option><option>DN 32</option><option>DN 40</option><option selected>DN 50</option><option>DN 65</option><option>DN 80</option><option>DN 100</option><option>DN 125</option><option>DN 150</option><option>DN 200</option></select></label>
+<label>Basınç sınıfı<select name="basinc"><option>PN 16</option><option>PN 40</option></select></label>
+<label>Bağlantı<select name="tip"><option>Flanşlı</option><option>Dişli</option></select></label>
+<label>Akışkan<select name="sivi"><option>Su</option><option>Hava</option><option>Yağ</option></select></label>
+</form>
+<output id="ozet">DN 50 · PN 16 · Flanşlı · Su</output>
+<button id="iste" aria-haspopup="dialog">Bu seçimle teklif iste <span>↗</span></button>
+</div>
+</section>
+<section id="cizim">
+<div class="yazi"><span class="ust">Teknik çizim</span><h2>Anma çapı</h2><p id="olcu">DN 50 · PN 16 · Flanşlı</p><p>Şematik görünüş. Ölçekli değildir.</p></div>
+<footer><strong><a href="../../isler/">Cold Open işlerine dön</a></strong><small>Stüdyo denemesi. Kurgusal marka, müşteri siparişi yok.</small><a href="#bas">Başa dön ↑</a></footer>
+</section>
+</main>
+<dialog aria-labelledby="talep"><h2 id="talep">Teklif talebi</h2><p>Özeti kopyalayabilirsin. Bu örnekte talep gönderilmez.</p><textarea aria-label="Teklif metni" readonly rows="5"></textarea><div><button id="kopyala">Metni kopyala</button><button id="kapat">Kapat</button></div><span role="status"></span></dialog>
+<script type="module" src="sahne.js"></script>
+</body></html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Yedi Buçuk · On dört akşamlık kış programı</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121212'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23F4F3EE' stroke-width='4'/%3E%3Cline x1='32' y1='32' x2='32' y2='50' stroke='%23F2C412' stroke-width='4'/%3E%3Cline x1='32' y1='32' x2='20' y2='44' stroke='%23F4F3EE' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./stil.css">
+<meta name="description" content="Kış programı için yaşayan afiş denemesi. On dört akşam, aynı sekiz biçim. Kurgusal marka, müşteri siparişi yok.">
+<meta property="og:title" content="Yedi Buçuk · Stüdyo denemesi">
+<meta property="og:description" content="Kış programı için yaşayan afiş denemesi. On dört akşam, aynı sekiz biçim. Kurgusal marka, müşteri siparişi yok.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://coldopen.tr/medya/deneme/yedi-bucuk-kart.jpg">
+<link rel="canonical" href="https://coldopen.tr/deneme/yedi-bucuk/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yedi Buçuk · Stüdyo denemesi">
+<meta property="og:url" content="https://coldopen.tr/deneme/yedi-bucuk/">
+<meta property="og:site_name" content="Cold Open">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="atla" href="#program">Programa atla</a>
+
+  <section id="afis-sahnesi" class="sahne" aria-label="Yaşayan akşam afişi">
+    <header class="ust-bar">
+      <div class="ust-sol">
+        <a href="#afis-sahnesi" class="marka">Yedi Buçuk</a>
+        <span class="saat-rozet" aria-label="Başlangıç saati">19.30</span>
+      </div>
+      <p class="deneme-satiri">Stüdyo denemesi. Kurgusal marka, müşteri siparişi yok.</p>
+      <nav class="ust-nav" aria-label="Sayfa içi bağlantılar">
+        <a href="#program">Program</a>
+        <a href="#afis-al">Afişi al</a>
+      </nav>
+    </header>
+
+    <div class="sahne-govde">
+      <div class="tuval-alan" id="tuval-alan">
+        <p class="tuval-ipucu" aria-hidden="true">Afişi sürükle</p>
+        <canvas
+          id="hero-canvas"
+          class="hero-canvas"
+          role="img"
+          aria-label="Seçili akşamın sekiz biçimden kurulan yaşayan afişi"
+        ></canvas>
+
+        <!-- Canvas desteklenmezse ya da JS kapalıysa görünen sabit SVG afiş -->
+        <div class="svg-yedek" id="svg-yedek" aria-hidden="true">
+          <svg viewBox="0 0 1080 1120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1080" height="1120" fill="#F4F3EE"/>
+            <rect x="148" y="340" width="128" height="540" fill="#121212"/>
+            <rect x="296" y="330" width="128" height="425" fill="#1346C9"/>
+            <rect x="444" y="425" width="128" height="485" fill="#121212"/>
+            <rect x="592" y="235" width="128" height="465" fill="#1346C9"/>
+            <rect x="740" y="370" width="128" height="500" fill="#121212"/>
+            <rect x="186" y="348" width="505" height="30" fill="#DF331F"/>
+            <rect x="355" y="885" width="430" height="30" fill="#1346C9"/>
+            <circle cx="848" cy="212" r="106" fill="none" stroke="#121212" stroke-width="10"/>
+            <line x1="848" y1="212" x2="848" y2="300" stroke="#1346C9" stroke-width="12"/>
+            <line x1="848" y1="212" x2="800" y2="260" stroke="#1346C9" stroke-width="16"/>
+            <text x="64" y="248" font-family="Geist, sans-serif" font-weight="800" font-size="210" fill="#121212">7.30</text>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="is-bilgi" aria-live="polite">
+        <div class="is-ust">
+          <p class="is-meta">
+            <span id="meta-gun">Pazartesi, birinci akşam</span>
+            <span class="ayrac" aria-hidden="true">·</span>
+            <span id="meta-tur">Konser</span>
+            <span class="ayrac" aria-hidden="true">·</span>
+            <span id="meta-sure">65 dk</span>
+          </p>
+          <h1 id="is-baslik" class="is-baslik">Dört el piyano</h1>
+          <p id="is-aciklama" class="is-aciklama">Tek piyanonun başında iki icracı, kısa kış parçalarını ara vermeden çalar. Dinleyici sahnenin etrafına yakın oturur, tuş sesi salona doğrudan yayılır.</p>
+        </div>
+
+        <div class="is-eylemler">
+          <button type="button" id="btn-ics" class="dugme dugme-ana">Takvimime ekle</button>
+          <button type="button" id="btn-png-hero" class="dugme dugme-ikincil">Afişi indir (1080×1350)</button>
+        </div>
+        <p id="eylem-durum" class="eylem-durum" role="status" aria-live="polite"></p>
+
+        <div class="is-alt-gezinti">
+          <div class="ok-grup">
+            <button type="button" id="btn-onceki" class="ok-dugme" aria-label="Önceki akşam">← Önceki</button>
+            <button type="button" id="btn-sonraki" class="ok-dugme" aria-label="Sonraki akşam">Sonraki →</button>
+          </div>
+          <p class="ipucu">Afişi ya da cetveli sürükle. Ok tuşları da çalışır.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Altta 14 akşamlık etkileşimli cetvel -->
+    <div class="cetvel-kapsa" id="cetvel-kapsa">
+      <div class="cetvel-baslik">
+        <div class="cetvel-aktif-bilgi">
+          <span id="cetvel-gun" class="cetvel-gun">Pazartesi, birinci akşam</span>
+          <span class="ayrac" aria-hidden="true">·</span>
+          <span id="cetvel-tur" class="cetvel-tur">Konser</span>
+          <span class="ayrac" aria-hidden="true">·</span>
+          <strong id="cetvel-ad" class="cetvel-ad">Dört el piyano</strong>
+          <span class="ayrac" aria-hidden="true">·</span>
+          <span id="cetvel-sure" class="cetvel-sure">65 dk</span>
+        </div>
+        <span class="cetvel-saat">Her akşam 19.30</span>
+      </div>
+
+      <div
+        id="cetvel-ray"
+        class="cetvel-ray"
+        role="slider"
+        tabindex="0"
+        aria-label="On dört akşamlık zaman cetveli"
+        aria-valuemin="1"
+        aria-valuemax="14"
+        aria-valuenow="1"
+        aria-valuetext="Pazartesi, birinci akşam, Konser, Dört el piyano, 65 dk"
+      >
+        <div class="cetvel-cizgi" aria-hidden="true"></div>
+        <div id="cetvel-ibresi" class="cetvel-ibresi" aria-hidden="true">
+          <span class="ibre-uc"></span>
+        </div>
+        <div id="cetvel-duraklar" class="cetvel-duraklar"></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="program" class="bolum program-bolum" aria-labelledby="program-baslik">
+      <div class="bolum-ust">
+        <div>
+          <h2 id="program-baslik" class="bolum-baslik">Program duvarı</h2>
+          <p class="bolum-ozet">On dört akşamın tamamı aynı sekiz biçimden kurulur. Tür seçip süzebilir, bir afişe basarak yukarıda büyütebilirsin.</p>
+        </div>
+        <div id="tur-suzgec" class="tur-suzgec" role="group" aria-label="Etkinlik türüne göre süz"></div>
+      </div>
+
+      <div id="program-duvari" class="program-duvari"></div>
+
+      <noscript>
+        <p class="noscript-uyari">JavaScript kapalı olduğu için afiş geçişleri hareketsiz gösteriliyor; on dört akşamlık program aşağıda tam metin olarak okunabilir.</p>
+        <ol class="noscript-liste">
+          <li><strong>Birinci akşam · Konser · Dört el piyano (65 dk, 19.30)</strong> Tek piyanonun başında iki icracı, kısa kış parçalarını ara vermeden çalar. Dinleyici sahnenin etrafına yakın oturur, tuş sesi salona doğrudan yayılır.</li>
+          <li><strong>İkinci akşam · Film · Sessiz film, canlı müzik (80 dk, 19.30)</strong> Sözsüz bir siyah beyaz yapım, perdenin yanında kurulan yaylı eşlikle gösterilir. Görüntü hızlandıkça ses de o an salonda yeniden kurulur.</li>
+          <li><strong>Üçüncü akşam · Atölye · Kesme kâğıt atölyesi (90 dk, 19.30)</strong> Makas, renkli kâğıt ve yapıştırıcıyla tek renkli küçük afişler hazırlanır. Önceden çizim bilmek gerekmez; bütün malzeme masada hazır bekler.</li>
+          <li><strong>Dördüncü akşam · Söyleşi · Kentte ses ve sessizlik (70 dk, 19.30)</strong> Akustik ve mimarlık üzerine iki konuşmacı, günlük kent gürültüsünün mekân duygusunu nasıl değiştirdiğini tartışır. Son bölümde salondan gelen sorularla sohbet açılır.</li>
+          <li><strong>Beşinci akşam · Konser · Mahalle korosu (60 dk, 19.30)</strong> Çevrede yaşayan amatör seslerden oluşan koro, çok sesli halk ezgilerini yalın düzenlemelerle söyler. Kapılar herkese açıktır; son parçaya salon da katılır.</li>
+          <li><strong>Altıncı akşam · Film · Kısa belgesel seçkisi (85 dk, 19.30)</strong> Zanaat, günlük çalışma ve kış mevsimi üzerine üç kısa belgesel art arda izlenir. Gösterimin ardından salonda kısa bir izleyici sohbeti yapılır.</li>
+          <li><strong>Yedinci akşam · Açık prova · Yaylı dörtlüsü açık prova (75 dk, 19.30)</strong> Konser öncesi son çalışma kapılar açıkken yapılır; duraklamalar, tekrarlar ve geçiş düzeltmeleri olduğu gibi duyulur. Bir parçanın sahnede nasıl kurulduğu yakından izlenir.</li>
+          <li><strong>Sekizinci akşam · Söyleşi · Basılı afişin dili (65 dk, 19.30)</strong> İki grafik tasarımcı, sokakta okunan afişlerde harf boyutu, boşluk ve tek renk kullanımını örnekler üzerinden konuşur. Eski baskı yöntemleriyle bugünün ekranları karşılaştırılır.</li>
+          <li><strong>Dokuzuncu akşam · Atölye · El dikişi defter ciltleme (95 dk, 19.30)</strong> Katlanmış kâğıt tabakaları keten iplikle dikilerek düz açılan ince defterler yapılır. Her katılımcı kendi bağladığı defteri akşam sonunda yanında götürür.</li>
+          <li><strong>Onuncu akşam · Film · Gece yolculuğu, uzun planlar (75 dk, 19.30)</strong> Uzun planlarla ilerleyen bir yolculuk filmi, diyalogdan çok hareket ve ışık değişimiyle kurulur. Salonda cep telefonu ışığı açılmadan, tek parça hâlinde izlenir.</li>
+          <li><strong>On birinci akşam · Konser · Vurmalı çalgılar ve nefes (70 dk, 19.30)</strong> Ahşap, deri ve bakır tınıları tek bir ritim çizgisinde nefesli çalgılarla buluşur. Parçalar arasında kısa sessizlikler bırakılır, yankı salonun kendisinden gelir.</li>
+          <li><strong>On ikinci akşam · Açık prova · Sahne ışığı ve hareket (60 dk, 19.30)</strong> Bir hareket parçasının ışık yerleşimi izleyici varken denenir; sahne yönü ve süreler anlık olarak değişir. Bitmiş bir gösteri değil, karar anlarının kendisi paylaşılır.</li>
+          <li><strong>On üçüncü akşam · Atölye · Linol baskı denemesi (100 dk, 19.30)</strong> Yumuşak kalıplar oyulur, tek renk mürekkeple elle kâğıda basılır. Katılımcılar iki ayrı baskı alarak kurutma askısında günü bitirir.</li>
+          <li><strong>On dördüncü akşam · Söyleşi · Gece çalışan mekânlar (70 dk, 19.30)</strong> Kültür yapılarının akşam saatlerinde mahalleyle kurduğu ilişki iki ayrı bakışla ele alınır. Konuşma, katılımcıların kendi gözlemlerini paylaşmasıyla kapanır.</li>
+        </ol>
+      </noscript>
+    </section>
+
+    <section id="afis-al" class="bolum baski-bolum" aria-labelledby="baski-baslik">
+      <div class="baski-duzen">
+        <div class="baski-onizleme-kutu">
+          <canvas
+            id="print-canvas"
+            class="print-canvas"
+            role="img"
+            width="1080"
+            height="1350"
+            aria-label="İndirilecek 1080×1350 afişin bire bir önizlemesi"
+          ></canvas>
+        </div>
+
+        <div class="baski-bilgi">
+          <h2 id="baski-baslik" class="bolum-baslik">Afişi al</h2>
+          <p class="baski-aciklama">Seçtiğin akşamın afişi 1080×1350 piksel iner. Paylaşmaya hazır.</p>
+
+          <dl class="baski-ozellik">
+            <div>
+              <dt>Seçili akşam</dt>
+              <dd id="baski-secili-ad">Dört el piyano</dd>
+            </div>
+            <div>
+              <dt>Gün ve süre</dt>
+              <dd id="baski-secili-gun">Pazartesi, birinci akşam · 19.30 · 65 dk</dd>
+            </div>
+            <div>
+              <dt>Dosya ölçüsü</dt>
+              <dd>1080 × 1350 piksel, düz png</dd>
+            </div>
+          </dl>
+
+          <div class="baski-secici">
+            <button type="button" id="baski-onceki" class="ok-dugme" aria-label="Önceki akşamın afişi">← Önceki akşam</button>
+            <button type="button" id="baski-sonraki" class="ok-dugme" aria-label="Sonraki akşamın afişi">Sonraki akşam →</button>
+          </div>
+
+          <div class="baski-eylemler">
+            <button type="button" id="btn-png-baski" class="dugme dugme-ana-koyu">1080×1350 png indir</button>
+            <button type="button" id="btn-ics-baski" class="dugme dugme-ikincil-koyu">Takvimime ekle</button>
+          </div>
+          <p id="baski-durum" class="baski-durum" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="alt-ic">
+      <div class="alt-sol">
+        <p class="alt-marka">Yedi Buçuk</p>
+        <p class="alt-metin">Kış programı her akşam 19.30'da tek bir işle açılır. On dört afişin hepsi aynı sekiz biçimden kuruldu.</p>
+      </div>
+      <div class="alt-sag">
+        <p class="alt-deneme">Stüdyo denemesi. Kurgusal marka, müşteri siparişi yok.</p>
+        <p class="alt-donus"><a href="../../isler/">Cold Open işlerine dön</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./sahne.js"></script>
+</body>
+</html>

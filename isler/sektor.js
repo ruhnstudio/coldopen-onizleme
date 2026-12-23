@@ -156,7 +156,7 @@
     isler.forEach(function (a) {
       var kare = a.querySelector('.ac'); if (!kare) return;
       var i = kare.querySelector('img'), sar = document.createElement('span'); sar.className = 'rk'; sar.setAttribute('aria-hidden', 'true');
-      var k = i.cloneNode(); k.alt = ''; i.classList.add('sb'); sar.appendChild(k); kare.appendChild(sar);
+      var k = i.cloneNode(); k.alt = ''; i.classList.add('sb'); sar.appendChild(k); var v = kare.querySelector('video'); if (v) sar.appendChild(v); kare.appendChild(sar);
     });
     function yer(a, e) {
       var k = a.querySelector('.ac') || a, r = k.getBoundingClientRect(), x = e ? Math.max(0, Math.min(r.width, e.clientX - r.left)) : r.width / 2, y = e ? Math.max(0, Math.min(r.height, e.clientY - r.top)) : r.height / 2;
