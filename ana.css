@@ -172,7 +172,7 @@ section[id]{scroll-margin-top:64px}
 .js.gsap-hazir:not(.sakin) .kapanis-halka{transform:rotate(-50deg)}
 .js.gsap-hazir:not(.sakin) .kapanis.gorundu .kapanis-halka,.guvenli .kapanis-halka{transform:none}
 .kapanis-orta{text-align:center}
-.kapanis-soz{font-size:var(--d2);font-weight:600;letter-spacing:-.045em;line-height:.96}
+.kapanis-soz{font-size:var(--d2);font-weight:600;letter-spacing:-.045em;line-height:.96;text-wrap:balance}
 .kapanis-iletisim,.kapanis-bag{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:4px 28px;flex-wrap:wrap}
 .kapanis-bag{margin-top:0}
 .kapanis-iletisim a,.kapanis-bag a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-underline-offset:4px}

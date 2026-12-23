@@ -1,17 +1,11 @@
 /* Cold Open · işler şeridi. Altı iş tek film bobininde: kaydırınca bobin çözülür, kareler öne serilir.
+   Film siyah beyazdır; öne gelen kare renklenir.
    Kaynak: v11 film şeridi denemesi. dunya(tuval, baglam, secenek) → {guncelle, durdur, boyut, birak, kareAl} */
 import * as U from './vendor/three.module.min.js'
 
 const ADET = 6
-// ad, durağan kare, [film], sığdırma: 0 kırp, 1 bütününü göster; kırpmanın yatay kayması
-const KARELER = [
-  { kare: 'medya/danis-dikey-poster.webp', film: 'medya/danis-dikey-dongu.mp4', kay: 0 },
-  { kare: 'medya/es-cubells/ec-08-sahne-isigi-eller.webp', kay: 0 },
-  { kare: 'medya/ruins-hava-dikey-poster.webp', film: 'medya/ruins-hava-dikey.mp4', kay: 0 },
-  { kare: 'isler/meral-ceylan/g/kartvizit.webp', sig: 1, kay: 0 },
-  { kare: 'medya/web-db-masaustu-poster.webp', kay: .155 },
-  { kare: 'isler/ssc-kimlik/g/ssc-01-kasim-kapak.webp', kay: 0 }
-]
+// kare ve film sayfadaki listeden okunur; sıra tek yerde durur (arac/isler_uret_23ara.py)
+const KARELER = [...document.querySelectorAll('.sr-is')].slice(0, ADET).map(a => ({ kare: a.querySelector('img').getAttribute('src'), film: a.dataset.film }))
 
 const tepe = `
 uniform float acilma, kayis, kivrim, egim, secilen;
@@ -44,7 +38,7 @@ void main(){
 const yuzey = `
 uniform sampler2D k0,k1,k2,k3,k4,k5;
 uniform float resim[6], sigma[6], kayk[6];
-uniform float acilma, oran, isik, mesafe, secilen;
+uniform float acilma, oran, isik, mesafe, secilen, bakilan, bakis;
 varying vec2 doku;
 varying vec3 yer, yon;
 float kutu(vec2 p,vec2 boyut,float yuvarla){
@@ -94,7 +88,11 @@ void main(){
     film*=1.-.2*dot(p-.5,p-.5);
     // Seçili kare tam ışıkta, komşuları bir durak geride.
     float yakin=1.-smoothstep(.42,.95,abs(x-.5-secilen));
-    film*=mix(1.,.46+.54*yakin,acilma);
+    // Renk baktığınız yerde: bobin siyah beyaz, öne gelen ya da imlecin durduğu kare renkli.
+    float renkli=max(yakin*smoothstep(.55,.95,acilma),bakis*(1.-smoothstep(.45,.55,abs(x-.5-bakilan))));
+    float gri=dot(film,vec3(.2126,.7152,.0722));
+    film=mix(mix(derin,kagit,smoothstep(.02,.96,gri)),film,renkli);
+    film*=mix(1.,.62+.38*max(yakin,bakis*step(abs(x-.5-bakilan),.5)),acilma);
     renk=mix(film,taban,smoothstep(-olcek,olcek,cerceve));
   }
   renk=mix(derin,renk,golge);
@@ -127,7 +125,7 @@ export async function dunya(tuval, baglam, { tel, hata }) {
     ayar.sigma.value[i] = k.sig || 0
     ayar.kayk.value[i] = k.kay || 0
   }))
-  for (const ad of ['acilma', 'kayis', 'kivrim', 'egim', 'secilen', 'oran', 'isik', 'mesafe']) ayar[ad] = { value: 0 }
+  for (const ad of ['acilma', 'kayis', 'kivrim', 'egim', 'secilen', 'oran', 'isik', 'mesafe', 'bakilan', 'bakis']) ayar[ad] = { value: 0 }
   const geometri = new U.PlaneGeometry(14.5, 1, zayif ? 260 : 480, 10)
   geometri.translate(1.6, 0, 0)
   const malzeme = new U.ShaderMaterial({ uniforms: ayar, vertexShader: tepe, fragmentShader: yuzey, side: U.DoubleSide })
@@ -136,6 +134,7 @@ export async function dunya(tuval, baglam, { tel, hata }) {
   sahne.add(serit)
 
   let en = 0, boy = 0, istek = 0, once = 0, sure = 0, donuk = false, acik = false, bitti = false
+  let bak = 0, bakHedef = 0, fx = -1, fy = -1
   let a = 0, aHedef = 0, sec = 0, secHedef = 0, hx = 0, hy = 0, x = 0, y = 0, oran = 1, gecikme = 0, sonGecis = 0, mesafe = 9
 
   KARELER.forEach((k, i) => {
@@ -158,8 +157,8 @@ export async function dunya(tuval, baglam, { tel, hata }) {
       } else f.v.pause()
     }
   }
-  dinle(window, 'pointermove', e => { if (e.pointerType !== 'touch') { hx = sinir(e.clientX / en * 2 - 1, -1, 1); hy = sinir(e.clientY / boy * 2 - 1, -1, 1) } })
-  dinle(document.documentElement, 'pointerleave', () => { hx = hy = 0 })
+  dinle(window, 'pointermove', e => { if (e.pointerType !== 'touch') { hx = sinir(e.clientX / en * 2 - 1, -1, 1); hy = sinir(e.clientY / boy * 2 - 1, -1, 1); fx = e.clientX; fy = e.clientY } })
+  dinle(document.documentElement, 'pointerleave', () => { hx = hy = 0; fx = fy = -1 })
   dinle(document, 'visibilitychange', () => { oynat(); baslat() })
   dinle(tuval, 'webglcontextlost', hata)
 
@@ -200,6 +199,13 @@ export async function dunya(tuval, baglam, { tel, hata }) {
     cizici.render(sahne, kamera)
     oynat()
   }
+  // noktanın altındaki kare, şerit boyunca sayılır (eksi olabilir); kare yoksa null
+  function altinda(px, py) {
+    if (a < .85) return null
+    const yari = Math.tan(Math.PI / 8) * mesafe
+    if (Math.abs((py / boy - (tel ? .5 : .51)) * 2 * yari) > 1.75) return null
+    return Math.round(sec + (px / en * 2 - 1) * yari * en / boy / 2.86)
+  }
   function baslat() { if (!istek && acik && !bitti && !document.hidden) istek = requestAnimationFrame(don) }
   function don(z) {
     istek = 0
@@ -211,6 +217,10 @@ export async function dunya(tuval, baglam, { tel, hata }) {
     if (f > .04) gecikme++; else gecikme = Math.max(0, gecikme - 1)
     if (gecikme > 18 && oran > .85 && z - sonGecis > 2500) { sonGecis = z; oran = Math.max(.85, oran * .8); cizici.setPixelRatio(oran); gecikme = 0 }
     const yak = (p, q, h) => Math.abs(p - q) < .0004 ? q : karistir(p, q, 1 - Math.exp(-h * f))
+    const bi = fx < 0 ? null : altinda(fx, fy - tuval.getBoundingClientRect().top)
+    bakHedef = bi === null ? 0 : 1
+    if (bi !== null && bi !== ayar.bakilan.value) { if (bak > .06) bakHedef = 0; else ayar.bakilan.value = bi }
+    bak = yak(bak, bakHedef, bakHedef ? 7 : 16); ayar.bakis.value = bak
     x = yak(x, hx, 4); y = yak(y, hy, 4); a = yak(a, aHedef, 12); sec = yak(sec, secHedef, 9)
     ciz(); baslat()
   }
@@ -224,13 +234,7 @@ export async function dunya(tuval, baglam, { tel, hata }) {
     gor(d) { if (acik === d) return; acik = d; oynat(); if (d) baslat(); else { cancelAnimationFrame(istek); istek = 0 } },
     durdur(d) { donuk = d; oynat() },
     // ekrandaki noktanın altındaki iş (0..5), kareler serilmeden -1
-    kareAl(px, py) {
-      if (a < .85) return -1
-      const yari = Math.tan(Math.PI / 8) * mesafe
-      if (Math.abs((py / boy - (tel ? .5 : .51)) * 2 * yari) > 1.75) return -1
-      const i = Math.round(sec + (px / en * 2 - 1) * yari * en / boy / 2.86)
-      return ((i % ADET) + ADET) % ADET
-    },
+    kareAl(px, py) { const i = altinda(px, py); return i === null ? -1 : ((i % ADET) + ADET) % ADET },
     birak() {
       bitti = true; cancelAnimationFrame(istek); denetim.abort()
       for (const f of filmler) { f.v.pause(); f.v.removeAttribute('src'); f.v.load(); f.doku.dispose() }

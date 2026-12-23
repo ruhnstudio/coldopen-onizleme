@@ -155,8 +155,8 @@ html.pafta-kok,.pafta-sayfa{background:var(--kagit)}
 .kirilmaz{white-space:nowrap}
 
 /* dar ekran: üst menü ekrana sığar (projeler.css ile aynı kural) */
-@media (max-width:420px){.ust-menu{gap:0}.ust-menu a{padding:0 7px;min-width:40px}.ust-yazin{padding:0 11px!important}.ust-isaret img{height:16px}}
-@media (max-width:340px){.ust{padding-inline:12px}.ust-menu{font-size:12px}.ust-menu a{padding:0 5px;min-width:36px}.ust-yazin{padding:0 9px!important}}
+@media (max-width:420px){.ust-menu{gap:0;font-size:13px}.ust-menu a{padding:0 7px;min-width:40px}.ust-yazin{padding:0 11px!important}.ust-isaret img{height:16px}}
+@media (max-width:340px){.ust{padding-inline:12px}.ust-menu{font-size:12px}.ust-menu a{padding:0 4px;min-width:36px}.ust-yazin{padding:0 8px!important}}
 
 /* ==== 23 Ara 2026: kapaklı baş, pano, şekiller, kartlar, haber bandı ==== */
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -356,3 +356,6 @@ main>.hb{margin-top:clamp(64px,9vw,140px)}
 .pn.suz .pn-is[hidden]{display:none}
 @media (max-width:899px){.raflar{grid-template-columns:1fr 1fr;gap:0 16px}.raf-ne{font-size:14px}.pn.suz .pn-is{grid-column:1/-1}}
 /* /RAF */
+
+@media (max-width:420px){.ust-yazin{font-size:0!important}.ust-yazin::after{content:"Yazın";font-size:13px}}
+@media (max-width:340px){.ust-yazin::after{font-size:12px}}

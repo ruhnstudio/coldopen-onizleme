@@ -182,7 +182,7 @@ body{padding-bottom:0!important}
 .kapanis-halka{width:72px;height:72px;overflow:visible;flex:none;transition:transform .7s var(--ease)}
 .kapanis-halka circle{fill:none;stroke:var(--kahve);stroke-width:38;stroke-dasharray:452 509}
 .kapanis-orta{text-align:center}
-.kapanis-soz{font-size:var(--d2);font-weight:600;letter-spacing:-.045em;line-height:.96}
+.kapanis-soz{font-size:var(--d2);font-weight:600;letter-spacing:-.045em;line-height:.96;text-wrap:balance}
 .kapanis-iletisim,.kapanis-bag{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:4px 28px;flex-wrap:wrap}
 .kapanis-bag{margin-top:0}
 .kapanis-iletisim a,.kapanis-bag a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-underline-offset:4px}
@@ -194,8 +194,8 @@ body{padding-bottom:0!important}
 .kapanis :focus-visible{outline-color:#26211D}
 .kapanis-iletisim a[href^="tel:"]{text-decoration:none}
 @media (max-width:899px){.kapanis-halka{width:52px;height:52px}.jenerik-satir div{grid-template-columns:minmax(0,9em) 1fr}}
-@media (max-width:420px){.ust-menu{gap:0}.ust-menu a{padding:0 7px;min-width:40px}.ust-yazin{padding:0 11px!important}.ust-isaret img{height:16px}}
-@media (max-width:340px){.ust{padding-inline:12px}.ust-menu{font-size:12px}.ust-menu a{padding:0 5px;min-width:36px}.ust-yazin{padding:0 9px!important}}
+@media (max-width:420px){.ust-menu{gap:0;font-size:13px}.ust-menu a{padding:0 7px;min-width:40px}.ust-yazin{padding:0 11px!important}.ust-isaret img{height:16px}}
+@media (max-width:340px){.ust{padding-inline:12px}.ust-menu{font-size:12px}.ust-menu a{padding:0 4px;min-width:36px}.ust-yazin{padding:0 8px!important}}
 
 /* ---------- master · işler dizini: türe göre satırlar, görüntü imleci izler ---------- */
 .giris{padding:clamp(96px,8.4vw,132px) var(--kenar) clamp(20px,2.4vw,36px);grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(10px,1.2vw,18px) var(--oluk)}
@@ -268,3 +268,7 @@ body{padding-bottom:0!important}
 .film-kunye{display:flex;justify-content:space-between;gap:16px;margin-top:12px;min-height:1.4em}
 @media (max-width:899px){.film-kadraj{aspect-ratio:4/5}}
 /* /FILM */
+
+/* dar telefonda düğme kısalır, menü nefes alır (erişilebilir ad aria-label ile aynı kalır) */
+@media (max-width:420px){.ust-yazin{font-size:0!important}.ust-yazin::after{content:"Yazın";font-size:13px}}
+@media (max-width:340px){.ust-yazin::after{font-size:12px}}

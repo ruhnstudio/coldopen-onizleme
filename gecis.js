@@ -53,7 +53,7 @@
     if (sakinMi()) { e.viewTransition.skipTransition(); return; }
     var hedef = e.activation && e.activation.entry ? e.activation.entry.url : '';
     var taze = son && Date.now() - son.t < 4000 && son.a && son.a.href === hedef;
-    var veri = { x: taze ? son.x : innerWidth / 2, y: taze ? son.y : innerHeight / 2, kapak: false, t: Date.now() };
+    var veri = { x: taze ? son.x : innerWidth / 2, y: taze ? son.y : innerHeight / 2, kapak: false, dolu: d.classList.contains('doldu'), t: Date.now() };
     var m = taze ? kartMedya(son.a) : null;
     if (m) {
       m.style.viewTransitionName = 'is-kapak';
@@ -79,6 +79,7 @@
     try { veri = JSON.parse(sessionStorage.getItem(ANAHTAR) || 'null'); sessionStorage.removeItem(ANAHTAR); } catch (_) {}
     if (sakinMi()) { e.viewTransition.skipTransition(); return; }
     if (!veri || Date.now() - veri.t > 5000) return; // geri/ileri tuşu: tarayıcının olağan geçişi
+    if (veri.dolu) return; // İşler sahnesi: halka ekranı zaten doldurdu, ikinci daire açılmaz
 
     if (veri.kapak) {
       var kapak = null;
@@ -152,7 +153,7 @@
       });
       guncelle();
     });
-    document.querySelectorAll('#yazin, .yaz, .kapanis, #basvuru, .sen-kadraj, .hb, .acilis, .pafta').forEach(function (el) { gozcu.observe(el); });
+    document.querySelectorAll('#yazin, .yaz, .kapanis, #basvuru, .sen-kadraj, .hb, .acilis, .pafta, .mercek, .sk').forEach(function (el) { gozcu.observe(el); });
 
     var engel = document.querySelectorAll('.durdur, .yz-okuma, .alt-cubuk');
     function guncelle() {

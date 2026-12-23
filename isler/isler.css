@@ -49,7 +49,7 @@ main:focus{outline:none}
 .kahraman>video,.kahraman>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kahraman>.kahraman-mobil{display:none}
 /* künye bandı: hareketli görüntünün üstünde düz, tek renk zemin (gradyan yok); en açık karede de okunur */
-.kahraman-ic{position:relative;z-index:2;width:100%;padding:clamp(20px,2.6vw,36px) var(--kenar) clamp(28px,3.4vw,48px);background:rgba(27,23,20,.86);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--oluk);align-items:end;row-gap:24px}
+.kahraman-ic{position:relative;z-index:2;width:100%;padding:clamp(20px,2.6vw,36px) var(--kenar) clamp(28px,3.4vw,48px);background:rgba(27,23,20,.96);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--oluk);align-items:end;row-gap:24px}
 .kahraman-ic{align-items:start}
 .kahraman-ic .baslik{grid-column:1/7;font-size:clamp(34px,.6rem + 5.6vw,104px)}
 .kahraman .once{grid-column:1/13;margin-bottom:12px;color:var(--kagit)}
@@ -237,7 +237,7 @@ body{padding-bottom:0!important}
 .kapanis-halka{width:72px;height:72px;overflow:visible;flex:none;transition:transform .7s var(--ease)}
 .kapanis-halka circle{fill:none;stroke:var(--kahve);stroke-width:38;stroke-dasharray:452 509}
 .kapanis-orta{text-align:center}
-.kapanis-soz{font-size:var(--d2);font-weight:600;letter-spacing:-.045em;line-height:.96}
+.kapanis-soz{font-size:var(--d2);font-weight:600;letter-spacing:-.045em;line-height:.96;text-wrap:balance}
 .kapanis-iletisim,.kapanis-bag{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:4px 28px;flex-wrap:wrap}
 .kapanis-bag{margin-top:0}
 .kapanis-iletisim a,.kapanis-bag a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-underline-offset:4px}
@@ -327,3 +327,40 @@ body{padding-bottom:0!important}
 .dokuz-alt{max-width:900px;margin:0 auto;width:100%}
 .ssc-galeri .rz.iki figure,.ssc-galeri .rz.iki:last-child figure:last-child{max-width:none}
 @media (max-width:899px){.ssc-galeri .rz.iki{flex-wrap:nowrap}.ssc-galeri .rz.iki figure,.ssc-galeri .rz.iki:last-child figure{flex-basis:0}}
+
+/* 23 Ara 2026: vaka başlığı işi anlatır, marka yalnız logo olarak durur */
+.vaka-bas{display:grid;gap:clamp(16px,1.8vw,28px);justify-items:start}
+.kahraman-ic .vaka-bas{grid-column:1/7}
+.vaka-logo{height:calc(var(--b,1)*72px);width:auto;max-width:none;margin-left:calc(var(--sol,0)*-1.286px)}
+.sonraki-logo{display:block;height:calc(var(--b,1)*56px);width:auto;margin:0 0 0 calc(var(--sol,0)*-1px)}
+.sonraki-img img{aspect-ratio:4/3;object-fit:cover}
+@media (max-width:899px){.kahraman-ic .vaka-bas{grid-column:1/13}}
+
+/* görüntü önce, metin sonra (23 Ara 2026) */
+.gor-once{padding-top:clamp(28px,3.4vw,56px)}
+.ssc-ilk:has(+.gor-once),.uzman-ilk:has(+.gor-once){min-height:0}
+@media (max-width:899px){.ssc-galeri .rz.dort.acilis figure:first-child{flex-basis:100%}}
+
+/* künye görüntülerin altında durur (23 Ara 2026) */
+.vaka-kunye{padding:clamp(36px,4.4vw,72px) var(--kenar) 0;background:var(--kahve)}
+.vaka-kunye .uzman-kunye{margin:0;padding-top:18px;border-top:1px solid rgba(232,230,223,.28)}
+.vaka-kunye dd{margin:0}
+.ssc-ilk{padding-top:clamp(104px,9vw,128px)}.uzman-ilk{padding-top:clamp(104px,9vw,128px);padding-bottom:0}
+@media (max-width:899px){.ssc-ilk,.uzman-ilk{padding-top:96px}.vaka-logo,.vb-bas .mlogo{height:calc(var(--b,1)*56px)}.vaka-kunye .uzman-kunye{grid-template-columns:1fr;padding-right:52px}.vaka-kunye .uzman-kunye div{grid-template-columns:8.5em minmax(0,1fr);column-gap:12px}}
+
+/* 23 Ara 2026 gece: başlık zemini geçişe değmesin, künye alttan nefes alsın, telefonda logo hizası */
+main>.ssc-ilk,main>.uzman-ilk{padding-bottom:clamp(26px,2.6vw,42px)}
+.vaka-kunye .uzman-kunye{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px var(--oluk)}
+.vaka-kunye:has(+.sonraki){padding-bottom:clamp(36px,4.4vw,72px)}
+@media (max-width:899px){
+  .vaka-logo{margin-left:calc(var(--sol,0)*-1px)}
+  .vaka-kunye .uzman-kunye{grid-template-columns:1fr;gap:10px;padding-right:0}
+  main .vaka-kunye .uzman-kunye dd{padding-right:28px}
+  .kahraman-ic{background:rgba(27,23,20,.96)}
+}
+.kunye-liste a{white-space:nowrap}
+
+/* dar telefonda düğme kısalır, menü nefes alır (erişilebilir ad aria-label ile aynı kalır) */
+@media (max-width:420px){.ust-yazin{font-size:0!important}.ust-yazin::after{content:"Yazın";font-size:13px}}
+@media (max-width:340px){.ust-yazin::after{font-size:12px}}
+@media (max-width:360px){.kahraman-ic .baslik{font-size:30px;white-space:normal}}
