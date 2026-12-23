@@ -49,6 +49,10 @@
   var gsapVar = !!(window.gsap && window.ScrollTrigger);
   var basladi = false;
   var acildi = false;
+  // açılış vuruşu: 1 tam ekran oynuyor, 2 halkaya daralıyor, 0 yok ya da bitti
+  var vurus = H.classList.contains('kesitli') && !sakin ? qs('.ac-kesit video') : null;
+  var vurusHal = vurus ? 1 : 0;
+  if (!vurus) H.classList.remove('kesitli');
 
   /* ---------- Kelime bölme (harf yok): maskeli yükselme ve manifesto yanması ---------- */
   function bol(el, maske) {
@@ -88,7 +92,7 @@
   var enFazla = masaustu ? 2 : 1;
   var durdurDugme = qs('.durdur');
   if (durdurDugme) durdurDugme.classList.add('yok');
-  var videolar = qsa('video');
+  var videolar = qsa('video').filter(function (v) { return !v.closest('.ac-kesit'); });
   var gorunen = [];
   var filmTimer = null;
   var onizAcik = false;
@@ -113,7 +117,7 @@
   }
   function uygun(v) {
     var fk = v.closest('.film-kol');
-    if (fk) return (acildi || buz) && (masaustu ? !!((mo.maske >> filmKollar.indexOf(fk)) & 1) : fk.classList.contains('on'));
+    if (fk) return (acildi || (buz && vurusHal !== 1)) && (masaustu ? !!((mo.maske >> filmKollar.indexOf(fk)) & 1) : fk.classList.contains('on'));
     var hk = v.closest('.hz-kanit');
     if (hk) return onizAcik && hk.classList.contains('on');
     return true;
@@ -232,6 +236,8 @@
     }, 2000);
   }
   var h1 = null;
+  var duzYol = qs('.ac-halka path');
+  var delik = 0.62;                         // film deliğinin dış yarıçapa oranı: logo halkasında 0,62, buz erirken 0,741
   var buz = null, buzTuval = qs('.buz'), buzT = 0, buzSon = 0, tekme = 9;   // buz halkası, geçen süre (sn), son kare, son vuruştan bu yana
   var afisler = filmKollar.map(function () { return null; });
   var acTl = null, acBasladi = false;
@@ -268,9 +274,9 @@
       mo.ex = mo.vw * 0.5; mo.ey = Math.max(mo.vh * 0.56, alt + mo.R0 + 30);
     }
     if (buz) {
-      // buzun dış yarıçapı film deliğinin 1/0,741 katıdır; yerleşim dış ölçüye göre kurulur
-      var dis = masaustu ? Math.min(mo.vw * 0.214, mo.vh * 0.37, 410) : Math.max(110, Math.min(mo.vw * 0.437, (mo.vh - alt - 96) / 2));
-      mo.R0 = dis * 0.741;
+      // yerleşim halkanın dış ölçüsüne göre kurulur; film deliği bunun delik katıdır
+      var dis = masaustu ? (buz.duz ? Math.min(mo.vw * 0.235, mo.vh * 0.42, 470) : Math.min(mo.vw * 0.214, mo.vh * 0.37, 410)) : Math.max(110, Math.min(mo.vw * 0.437, (mo.vh - alt - 96) / 2));
+      mo.R0 = dis * delik;
       mo.ex = mo.vw * (masaustu ? 0.744 : 0.5);
       mo.ey = masaustu ? mo.vh * 0.501 : Math.max(mo.vh * 0.554, alt + dis + 22);
       acSec.style.setProperty('--r', dis.toFixed(0) + 'px');
@@ -283,7 +289,7 @@
   }
   // imleç başlığa yaklaşınca mercek küçülür (en çok yarıçapın 0,45'ine), yetmezse merkez başlığın dışına itilir
   function kacin(hx, hy) {
-    var pay = buz ? 12 : 26, kat = buz ? 1.35 : 1, Rmin = mo.R0 * (buz ? 0.62 : 0.45), gerek = Rmin * kat + pay, en = Infinity;
+    var pay = buz ? 12 : 26, kat = buz ? 1 / delik : 1, Rmin = mo.R0 * (buz ? 0.62 : 0.45), gerek = Rmin * kat + pay, en = Infinity;
     for (var tur = 0; tur < 3; tur++) {
       var qx = 0, qy = 0, ic = null;
       en = Infinity;
@@ -365,15 +371,36 @@
   function sn(x) { return clamp(x, 0, 1); }
   function egri(x) { x = sn(x); return x * x * (3 - 2 * x); }
   function kar(a, b, k) { return a + (b - a) * k; }
+  // Düz halka: buz ile aynı arayüz; hazır logo işaretinin yolunu tam ekran SVG içinde çizer (her ölçüde keskin)
+  function duzHalka() {
+    return { oldu: true, duz: true, boy: function () {}, isit: function () {}, nefes: function () {},
+      ciz: function (o) {
+        duzYol.setAttribute('transform', 'translate(' + o.cx.toFixed(1) + ' ' + o.cy.toFixed(1) + ') rotate(' + (o.donus + 25).toFixed(2) + ') scale(' + (o.r / delik / 100).toFixed(4) + ')');
+        duzYol.style.visibility = o.p >= 1 ? 'hidden' : '';
+      } };
+  }
+  function vurusBirak() {
+    if (vurusHal && vurus) { vurusHal = 0; try { vurus.pause(); } catch (e) {} }
+    H.classList.remove('kesitli');
+  }
+  var vurusT0 = 0;
   function buzKare(t, r, p, hx, hy) {
     if (!buz.oldu) { buzBirak(); return; }
+    if (vurusHal === 1) {
+      // saat filmin kendisidir: son planın 2. saniyesinde daralma başlar. Film hiç başlamazsa ilk kare durur, 1,8 sn'de geçilir
+      if (!vurusT0) vurusT0 = t;
+      var gec = (t - vurusT0) / 1000, an = vurus.currentTime || 0;
+      if (an >= 1.96 || vurus.ended || (an < 0.05 && gec > 1.8) || gec > 4.6) { vurusHal = 2; acBasladi = true; buzT = 0; buzSon = 0; guncelle(); }
+      else { mercekIste(); return; }
+    }
     var dt = buzSon ? Math.min(0.05, (t - buzSon) / 1000) : 0.016;
     buzSon = t;
     if (acBasladi && !(durdu && acildi)) buzT += dt;
     tekme += dt;
     var bt = buzT;
     if (h1 && bt > 0.2 && !h1.oldu) { h1.oldu = true; hazirEkle(h1.k); h1.el.classList.add('ciz'); }
-    if (!acildi && bt >= 2.4) bitir();
+    if (vurusHal === 2 && bt >= 0.86) vurusBirak();
+    if (!acildi && bt >= (buz.duz ? 0.86 : 2.4)) bitir();
     var imlecte = mo.ic && acildi, hk = 1;
     if (imlecte) {
       hx = mo.hx; hy = mo.hy - mo.top;
@@ -391,13 +418,18 @@
     var don = Math.max(sn((bt - 0.5) / 1.1), egri(p * 8)), erime = Math.max(egri(bt - 1.6), egri(p * 6));
     var e = egri(p), m = egri(p * 1.38);
     var cx = kar(mo.x, mo.vw / 2, m), cy = kar(mo.y, mo.vh / 2, e);
-    var ic = mo.R0 * mo.rk / 0.741;                                    // dış yarıçap
-    var R = kar(ic * (0.62 + 0.121 * egri(don)), Math.hypot(mo.vw, mo.vh) * 0.515, Math.pow(p, 1.48));
-    var tik = bt - 1.46, dinlen = Math.max(0, bt - 1.6);
-    var aci = -25 - 360 * Math.pow(Math.max(0, 1 - bt / 1.52), 2.1) + (tik > 0 ? 2.65 * Math.sin(21 * tik) * Math.exp(-9 * tik) : 0) +
+    var ic = mo.R0 * mo.rk / delik;                                    // dış yarıçap
+    var tam = Math.hypot(mo.vw, mo.vh) * 0.515;
+    var R = kar(ic * (buz.duz ? delik : 0.62 + 0.121 * egri(don)), tam, Math.pow(p, 1.48));
+    // vuruş biterken perde tersine işler: tam ekrandan halkaya daralır
+    var dar = vurusHal === 2 ? Math.pow(1 - sn(bt / 0.84), 2.6) : 0;
+    if (dar > 0) { R = R * Math.pow(tam / R, dar); cx = kar(cx, mo.vw / 2, dar); cy = kar(cy, mo.vh / 2, dar); }
+    var oturma = buz.duz ? 0.84 : 1.52;                                // halkanın dönüp yerine oturduğu an
+    var tik = bt - oturma + 0.06, dinlen = Math.max(0, bt - oturma - 0.08);
+    var aci = -25 - (buz.duz ? 210 : 360) * Math.pow(Math.max(0, 1 - bt / oturma), 2.1) + (tik > 0 ? 2.65 * Math.sin(21 * tik) * Math.exp(-9 * tik) : 0) +
       3.4 * Math.sin(dinlen * 0.23) + mo.yuv + 7 * Math.sin(13 * tekme) * Math.exp(-4.6 * tekme) + p * p * 34;
     filmEl.style.clipPath = p >= 1 ? 'none' : 'circle(' + (R + 1).toFixed(1) + 'px at ' + cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px)';
-    filmEl.style.opacity = egri((don - 0.58) / 0.32).toFixed(3);
+    if (!buz.duz) filmEl.style.opacity = egri((don - 0.58) / 0.32).toFixed(3);
     if (acildi) {
       acMetin.style.opacity = sn(1 - p / 0.3); acMetin.style.visibility = p >= 0.3 ? 'hidden' : '';
       acAlt.style.opacity = sn(1 - p / 0.2);
@@ -459,6 +491,7 @@
   function bitir() {
     if (acildi) return;
     acildi = true;
+    vurusBirak();
     H.classList.add('acildi');
     if (h1) { hazirEkle(h1.k); h1.el.classList.add('ciz'); }
     if (!sakin && gsapVar && !masaustu && filmKollar.length > 1 && !filmTimer) {
@@ -476,10 +509,12 @@
   function mercekKur() {
     h1 = yukselen.filter(function (y) { return y.el.classList.contains('ac-soru'); })[0] || null;
     if (sakin || !gsapVar || !acSec || !filmEl || !mercek) { bitir(); return; }
-    if (buzTuval && window.BuzHalka) {
+    if (/[?&]buz=1/.test(location.search) && buzTuval && window.BuzHalka) {
+      delik = 0.741;
       buz = window.BuzHalka.kur(buzTuval, { dprEnCok: masaustu ? 1.6 : 1.5 });
       if (buz) acSec.classList.add('buzlu');
     }
+    if (!buz && duzYol) { delik = 0.62; buz = duzHalka(); acSec.classList.add('duz'); }
     mercekOlcu();
     mo.x = mo.ex; mo.y = mo.ey;
     addEventListener('resize', mercekOlcu);
@@ -497,13 +532,18 @@
     addEventListener('scroll', mercekIste, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(mercekOlcu);
     if (buz && !ince) {
-      // dokunulan yer erir
+      // düz halkada dokunuş sıradaki sahneye geçer; buzda dokunulan yer erir
+      if (buz.duz) acSahne.addEventListener('click', function (e) {
+        var a = acSahne.getBoundingClientRect();
+        if (!acildi || scrollY > innerHeight * 0.4 || Math.hypot(e.clientX - a.left - mo.x, e.clientY - a.top - mo.y) > mo.R0 / delik) return;
+        acSec.classList.add('oynandi'); filmSonraki();
+      });
       var dokun = function (e) { var a = acSahne.getBoundingClientRect(); if (buz && acildi) { buz.isit(e.clientX - a.left, e.clientY - a.top, 1); acSec.classList.add('oynandi'); mercekIste(); } };
       var sonDokun = 0;
-      acSahne.addEventListener('pointerdown', dokun, { passive: true });
-      acSahne.addEventListener('pointermove', function (e) { if (e.timeStamp - sonDokun > 70) { sonDokun = e.timeStamp; dokun(e); } }, { passive: true });
+      if (!buz.duz) acSahne.addEventListener('pointerdown', dokun, { passive: true });
+      if (!buz.duz) acSahne.addEventListener('pointermove', function (e) { if (e.timeStamp - sonDokun > 70) { sonDokun = e.timeStamp; dokun(e); } }, { passive: true });
     }
-    if (hash || donus) { md.g = 1; md.yay = 320; acBasladi = true; buzT = 2.6; bitir(); mercekIste(); return; }
+    if (hash || donus || (buz && buz.duz && !vurus)) { md.g = 1; md.yay = 320; acBasladi = true; buzT = 2.6; bitir(); mercekIste(); return; }
 
     if (h1) h1.k.forEach(function (k, i) { k.style.transitionDelay = (masaustu ? i * 45 : i * 25) + 'ms'; });
     // telefonda film ilk boyamada yerindedir (yalnız halka çizilir): tarayıcı ilk kareyi en büyük öge sayar, sonradan dönen sahne süreyi şişirmez
@@ -1134,6 +1174,17 @@
     }
   }
   lenisKur(basla);
+
+  // Pafta kapakları: görününce bir kez çizilir
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    var kpIo = new IntersectionObserver(function (l) {
+      l.forEach(function (k) {
+        if (!k.isIntersecting) return;
+        k.target.classList.remove('bekle'); k.target.classList.add('ciz'); kpIo.unobserve(k.target);
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.pf-yazi .kp').forEach(function (k) { k.classList.add('bekle'); kpIo.observe(k); });
+  }
 
   // emniyet: betik yarıda kalırsa her şey görünür olsun
   setTimeout(function () { if (!basladi) { H.classList.add('guvenli'); bitir(); } }, 8000);

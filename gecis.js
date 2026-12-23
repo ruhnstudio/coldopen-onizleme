@@ -152,7 +152,7 @@
       });
       guncelle();
     });
-    document.querySelectorAll('#yazin, .yaz, .kapanis, #basvuru, .sen-kadraj').forEach(function (el) { gozcu.observe(el); });
+    document.querySelectorAll('#yazin, .yaz, .kapanis, #basvuru, .sen-kadraj, .hb').forEach(function (el) { gozcu.observe(el); });
 
     var engel = document.querySelectorAll('.durdur, .yz-okuma, .alt-cubuk');
     function guncelle() {
