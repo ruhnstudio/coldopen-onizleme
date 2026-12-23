@@ -257,3 +257,14 @@ body{padding-bottom:0!important}
 
 /* İ harfinin noktası kesilmesin */
 .baslik .k{padding-top:.14em;margin-top:-.14em}
+
+/* FILM */
+.film{padding:0 var(--kenar) clamp(56px,7vw,110px)}
+.film-kadraj{position:relative;overflow:hidden;aspect-ratio:1280/536;background:var(--derin,#1B1714)}
+.film-kadraj img,.film-kadraj video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-kadraj video{opacity:0}
+.film-kadraj.canli video{opacity:1}
+.gorunmez{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.film-kunye{display:flex;justify-content:space-between;gap:16px;margin-top:12px;min-height:1.4em}
+@media (max-width:899px){.film-kadraj{aspect-ratio:4/5}}
+/* /FILM */

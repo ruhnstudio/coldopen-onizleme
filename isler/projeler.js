@@ -194,3 +194,32 @@
     if (c) ac(c); else ac(null);
   }, { passive: true });
 })();
+
+/* FILM */
+(function () {
+  var f = document.querySelector('[data-film]');
+  if (!f) return;
+  var v = f.querySelector('video'), ad = f.querySelector('[data-ad]'), tur = f.querySelector('[data-tur]');
+  var dugme = document.querySelector('.durdur'), tel = matchMedia('(max-width:899px)'), plan = [], simdi = -1, gorunur = false;
+  try { plan = JSON.parse(f.querySelector('[data-plan]').textContent)[tel.matches ? 'tel' : 'masa'] || []; } catch (e) {}
+  if (document.documentElement.classList.contains('sabit') || !('IntersectionObserver' in window)) return;
+  function yaz() {
+    var i = 0;
+    for (var k = 0; k < plan.length; k++) if (v.currentTime >= plan[k].b) i = k;
+    if (i === simdi || !plan[i]) return;
+    simdi = i; ad.textContent = plan[i].ad; tur.textContent = plan[i].tur;
+  }
+  function guncelle() {
+    var dur = dugme && dugme.getAttribute('aria-pressed') === 'true';
+    if (gorunur && !dur && !document.hidden) {
+      if (!v.getAttribute('src')) v.src = v.getAttribute(tel.matches ? 'data-tel' : 'data-masa');
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    } else v.pause();
+  }
+  v.addEventListener('playing', function () { v.parentNode.classList.add('canli'); yaz(); });
+  v.addEventListener('timeupdate', yaz);
+  if (dugme) dugme.addEventListener('click', function () { setTimeout(guncelle, 0); });
+  document.addEventListener('visibilitychange', guncelle);
+  new IntersectionObserver(function (k) { gorunur = k[k.length - 1].intersectionRatio >= .2; guncelle(); }, { threshold: [0, .2, .5] }).observe(v.parentNode);
+})();
+/* /FILM */

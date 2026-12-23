@@ -141,33 +141,21 @@
       })(t0);
     });
   });
+})();
 
-  /* haber bandı. ABONE_ADRES boşken kayıt hazır WhatsApp mesajıyla gelir.
-     Adres defteri kurulunca (bulten/KURULUM.md) Apps Script adresi buraya yazılır; form kendiliğinden e-posta kaydına döner. */
-  var ABONE_ADRES = '';
-  qsa('form[data-haber]').forEach(function (f) {
-    var e = qs('input[type=email]', f), not = qs('[data-hb-not]', f), dugme = qs('[data-hb-dugme]', f), durum = qs('[data-hb-durum]', f);
-    var acilis = Date.now();
-    if (ABONE_ADRES) {
-      not.textContent = 'Yeni yazı çıktığında tek e-posta gelir. Her e-postanın altında çıkış bağı bulunur.';
-      dugme.textContent = 'Kaydol';
-      var o = document.createElement('label'); o.className = 'hb-onay';
-      o.innerHTML = '<input type="checkbox" name="riza" value="evet" required><span>Pafta yazıları için bu adrese e-posta gönderilmesini kabul ediyorum.</span>';
-      f.insertBefore(o, not);
-      var t = document.createElement('input'); t.name = 'web'; t.className = 'hb-tuzak'; t.tabIndex = -1; t.autocomplete = 'off'; t.setAttribute('aria-hidden', 'true'); f.appendChild(t);
-    }
-    f.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      if (!ABONE_ADRES) {
-        location.href = f.action + '?text=' + encodeURIComponent('Pafta’da yeni yazı çıkınca bu adrese e-posta gönderilmesini istiyorum: ' + e.value.trim());
-        return;
-      }
-      var v = new FormData();
-      v.append('eposta', e.value.trim()); v.append('riza', 'evet'); v.append('kaynak', f.dataset.haber); v.append('web', f.elements.web.value); v.append('sure', String(Date.now() - acilis));
-      dugme.disabled = true; durum.textContent = 'Gönderiliyor.';
-      fetch(ABONE_ADRES, { method: 'POST', mode: 'no-cors', body: v }).then(function () {
-        durum.textContent = 'Onay e-postası yolda. İçindeki bağa dokununca kayıt tamamlanır.'; f.reset();
-      }, function () { durum.textContent = 'Bağlantı kurulamadı, kayıt alınmadı. Birkaç dakika sonra yeniden deneyin.'; }).then(function () { dugme.disabled = false; });
-    });
+/* RAF */
+(function () {
+  var satir = document.querySelector('.raflar'), pn = document.querySelector('.pn');
+  if (!satir || !pn) return;
+  var dugmeler = [].slice.call(satir.querySelectorAll('.raf')), yazilar = [].slice.call(pn.querySelectorAll('.pn-is'));
+  function suz(ad) {
+    dugmeler.forEach(function (d) { d.setAttribute('aria-pressed', d.dataset.raf === ad ? 'true' : 'false'); });
+    yazilar.forEach(function (y) { y.hidden = !!ad && y.dataset.raf !== ad; });
+    satir.classList.toggle('suzgec', !!ad); pn.classList.toggle('suz', !!ad);
+  }
+  dugmeler.forEach(function (d) {
+    d.disabled = false;
+    d.addEventListener('click', function () { suz(d.getAttribute('aria-pressed') === 'true' ? '' : d.dataset.raf); });
   });
 })();
+/* /RAF */
