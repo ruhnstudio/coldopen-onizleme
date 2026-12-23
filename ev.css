@@ -461,6 +461,7 @@ html:not(.js) .sen,.sen [hidden]{display:none!important}
 .pe-haber-ad{font-size:var(--vb);font-weight:600;line-height:1;letter-spacing:-.038em;text-wrap:balance}
 .pe-tek .pe-haber{grid-column:1/13;display:grid;grid-template-columns:subgrid}
 .pe-tek .pe-haber-ad{grid-column:1/7}
+.pe-tek .pe-haber .hb-yol{grid-column:7/13;align-content:start;margin:0}
 .pe-tek .hb-form{grid-column:7/13;margin-top:0}
 
 /* e-posta formu, kağıt zeminde */
