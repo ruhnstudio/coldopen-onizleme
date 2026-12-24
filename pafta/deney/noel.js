@@ -238,7 +238,7 @@
       yaklasEl.classList.remove('acik');
       surgu.disabled = true;
       halkalar.forEach(function (h) { h.classList.remove('kizgin', 'tit'); });
-      sonucEl.textContent = 'TikTok’ta en beğenilen on yorum. Onda onu eleştiri.';
+      sonucEl.textContent = 'TikTok’ta en beğenilen on yorum. Hepsi eleştiri.';
       ekEl.textContent = '';
       if (arac.az) {
         halkalar.forEach(function (h) { h.classList.add('kizgin'); });

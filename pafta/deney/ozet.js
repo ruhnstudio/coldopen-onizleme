@@ -144,7 +144,7 @@
       if(ozet){
         sonuc.innerHTML='100 aramanın <b>8’inde.</b> Özetin içindeki kaynağa tıklayan: 1.';
         var soz=document.createElement('strong');
-        soz.textContent='O bir kişiye iyi bakın.';sonuc.appendChild(soz);
+        soz.textContent='O bir tıklamaya iyi bakın.';sonuc.appendChild(soz);
       }else sonuc.innerHTML='100 aramanın <b>15’inde</b> bir siteye gidildi.';
       if(ozet&&!bitti){
         var odak=document.activeElement===baslat;
