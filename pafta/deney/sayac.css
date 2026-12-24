@@ -1,0 +1,31 @@
+/* sayac: kavanoz, su, balık ve dev saniye. Çizim tuvalde; burada yalnız yerleşim. */
+.dn-sayac{--cap:min(66svh,44vw,640px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;column-gap:var(--oluk);
+  height:clamp(540px,100svh - 72px,880px)}
+.dn-sayac>*{position:relative;z-index:1}
+.dn-sayac .dn-sayac-tuval{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+.dn-sayac-soz{grid-column:1/5;grid-row:1;min-height:3.78em;max-width:12.5em}
+.dn-sayac .dn-sayac-soz:focus-visible{outline:0}
+.dn-sayac-dugme{grid-column:1/5;grid-row:2;margin-top:18px}
+.dn-sayac-bastan{visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .7s var(--ease),background .2s,color .2s,visibility 0s .5s}
+.dn-sayac-bastan.acik{visibility:visible;opacity:1;transform:none;transition-delay:.25s,.25s,0s,0s,0s}
+.dn-sayac-kap{grid-column:4/10;grid-row:1/5;place-self:end center;width:var(--cap);aspect-ratio:1;z-index:0}
+.dn-sayac-not{grid-column:1/5;grid-row:4;align-self:end;white-space:nowrap}
+.dn-sayac-saat{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* JS yokken durağan kavanoz */
+.dn-sayac-resim{width:100%;height:100%;overflow:visible}
+.dn-sayac-halka{fill:none;stroke:var(--kagit);stroke-width:10.5;stroke-dasharray:306 54}
+.dn-sayac-su{fill:var(--buz)}
+.dn-sayac-balik{fill:var(--kahve)}
+.dn-sayac:not(.canli) .dn-sayac-soz{max-width:15em}
+@media (max-width:899px){
+  .dn-sayac{--cap:min(84vw,46svh);display:flex;flex-direction:column;height:auto}
+  .dn-sayac-soz{min-height:3.78em;max-width:none;order:1}
+  .dn-sayac-kap{order:2;align-self:center;margin:22px 0 18px}
+  .dn-sayac-dugme{order:3;margin:0;justify-content:center}
+  .dn-sayac-not{order:4;margin-top:14px;text-align:center;align-self:center;white-space:normal}
+  .dn-sayac:not(.canli) .dn-sayac-kap{margin-top:14px}
+}
+/* yazının sonundaki süre cümlesi (sayfaya JS ile eklenir) */
+.dn-sayac-son{font-size:var(--t1);line-height:1.26;letter-spacing:-.016em;font-variant-numeric:tabular-nums;margin:1.5em 0 0}
+@media (prefers-reduced-motion:reduce){.dn-sayac-bastan{transition:none}}
+@media print{.dn-sayac{height:auto}}

@@ -38,3 +38,4 @@
   @keyframes kp-ciz{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   @keyframes kp-don{from{transform:rotate(calc(var(--d,0deg) - 200deg))}to{transform:rotate(var(--d,0deg))}}
 }
+@supports not (width:1cqw){.kp-alt{left:18px;right:18px;bottom:18px}.kp-sanat{top:-4%;right:-6%;width:86%;height:auto;aspect-ratio:1}}

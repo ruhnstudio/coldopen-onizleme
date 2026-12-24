@@ -1,4 +1,4 @@
-/* Cold Open · İşler, sektör ve yeni vaka sayfalarının ortak betiği (23 Ara 2026): üst şerit, durdur, sektör filmi, kare sırası, film bölümleri, film penceresi, renk açılan kareler */
+/* Cold Open · İşler, sektör ve yeni vaka sayfalarının ortak betiği (23 Ara 2026): durdur, sektör filmi, kare sırası, film bölümleri, film penceresi, renk açılan kareler */
 (function () {
   var kok = document.documentElement, sakin = kok.classList.contains('sabit');
   var tel = matchMedia('(max-width:899px)'), fare = matchMedia('(hover:hover) and (pointer:fine)');
@@ -10,13 +10,6 @@
   function akar() { return !durdu && !pencere && !document.hidden && !sakin; }
   function duyur() { dinleyen.forEach(function (f) { f(); }); }
 
-  /* üst şerit: İşler sahnesinin başında saydam, kaydırınca düz zemin */
-  var ust = document.querySelector('.ust');
-  if (ust && document.querySelector('.mercek')) {
-    var ustBak = function () { ust.classList.toggle('seffaf', scrollY < 20); };
-    addEventListener('scroll', ustBak, { passive: true }); ustBak();
-  }
-
   /* durdur */
   var dugme = document.querySelector('.durdur');
   var DURDUR = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>';
@@ -24,14 +17,14 @@
   if (dugme) {
     dugme.addEventListener('click', function () {
       durdu = !durdu;
-      dugme.setAttribute('aria-pressed', durdu ? 'true' : 'false'); dugme.setAttribute('aria-label', durdu ? 'Hareketi başlat' : 'Hareketi durdur');
+      dugme.setAttribute('aria-pressed', durdu ? 'true' : 'false');
       dugme.innerHTML = durdu ? OYNAT : DURDUR;
       document.dispatchEvent(new CustomEvent('co-durdur', { detail: durdu })); duyur();
     });
     if (G) {
       var gor = new Set();
-      var gz = new IntersectionObserver(function (k) { k.forEach(function (o) { gor[o.isIntersecting ? 'add' : 'delete'](o.target); }); dugme.hidden = !gor.size; });
-      hepsi('.mercek,.sk,.pn,.mk,.fb-izgara').forEach(function (a) { gz.observe(a); });
+      var gz = new IntersectionObserver(function (k) { k.forEach(function (o) { gor[o.isIntersecting ? 'add' : 'delete'](o.target); }); dugme.hidden = !gor.size; }, { rootMargin: '-90px 0px 0px 0px' });
+      hepsi('.tv,.sk,.pn,.mk,.fb-izgara').forEach(function (a) { gz.observe(a); });
     }
   }
   document.addEventListener('visibilitychange', duyur);
@@ -39,7 +32,10 @@
   /* sektör filmi: İşler sahnesinden gelindiyse aynı kareden sürer */
   (function () {
     var v = document.querySelector('.sk>video'); if (!v || sakin || !G) return;
-    var gorunur = false, gelen = window.coFilm; canli(v);
+    var gorunur = false, gelen = window.coFilm;
+    /* aynı kareye sarılmadan film görünmez: durağan kopya ile film arasında sıçrama olmaz */
+    if (gelen) v.addEventListener('seeked', function () { function ac() { v.classList.add('canli'); } if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(ac); else ac(); }, { once: true });
+    else canli(v);
     function guncelle() {
       if (!gorunur || !akar()) { dur(v); return; }
       if (!v.getAttribute('src')) {
@@ -121,29 +117,16 @@
     kutu.addEventListener('close', function () { orta.textContent = ''; pencere = false; if (sirada) sirada.sec(an); duyur(); });
   })();
 
-  /* logo şeridi: halka farenin ya da parmağın altına gelir, şerit o sırada yavaşlar; ekranda değilken durur */
+  /* marka şeridi: ekranda değilken durur; klavyeyle gezerken odaktaki logo ekrana gelir */
   (function () {
     var s = document.querySelector('.ls'); if (!s || sakin) return;
-    var bant = hepsi('.ls-bant', s), gorunur = !G, hedef = .5, simdi = .5, hiz = 1, istenen = 1, kare = 0, kaymalar = [], uzak = 0;
+    var bant = s.querySelector('.ls-bant'), gorunur = !G;
     function guncelle() { s.classList.toggle('akar', gorunur && akar()); }
     dinleyen.push(guncelle);
-    /* iki bant aynı anda başlar: mercekteki logo, altındaki logonun tam büyütülmüşüdür */
-    if (bant[0].getAnimations) { kaymalar = bant.map(function (b) { return b.getAnimations()[0]; }).filter(Boolean); }
-    function adim() {
-      kare = 0; simdi += (hedef - simdi) * .14; hiz += (istenen - hiz) * .1;
-      if (Math.abs(hedef - simdi) < .0004) simdi = hedef; if (Math.abs(istenen - hiz) < .01) hiz = istenen;
-      s.style.setProperty('--lx', (simdi * 100).toFixed(3) + '%');
-      kaymalar.forEach(function (a) { a.playbackRate = hiz; });
-      if (simdi !== hedef || hiz !== istenen) kare = requestAnimationFrame(adim);
-    }
-    function git(e) {
-      var r = s.getBoundingClientRect(), pay = Math.min(.5, r.height / 2 / r.width);
-      hedef = Math.max(pay, Math.min(1 - pay, (e.clientX - r.left) / r.width)); istenen = .3; clearTimeout(uzak);
-      if (!kare) kare = requestAnimationFrame(adim);
-    }
-    function don() { clearTimeout(uzak); uzak = setTimeout(function () { hedef = .5; istenen = 1; if (!kare) kare = requestAnimationFrame(adim); }, 260); }
-    s.addEventListener('pointermove', git); s.addEventListener('pointerdown', git);
-    ['pointerleave', 'pointercancel', 'pointerup'].forEach(function (o) { s.addEventListener(o, function (e) { if (o !== 'pointerup' || e.pointerType !== 'mouse') don(); }); });
+    s.addEventListener('focusin', function (e) {
+      var o = e.target.closest('.lo'), h = bant.getAnimations && bant.getAnimations()[0]; if (!o || !h) return;
+      var yari = bant.scrollWidth / 2, t = Math.max(0, Math.min(yari, o.offsetLeft - (s.clientWidth - o.offsetWidth) / 2)); h.currentTime = t / yari * h.effect.getComputedTiming().duration; s.scrollLeft = 0;
+    });
     if (G) {
       new IntersectionObserver(function (k, g) { if (!k[k.length - 1].isIntersecting) return; g.disconnect(); hepsi('img', s).forEach(function (i) { i.loading = 'eager'; }); }, { rootMargin: '900px' }).observe(s);
       new IntersectionObserver(function (k) { gorunur = k[k.length - 1].isIntersecting; guncelle(); }).observe(s);

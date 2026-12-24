@@ -1,0 +1,56 @@
+/* jenerik: bir perde, bir akış (24 Ara 2026). Tek buz: kalan süre çizgisi. */
+.dn-jenerik .j-sahne{--zemin2:var(--kahve2,var(--derin));display:grid;grid-template-columns:1fr auto;gap:clamp(16px,1.75vw,28px) 24px;align-items:center;
+  width:min(100%,max(520px,(100svh - 292px)*2.39));margin-inline:auto}
+.dn-jenerik .j-perde{grid-column:1/-1;position:relative;aspect-ratio:2.39;background:var(--zemin2);overflow:hidden}
+.dn-jenerik .j-akis{position:absolute;inset:0;overflow:hidden;container-type:size}
+.dn-jenerik .j-bant{will-change:transform}
+/* soru, sonuç ve kapanış hep aynı kart: şeridin ilk karesi */
+.dn-jenerik .j-soz{height:100cqh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:none;padding-inline:4cqw;
+  font-size:clamp(33px,min(12.6cqh,9cqw),78px);line-height:1.1}
+.dn-jenerik .j-soz span{display:block;text-wrap:balance}
+/* satırlar: --f punto, --p satır aralığı (perde boyuna bağlı) */
+.dn-jenerik .j-liste dl{--f:min(5.6cqh,4.3cqw);--p:11.4cqh;font-size:var(--f)}
+.dn-jenerik .j-liste dl>div{display:grid;grid-template-columns:1fr 1fr;column-gap:1.05em;align-items:baseline;min-height:var(--p);line-height:1.16;letter-spacing:-.012em;break-inside:avoid}
+.dn-jenerik .j-liste dt{text-align:right;opacity:.68}
+.dn-jenerik .j-liste dd{font-weight:600}
+.dn-jenerik .j-liste .a{margin-top:16cqh}
+.dn-jenerik .j-liste .j-b2{--f:min(4.7cqh,4cqw)}
+.dn-jenerik .j-liste .j-b3{--f:max(12.5px,3.6cqh);--p:9cqh;columns:2;column-gap:0;width:86%;margin:20cqh auto 0}
+.dn-jenerik .j-liste .j-b4{--f:max(11px,2.65cqh);--p:6.6cqh;columns:3;column-gap:0;width:86%;margin:12cqh auto 0}
+.dn-jenerik .j-liste .j-son{margin-top:14cqh}
+.dn-jenerik .j-liste .j-uzun{margin-top:100cqh}
+.dn-jenerik .j-liste .j-son>div{min-height:0}
+/* köşe */
+.dn-jenerik .j-sure{position:absolute;right:clamp(16px,1.9vw,30px);bottom:clamp(16px,1.7vw,28px);font-family:var(--mono);font-size:clamp(20px,2.1vw,32px);line-height:1;letter-spacing:-.03em}
+.dn-jenerik .j-cizgi{position:absolute;inset:auto 0 0;height:5px;background:var(--buz);transform:scaleX(0);transform-origin:100% 50%}
+.dn-jenerik .j-on{display:flex;gap:10px}
+.dn-jenerik:not(.akar) .j-atla{visibility:hidden}
+.dn-jenerik .j-not{grid-column:1/-1}
+/* az hareket: ilk on iki satır durur */
+.dn-jenerik .dur .j-soz{height:auto;font-size:clamp(17px,min(5.6cqh,4.6cqw),32px);padding-block:4.6cqh 4cqh}
+.dn-jenerik .dur .j-soz span{display:inline}
+.dn-jenerik .dur dl{--p:6.7cqh;--f:min(4.1cqh,4.1cqw)}
+.dn-jenerik .dur .j-son{margin-top:0}
+/* JS yok */
+.dn-jenerik .j-duz p{font-size:var(--t1);line-height:1.26;letter-spacing:-.016em;max-width:27em;text-wrap:pretty}
+.dn-jenerik .j-boylar{margin-top:clamp(28px,3vw,48px);display:grid;gap:14px}
+.dn-jenerik .j-boylar i{height:4px;background:currentColor;width:100%}
+.dn-jenerik .j-boylar i:nth-child(1){width:7.29%}
+.dn-jenerik .j-boylar i:nth-child(2){width:9.91%}
+.dn-jenerik .j-boylar i:nth-child(3){width:69.97%}
+.dn-jenerik .j-boylar i:nth-child(4){background:var(--buz)}
+@media (max-width:599px){
+  .dn-jenerik .j-sahne{width:auto;grid-template-columns:1fr;gap:14px}
+  .dn-jenerik .j-perde{grid-area:1/1;aspect-ratio:4/5;margin-inline:calc(-1*var(--kenar)) calc(-1*max(var(--kenar),26px))}
+  .dn-jenerik .j-akis{bottom:64px}
+  .dn-jenerik .j-atla{grid-area:1/1;align-self:end;justify-self:start;position:relative;margin-bottom:10px;margin-left:calc(16px - var(--kenar))}
+  .dn-jenerik .j-sure{bottom:25px}
+  .dn-jenerik .j-on{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .dn-jenerik .j-on .dn-dugme{padding:0;font-size:16px}
+  .dn-jenerik .j-liste .j-b3{columns:1;width:auto;--f:3.6cqw;--p:8cqh}
+  .dn-jenerik .j-liste .j-b4{columns:2;width:auto;--f:3.1cqw;--p:9.6cqh}
+  .dn-jenerik .j-liste .j-b4>div{display:block}
+  .dn-jenerik .j-liste .j-b4 dt{text-align:center}
+  .dn-jenerik .j-liste .j-b4 dd{text-align:center}
+}
+@media (hover:none){.dn-jenerik .dn-dugme:not([aria-pressed="true"]):hover{background:transparent;color:inherit;border-color:currentColor}}

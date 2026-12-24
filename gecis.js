@@ -79,7 +79,7 @@
     try { veri = JSON.parse(sessionStorage.getItem(ANAHTAR) || 'null'); sessionStorage.removeItem(ANAHTAR); } catch (_) {}
     if (sakinMi()) { e.viewTransition.skipTransition(); return; }
     if (!veri || Date.now() - veri.t > 5000) return; // geri/ileri tuşu: tarayıcının olağan geçişi
-    if (veri.dolu) return; // İşler sahnesi: halka ekranı zaten doldurdu, ikinci daire açılmaz
+    if (veri.dolu) { e.viewTransition.ready.catch(function () {}); e.viewTransition.skipTransition(); return; } // İşler sahnesi: kumanda aşağı indi, iki sayfa aynı film karesinde; erime çift görüntü verir
 
     if (veri.kapak) {
       var kapak = null;
@@ -133,7 +133,7 @@
     var a = document.createElement('a');
     a.className = 'yaz-cubuk';
     a.rel = 'noopener';
-    a.textContent = "WhatsApp'tan yazın";
+    a.textContent = 'WhatsApp’tan yazın';
     function hedef() {
       var k = document.querySelector(kaynakSec);
       return k ? k.getAttribute('href') : CUBUK_GENEL;
@@ -153,11 +153,14 @@
       });
       guncelle();
     });
-    document.querySelectorAll('#yazin, .yaz, .kapanis, #basvuru, .sen-kadraj, .hb, .acilis, .pafta, .mercek, .sk').forEach(function (el) { gozcu.observe(el); });
+    document.querySelectorAll('#yazin, .yaz, .kapanis, .p-git, .durum-bas, .sen-kadraj, .hb, .acilis, .pafta, .tv, .sk, .dn').forEach(function (el) { gozcu.observe(el); });
 
     var engel = document.querySelectorAll('.durdur, .yz-okuma, .alt-cubuk');
     function guncelle() {
-      var goster = dar.matches && window.scrollY > innerHeight * 0.6 && ekranda === 0;
+      // ana sayfadaki beş kesmede alt şerit markanındır: çubuk orada çekilir
+      var sahne = document.querySelector('.serit.kesmede .sr-yol'), sr = sahne && sahne.getBoundingClientRect();
+      var kesmede = !!sr && sr.top < innerHeight * 0.6 && sr.bottom > 0;
+      var goster = dar.matches && window.scrollY > innerHeight * 0.6 && ekranda === 0 && !kesmede;
       if (goster) {
         // sağ altta görünür sabit düğme varsa (durdur, okuma halkası) çubuk ona yer bırakır
         var sag = false;

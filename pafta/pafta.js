@@ -69,19 +69,19 @@
   var kopya = qs('[data-kopyala]');
   if (soz && kopya) {
     if (!navigator.clipboard) kopya.hidden = true;
+    var eski = kopya.textContent, soyle = function (t, oldu) {
+      kopya.textContent = t; kopya.classList.toggle('oldu', oldu);
+      setTimeout(function () { kopya.textContent = eski; kopya.classList.remove('oldu'); }, 1800);
+    };
     kopya.addEventListener('click', function () {
-      navigator.clipboard.writeText(soz.textContent.trim() + ' ' + location.href).then(function () {
-        var eski = kopya.textContent;
-        kopya.textContent = 'Kopyalandı'; kopya.classList.add('oldu');
-        setTimeout(function () { kopya.textContent = eski; kopya.classList.remove('oldu'); }, 1800);
-      });
+      navigator.clipboard.writeText(soz.textContent.trim() + ' ' + location.href).then(function () { soyle('Kopyalandı', true); }, function () { soyle('Kopyalanamadı', false); });
     });
   }
   var wa = qs('[data-wa]');
   if (wa && soz) wa.href = 'https://wa.me/?text=' + encodeURIComponent(soz.textContent.trim() + ' ' + location.href);
 
   /* ==== 23 Ara 2026: kapak çizimi, şekiller, haber bandı ==== */
-  var az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var az = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]sabit=1/.test(location.search);
 
   /* kapak görününce bir kez çizilir; sayfa geçişiyle geldiyse zaten çizilmiştir */
   if (!az && 'IntersectionObserver' in window) {

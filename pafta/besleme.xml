@@ -6,12 +6,5 @@
   <description>Pazarlama, markalaşma, sinema ve yapay zeka üzerine kaynaklı notlar.</description>
   <language>tr</language>
   <atom:link href="https://coldopen.tr/pafta/besleme.xml" rel="self" type="application/rss+xml"/>
-  <item>
-    <title>Aynı kare, iki anlam: plan sırası neden brifin ilk maddesi</title>
-    <link>https://coldopen.tr/pafta/plan-sirasi-anlam-kurar/</link>
-    <guid isPermaLink="true">https://coldopen.tr/pafta/plan-sirasi-anlam-kurar/</guid>
-    <pubDate>Wed, 16 Dec 2026 09:00:00 +0300</pubDate>
-    <description>Bir kareye anlamı çoğu zaman o karenin kendisi değil, ondan hemen önce gelen kare veriyor; bu yüzden brif plan sırasıyla başlar.</description>
-  </item>
 </channel>
 </rss>

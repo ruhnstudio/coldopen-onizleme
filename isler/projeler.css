@@ -178,7 +178,7 @@ body{padding-bottom:0!important}
 .kapanis-ust{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 .jenerik-satir{font-family:var(--mono);font-size:var(--m);display:grid;gap:4px}
 .jenerik-satir div{display:grid;grid-template-columns:minmax(0,12em) 1fr;gap:16px}
-.jenerik-satir dt{opacity:.72}
+.jenerik-satir dt{opacity:.72}.jenerik-satir dd{white-space:nowrap}
 .kapanis-halka{width:72px;height:72px;overflow:visible;flex:none;transition:transform .7s var(--ease)}
 .kapanis-halka circle{fill:none;stroke:var(--kahve);stroke-width:38;stroke-dasharray:452 509}
 .kapanis-orta{text-align:center}
@@ -270,5 +270,4 @@ body{padding-bottom:0!important}
 /* /FILM */
 
 /* dar telefonda düğme kısalır, menü nefes alır (erişilebilir ad aria-label ile aynı kalır) */
-@media (max-width:420px){.ust-yazin{font-size:0!important}.ust-yazin::after{content:"Yazın";font-size:13px}}
-@media (max-width:340px){.ust-yazin::after{font-size:12px}}
+@media (max-width:899px){.ust-menu .paket-menu{display:none}}

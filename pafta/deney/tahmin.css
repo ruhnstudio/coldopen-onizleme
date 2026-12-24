@@ -1,0 +1,78 @@
+/* tahmin: 100 açık halka, buz zemin, kahve çizgi, ince petrol vurgu */
+.dn-tahmin{padding-block:clamp(22px,3vw,42px)}
+.dn-tahmin-ic{display:grid;gap:clamp(14px,1.8vw,22px)}
+
+/* üst bölge: soru + büyük canlı sayı */
+.dn-tahmin-ust{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(16px,3vw,48px);align-items:end}
+.dn-tahmin-bas{display:grid;gap:8px;align-content:start}
+.dn-tahmin-sira{display:flex;align-items:center;gap:10px;height:20px}
+.dn-tahmin-iz{width:18px;height:18px;overflow:visible;flex:none}
+.dn-tahmin-iz path{fill:none;stroke:var(--kahve);stroke-width:2.4;stroke-linecap:butt;opacity:.28;transition:stroke-width .35s var(--ease),opacity .35s var(--ease),transform .5s var(--ease);transform-origin:0 0}
+.dn-tahmin-iz.etkin path{stroke-width:6.2;opacity:1;transform:rotate(0deg)}
+.dn-tahmin-iz.bitti path{stroke:var(--petrol);stroke-width:3.8;opacity:.9;transform:rotate(-35deg)}
+
+.dn-tahmin-soru{font-size:clamp(23px,1rem + 1.55vw,42px);line-height:1.08;letter-spacing:-.032em;max-width:22em;min-height:2.18em}
+.dn-tahmin-alt{font-family:var(--mono);font-size:var(--m);line-height:1.35;color:var(--dn-soluk);min-height:1.35em;margin:0}
+
+.dn-tahmin-sayi{font-size:clamp(54px,1rem + 5.2vw,108px);font-weight:600;line-height:.84;letter-spacing:-.058em;font-variant-numeric:tabular-nums;color:var(--kahve);min-width:2.15ch;text-align:right;margin:0;align-self:end}
+.dn-tahmin-ic.ozet .dn-tahmin-sayi{color:var(--petrol)}
+
+/* 100 açık halka tuvali: sahnenin başrolü */
+.dn-tahmin-alan{position:relative;width:100%;user-select:none;-webkit-user-select:none}
+.dn-tahmin-tuval{display:block;width:100%;height:316px;cursor:ew-resize;touch-action:pan-y}
+.dn-tahmin-ic.kilitli .dn-tahmin-tuval{cursor:default}
+
+/* sürgü: özel çizim ray ve açık halka ruhunda tutamak */
+.dn-tahmin-surgu-satir{display:grid;grid-template-columns:2ch minmax(0,1fr) 3ch;align-items:center;gap:14px;min-height:44px;transition:opacity .3s var(--ease)}
+.dn-tahmin-surgu-satir.kilitli{opacity:.42}
+.dn-tahmin-uc{font-family:var(--mono);font-size:var(--m);line-height:1;color:var(--dn-soluk);font-variant-numeric:tabular-nums}
+.dn-tahmin-uc:last-child{text-align:right}
+.dn-tahmin-ray{position:relative;height:44px;display:flex;align-items:center}
+.dn-tahmin-ray::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--dn-cizgi);pointer-events:none}
+.dn-tahmin-dolgu{position:absolute;left:0;top:50%;height:3px;margin-top:-1px;background:var(--kahve);width:50%;pointer-events:none}
+.dn-tahmin-isaret{position:absolute;top:50%;width:2px;height:18px;margin-top:-9px;margin-left:-1px;background:var(--petrol);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.dn-tahmin-isaret.gorunur{opacity:1}
+
+.dn-tahmin-surgu{position:relative;z-index:1;width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
+.dn-tahmin-surgu:disabled{cursor:default}
+.dn-tahmin-surgu::-webkit-slider-runnable-track{height:4px;background:transparent}
+.dn-tahmin-surgu::-moz-range-track{height:4px;background:transparent;border:0}
+.dn-tahmin-surgu::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--buz);border:5px solid var(--kahve);cursor:grab;transition:transform .16s var(--ease)}
+.dn-tahmin-surgu:active::-webkit-slider-thumb{cursor:grabbing;transform:scale(1.12)}
+.dn-tahmin-surgu:disabled::-webkit-slider-thumb{cursor:default;transform:none}
+.dn-tahmin-surgu::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--buz);border:5px solid var(--kahve);cursor:grab}
+.dn-tahmin-surgu:focus-visible{outline:2px solid var(--kahve);outline-offset:2px}
+
+/* sonuç + düğme satırı: adımlar arasında yükseklik zıplamaz */
+.dn-tahmin-eylem{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 24px;min-height:54px;padding-top:12px;border-top:1px solid var(--dn-cizgi)}
+.dn-tahmin-sonuc{font-size:clamp(20px,1rem + .65vw,30px);font-weight:500;line-height:1.22;letter-spacing:-.02em;min-height:1.25em;max-width:34em}
+.dn-tahmin-dugmeler{justify-content:flex-end}
+.dn-tahmin-not{margin-top:0}
+
+/* betiksiz görünüm */
+.dn-tahmin-nojs{display:grid;gap:18px;max-width:44em}
+.dn-tahmin-liste{display:grid;gap:8px;font-size:var(--t1);line-height:1.3;letter-spacing:-.016em}
+.dn-tahmin-liste li{padding-top:8px;border-top:1px solid var(--dn-cizgi)}
+
+@media (max-width:719px){
+  .dn-tahmin{padding-block:20px}
+  .dn-tahmin-ic{gap:12px}
+  .dn-tahmin-ust{grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:12px}
+  .dn-tahmin-soru{font-size:clamp(20px,5.2vw,26px);line-height:1.12;min-height:3.36em}
+  .dn-tahmin-sayi{font-size:clamp(46px,12.5vw,60px);line-height:.88;align-self:end}
+  .dn-tahmin-tuval{height:300px}
+  .dn-tahmin-surgu-satir{gap:10px}
+  .dn-tahmin-eylem{grid-template-columns:minmax(0,1fr);gap:10px;min-height:106px;align-content:start;padding-top:10px}
+  .dn-tahmin-sonuc{font-size:clamp(18px,4.8vw,22px);min-height:2.45em}
+  .dn-tahmin-dugmeler{justify-content:flex-start}
+}
+
+@media (max-width:359px){
+  .dn-tahmin-soru{font-size:19px}
+  .dn-tahmin-sayi{font-size:42px}
+  .dn-tahmin-tuval{height:276px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .dn-tahmin-iz path,.dn-tahmin-surgu-satir,.dn-tahmin-isaret,.dn-tahmin-surgu::-webkit-slider-thumb{transition:none}
+}

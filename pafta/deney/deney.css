@@ -1,0 +1,25 @@
+/* Pafta denemeleri: ortak sahne (24 Ara 2026). Her deneme kendi .dn-<ad> kapsamında kalır. */
+.dn{--dn-zemin:var(--kagit);--dn-yazi:var(--kahve);--dn-soluk:rgba(38,33,29,.74);--dn-cizgi:rgba(38,33,29,.26);
+  position:relative;margin:clamp(28px,3.2vw,52px) calc(-1*var(--kenar)) clamp(48px,6vw,96px);padding:clamp(28px,3.6vw,60px) var(--kenar);background:var(--dn-zemin);color:var(--dn-yazi);overflow:clip}
+.dn-z-kahve{--dn-zemin:var(--kahve);--dn-yazi:var(--kagit);--dn-soluk:rgba(232,230,223,.72);--dn-cizgi:rgba(232,230,223,.28)}
+.dn-z-buz{--dn-zemin:var(--buz);--dn-soluk:rgba(38,33,29,.78);--dn-cizgi:rgba(38,33,29,.32)}
+.dn-z-kagit{border-block:1px solid var(--dn-cizgi)}
+/* metnin içindeki deneme: tam genişlik değil, satır genişliği */
+.yz-metin .dn{margin:2em 0;padding:clamp(20px,2.4vw,32px) 0;clear:both}
+.dn-soru{font-size:clamp(26px,1.1rem + 1.9vw,50px);font-weight:600;line-height:1.06;letter-spacing:-.032em;max-width:18em;margin:0;text-wrap:balance}
+.dn-sonuc{font-size:var(--t1);line-height:1.26;letter-spacing:-.016em;max-width:26em;margin:0;text-wrap:pretty}
+.dn-not{font-family:var(--mono);font-size:var(--m);line-height:1.5;color:var(--dn-soluk);max-width:52em;margin:0}
+.dn-dugmeler{display:flex;flex-wrap:wrap;gap:10px}
+.dn-dugme{min-height:48px;padding:0 22px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:var(--g);line-height:1.1;letter-spacing:-.01em;cursor:pointer;transition:background .2s,color .2s}
+.dn-dugme.dolu,.dn-dugme[aria-pressed="true"],.dn-dugme:hover{background:var(--dn-yazi);color:var(--dn-zemin);border-color:var(--dn-yazi)}
+.dn-dugme:disabled{opacity:.4;cursor:default;background:transparent;color:inherit}
+.pafta-sayfa .dn :focus-visible{outline:2px solid var(--dn-yazi);outline-offset:3px}
+.dn-dugme.dolu:focus-visible,.dn-dugme[aria-pressed="true"]:focus-visible{outline-color:var(--dn-yazi)!important}
+.dn:not(.canli) .dn-js{display:none!important}
+.dn.canli .dn-nojs{display:none!important}
+@media (max-width:899px){
+  .dn{margin-right:calc(-1*max(var(--kenar),26px));padding-right:max(var(--kenar),26px)}
+  .yz-metin .dn{margin-right:0;padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){.dn-dugme{transition:none}}
+@media print{.dn-js{display:none!important}}

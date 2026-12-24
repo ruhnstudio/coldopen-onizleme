@@ -107,7 +107,7 @@ const sinir = (a, b = 0, c = 1) => Math.max(b, Math.min(a, c))
 const karistir = (a, b, t) => a + (b - a) * t
 const yumusak = x => { x = sinir(x); return x * x * (3 - 2 * x) }
 
-export async function dunya(tuval, baglam, { tel, hata }) {
+export async function dunya(tuval, baglam, { tel, hata, ilk }) {
   const cizici = new U.WebGLRenderer({ canvas: tuval, context: baglam, alpha: true, antialias: true })
   const sahne = new U.Scene(), kamera = new U.PerspectiveCamera(45, 1, .1, 100)
   const zayif = navigator.hardwareConcurrency <= 4
@@ -137,23 +137,32 @@ export async function dunya(tuval, baglam, { tel, hata }) {
   let bak = 0, bakHedef = 0, fx = -1, fy = -1
   let a = 0, aHedef = 0, sec = 0, secHedef = 0, hx = 0, hy = 0, x = 0, y = 0, oran = 1, gecikme = 0, sonGecis = 0, mesafe = 9
 
+  // ilk karenin filmi (ilk) sayfadaki beşinci kesmeyle ortaktır: kesmedeyken kilitli, şeritteyken burası oynatır
   KARELER.forEach((k, i) => {
     if (!k.film) return
-    const v = document.createElement('video')
-    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'none'
+    const ortak = i === 0 && !!ilk, v = ortak ? ilk : document.createElement('video')
+    if (!ortak) { v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'none' }
     const doku = new U.VideoTexture(v)
-    filmler.push({ i, dosya: k.film, v, doku, oynuyor: false })
-    dinle(v, 'playing', () => { if (!bitti) ayar['k' + i].value = doku })
-    dinle(v, 'error', () => { ayar['k' + i].value = durgun[i] })
+    filmler.push({ i, dosya: k.film, v, doku, oynuyor: false, ortak, kilit: ortak, red: false })
+    const bagla = () => {
+      if (bitti) return
+      ayar['k' + i].value = doku
+      if (ortak && v.videoWidth) ayar.resim.value[i] = v.videoWidth / v.videoHeight
+    }
+    dinle(v, 'playing', bagla)
+    dinle(v, 'error', () => { ayar['k' + i].value = durgun[i]; ayar.resim.value[i] = durgun[i].image.naturalWidth / durgun[i].image.naturalHeight })
+    if (ortak && !v.paused && v.readyState > 1) bagla()
   })
   function oynat() {
     for (const f of filmler) {
+      if (f.kilit || f.red) continue
+      if (f.ortak) f.oynuyor = !f.v.paused
       const istenen = acik && !donuk && !document.hidden && a > .55 && Math.abs(sec - f.i) < .8
       if (istenen === f.oynuyor) continue
       f.oynuyor = istenen
       if (istenen) {
-        if (!f.v.src) f.v.src = f.dosya
-        f.v.play().catch(() => { ayar['k' + f.i].value = durgun[f.i] })
+        if (!f.ortak && !f.v.src) f.v.src = f.dosya
+        f.v.play().catch(e => { if (e && e.name === 'NotAllowedError') f.red = true; if (!f.ortak) ayar['k' + f.i].value = durgun[f.i] })
       } else f.v.pause()
     }
   }
@@ -233,11 +242,17 @@ export async function dunya(tuval, baglam, { tel, hata }) {
     },
     gor(d) { if (acik === d) return; acik = d; oynat(); if (d) baslat(); else { cancelAnimationFrame(istek); istek = 0 } },
     durdur(d) { donuk = d; oynat() },
+    // altı kare serildiğinde ilk karenin ekrandaki yeri (px): kesmeden şeride geçiş buraya iner
+    cerceve() {
+      const uzak = tel ? 2.86 / (.72 * (en / boy) * .8284) : 4.35 / (.585 * .8284), px = boy / (2 * Math.tan(Math.PI / 8) * uzak)
+      return { x: en * .5, y: boy * (tel ? .5 : .51) - .07 * Math.sin((sure * .25 + 1.4) * .7) * px, w: 2.86 * .974 * px, h: 4.35 * .786 * px }
+    },
+    ortak(d) { for (const f of filmler) if (f.ortak && f.kilit !== d) { f.kilit = d; if (!d) oynat() } },
     // ekrandaki noktanın altındaki iş (0..5), kareler serilmeden -1
     kareAl(px, py) { const i = altinda(px, py); return i === null ? -1 : ((i % ADET) + ADET) % ADET },
     birak() {
       bitti = true; cancelAnimationFrame(istek); denetim.abort()
-      for (const f of filmler) { f.v.pause(); f.v.removeAttribute('src'); f.v.load(); f.doku.dispose() }
+      for (const f of filmler) { if (!f.ortak) { f.v.pause(); f.v.removeAttribute('src'); f.v.load() } f.doku.dispose() }
       durgun.forEach(d => d.dispose()); malzeme.dispose(); geometri.dispose(); cizici.dispose()
     }
   }

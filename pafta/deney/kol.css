@@ -1,0 +1,74 @@
+/* kol: altı çekiş, altı köşeli şişe (24 Ara 2026). Makine kendi ölçüsünü cqh ile kurar: 100cqh = gövde boyu. */
+.dn-kol{--yirtik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 .6l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3C/svg%3E") repeat-x;
+  --h:min(70svh,50vw);--k2:var(--kahve2,var(--derin));--yay:cubic-bezier(.3,1.7,.45,1);--soru:clamp(34px,min(1.1rem + 2.6vw,6.2svh),64px)}
+.dn-kol .k-sahne{display:grid;grid-template:"mak soru" auto "mak yer" 1fr "mak cek" auto "satir not" auto/auto minmax(0,1fr);column-gap:clamp(36px,9.6vw - 46px,112px)}
+.dn-kol .k-soru{grid-area:soru;min-height:calc(3.25*var(--soru))}
+.dn-kol .dn-soru{font-size:var(--soru);line-height:1.02;letter-spacing:-.04em}
+.dn-kol .k-alt{margin-top:.5em;font-size:calc(.53*var(--soru));line-height:1.2;letter-spacing:-.016em}
+
+.dn-kol .k-makine{grid-area:mak;position:relative;width:calc(var(--h)*.978);height:var(--h);container-type:size;will-change:transform}
+.dn-kol .k-govde{position:absolute;inset:0 auto 0 0;width:72.8cqh;background:var(--dn-yazi);color:var(--dn-zemin);border-radius:3cqh 3cqh 1cqh 1cqh}
+.dn-kol .k-pencere{position:absolute;inset:2.7cqh 2.7cqh 7.4cqh;overflow:hidden;background:var(--k2);border-radius:.7cqh}
+.dn-kol .k-serit{position:absolute;inset:0 -1px -1px 0}
+.dn-kol .k-kepenk{position:absolute;inset:0 -1px .55cqh}
+.dn-kol .k-serit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden;will-change:transform}
+.dn-kol .k-kepenk{background:var(--dn-zemin);border-bottom:1.5cqh solid var(--dn-yazi);will-change:transform}
+.dn-kol .k-kepenk svg{width:100%;height:100%;fill:none;stroke:var(--dn-cizgi);stroke-width:1px}
+.dn-kol .k-kepenk path{vector-effect:non-scaling-stroke}
+.dn-kol .k-kunye{position:absolute;inset:auto 2.9cqh 0;height:7.4cqh;display:flex;align-items:center;font-family:var(--mono);font-size:clamp(11.4px,3.5cqh,16px);letter-spacing:-.02em;white-space:nowrap}
+.dn-kol .k-kunye i{font-style:normal;white-space:pre}
+@container (max-height:314px){.dn-kol .k-kunye i{display:none}}
+.dn-kol .k-yarik{position:absolute;right:1.05cqh;top:78cqh;width:.6cqh;height:7cqh;background:var(--dn-zemin);border-radius:1cqh}
+.dn-kol .k-kol{position:absolute;left:72.8cqh;top:0;width:25cqh;height:100cqh;max-width:none;overflow:visible;fill:var(--dn-yazi)}
+.dn-kol .k-mil{fill:none;stroke:var(--dn-zemin);stroke-width:.9}
+.dn-kol .k-kol .k-top{fill:var(--buz)}
+.dn-kol .k-tut{position:absolute;left:73.5cqh;top:3cqh;width:max(24cqh,64px);height:32cqh;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.dn-kol .k-tut.tutuldu{cursor:grabbing}
+.dn-kol .k-satir{grid-area:satir;margin-top:16px;min-height:2.52em;width:0;min-width:100%;font-size:clamp(18px,.95rem + .5vw,25px);line-height:1.26;letter-spacing:-.014em;text-wrap:pretty}
+
+.dn-kol .k-yer{grid-area:yer;display:grid;align-content:end;max-width:450px;padding:22px 0 28px;font-family:var(--mono);font-size:clamp(14px,.7rem + .4vw,17px)}
+.dn-kol .k-yer>div{grid-area:1/1}
+.dn-kol .k-fis p{padding-bottom:.9em;border-bottom:1px dashed var(--dn-cizgi)}
+.dn-kol .k-fis li{display:grid;grid-template-columns:1fr repeat(6,1.72em) 1.5em;column-gap:.42em;align-items:center;height:min(2.35em,4.44svh);white-space:nowrap;transition:opacity .5s}
+.dn-kol .k-fis li:first-child{margin-top:.5em}
+.dn-kol .k-fis b{font-weight:400;text-align:right}
+.dn-kol .k-fis::after{content:"";display:block;height:7px;margin-top:.7em;background:var(--dn-cizgi);-webkit-mask:var(--yirtik);mask:var(--yirtik)}
+.dn-kol .k-h{width:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:7;opacity:.34;transition:stroke-width .45s var(--yay) var(--g),opacity .2s var(--g)}
+.dn-kol .k-h.yok{opacity:.72;stroke-width:10}
+.dn-kol .k-h.var{opacity:1;stroke-width:38}
+.dn-kol .bitti .k-fis li:not(:first-child){opacity:.6}
+.dn-kol .k-fikir,.dn-kol .fikirde .k-fis{visibility:hidden}
+.dn-kol .fikirde .k-fikir{visibility:visible}
+.dn-kol .k-fikir{align-self:end;font-family:Geist,sans-serif}
+.dn-kol .k-jeton{display:flex;align-items:center;gap:.5em;width:100%;min-height:max(46px,2em);border-top:1px dashed var(--dn-cizgi);text-align:left;font-size:clamp(21px,1rem + 1.7vw,42px);font-weight:600;letter-spacing:-.032em}
+.dn-kol .k-jeton svg{width:.95em;flex:none;stroke-width:15;opacity:1;transition:stroke-width .4s var(--yay),transform .7s var(--yay)}
+.dn-kol .k-jeton:hover svg{transform:rotate(90deg)}
+.dn-kol .k-jeton[aria-pressed=true] svg{stroke-width:38}
+.dn-kol .k-ucan{position:absolute;left:0;top:0;fill:none;stroke:currentColor;stroke-width:38;pointer-events:none;overflow:visible}
+.dn-kol .k-cek{grid-area:cek;justify-self:start}
+.dn-kol .k-not{grid-area:not;margin-top:18px;max-width:46em}
+
+.dn-kol .k-duz{display:grid;gap:20px}
+.dn-kol .k-duz ul{display:flex;gap:12px}
+.dn-kol .k-duz img{width:clamp(84px,13vw,190px);height:auto;aspect-ratio:3/4;object-fit:cover}
+@media (min-width:900px){.dn-kol .k-duz{grid-template-columns:auto 1fr;column-gap:4vw;align-items:end}.dn-kol .k-duz .dn-not{grid-column:1/-1}}
+
+@media (max-width:899px){
+  .dn-kol{--soru:clamp(20px,6.15vw,34px);padding-block:22px}
+  .dn-kol .k-sahne{display:block}
+  .dn-kol .k-soru{min-height:54px}
+  .dn-kol .dn-soru{line-height:1.1;letter-spacing:-.032em}
+  .dn-kol .k-alt{margin-top:4px;font-size:17px}
+  .dn-kol .k-makine{margin-top:12px;width:min(100%,41svh);height:auto;aspect-ratio:.978}
+  .dn-kol .k-satir{margin-top:10px;width:auto;min-height:64px;font-size:16.5px;line-height:1.28}
+  .dn-kol .k-yer{margin-top:10px;padding:0;max-width:none;font-size:14px}
+  .dn-kol .k-fis p{padding-bottom:7px}
+  .dn-kol .k-fis li{height:21px;grid-template-columns:1fr repeat(6,min(16px,4.1vw)) 16px;column-gap:min(8px,1.8vw)}
+  .dn-kol .k-fis li:first-child{margin-top:6px}
+  .dn-kol .k-cek{margin-top:12px}
+  .dn-kol .k-not{margin-top:16px}
+}
+@media (hover:none){.dn-kol .k-cek:not(.dolu):hover{background:transparent;color:inherit;border-color:currentColor}}
+.dn-kol .duran *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.dn-kol .k-sahne *{transition:none!important}}
+@supports not (width:1cqw){.dn-kol .k-makine{overflow:hidden}}

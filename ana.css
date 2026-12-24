@@ -35,7 +35,7 @@ ul,ol{padding:0;list-style:none}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--buz);outline-offset:3px}
-.kapi :focus-visible,.kapanis :focus-visible{outline-color:var(--kahve)}
+.kapi :focus-visible,.kapanis :focus-visible,.ust.acik :focus-visible{outline-color:var(--kahve)}
 main:focus{outline:none}
 section[id]{scroll-margin-top:64px}
 .plaka[id]{scroll-margin-top:0}
@@ -163,7 +163,7 @@ section[id]{scroll-margin-top:64px}
 .kapanis-ust{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 .jenerik-satir{font-family:var(--mono);font-size:var(--m);display:grid;gap:4px}
 .jenerik-satir div{display:grid;grid-template-columns:minmax(0,12em) 1fr;gap:16px}
-.jenerik-satir dt{opacity:.72}
+.jenerik-satir dt{opacity:.72}.jenerik-satir dd{white-space:nowrap}
 .saat{margin-left:.6em}
 .saat:empty{display:none}
 /* işaret: halka hep açık; yalnız bir tık döner */

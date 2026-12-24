@@ -29,17 +29,16 @@ main:focus{outline:none}
 .ust-menu{display:flex;gap:clamp(4px,1.5vw,28px);font-family:"Geist Mono",ui-monospace,monospace;font-size:clamp(13px,.76rem + .1vw,15px)}
 .ust-menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none}
 .ust-menu a:hover{text-decoration:underline;text-underline-offset:5px}
-.ust-yazin{border:1px solid currentColor;border-radius:999px;padding:0 16px!important}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,8vw,120px) var(--kenar)}
 .isaret{width:56px;height:56px;fill:#BFE8EE}
 h1{font-size:clamp(40px,1.225rem + 5.23vw,120px);font-weight:600;line-height:.95;letter-spacing:-.05em;margin:32px 0 0;max-width:14ch}
 .don{font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;margin:28px 0 0}
 .don a{color:#E8E6DF;text-decoration:underline;text-decoration-color:#BFE8EE;text-underline-offset:6px;display:inline-flex;align-items:center;min-height:44px}
-@media (max-width:899px){.ust{padding:8px var(--kenar)}.ust-menu{gap:0;white-space:nowrap}.ust-menu a:not(.ust-yazin){padding:0 8px}}
-@media (max-width:420px){.ust-menu a{padding:0 7px!important;min-width:40px}.ust-yazin{padding:0 11px!important}.ust-isaret img{height:14px}.ust-isaret{min-width:0}}
-@media (max-width:340px){.ust{padding-inline:12px}.ust-isaret img{height:12px}.ust-menu{font-size:12px}.ust-menu a{padding:0 4px!important;min-width:32px}.ust-yazin{padding:0 9px!important}}
+@media (max-width:899px){.ust{padding:8px var(--kenar)}.ust-menu{gap:0;white-space:nowrap}.ust-menu a{padding:0 8px}.paket-menu{display:none!important}}
+@media (max-width:420px){.ust-menu a{padding:0 7px;min-width:40px}.ust-isaret img{height:16px}.ust-isaret{min-width:0}}
+@media (max-width:340px){.ust{padding-inline:12px}.ust-menu{font-size:12px}.ust-menu a{padding:0 4px;min-width:36px}}
 </style>
-<script src="/gecis.js?v=1224a"></script>
+<script src="/gecis.js?v=1224c"></script>
 <meta property="og:site_name" content="Cold Open">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -50,8 +49,8 @@ h1{font-size:clamp(40px,1.225rem + 5.23vw,120px);font-weight:600;line-height:.95
   <nav class="ust-menu" aria-label="Ana menü">
     <a href="/pafta/">Pafta</a>
     <a href="/isler/">İşler</a>
-    <a href="/on-kullanim.html">Paketler</a>
-    <a class="ust-yazin" href="/#yazin">İletişim</a>
+    <a class="paket-menu" href="/on-kullanim.html">Paketler</a>
+    <a class="iletisim-menu" href="/#yazin">İletişim</a>
   </nav>
 </header>
 <main id="icerik" tabindex="-1">

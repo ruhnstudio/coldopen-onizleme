@@ -106,7 +106,6 @@
       dugme.addEventListener('click', function () {
         elle = !elle;
         dugme.setAttribute('aria-pressed', elle ? 'true' : 'false');
-        dugme.setAttribute('aria-label', elle ? 'Videoları oynat' : 'Videoları durdur');
         dugme.innerHTML = elle ? OYNAT : DURDUR;
         guncelle();
       });

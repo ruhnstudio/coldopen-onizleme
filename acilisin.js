@@ -112,13 +112,17 @@
   function basla() { if (!sakin && !istek && kurulu && (gorunur || kayit)) istek = requestAnimationFrame(don); }
 
   function soyle(s) { durum.textContent = s; }
+  var odakla = false;      // ziyaretçi düğmeyle erittiyse odak, gizlenen düğmeden sonuca geçer
   function bitti() {
     son.hidden = false; sec.classList.add('bitti');
+    var o = document.activeElement;
+    if (odakla && (!o || o === document.body || sec.contains(o))) (filmD.hidden ? kartD : filmD).focus({ preventScroll: true });
+    odakla = false;
     soyle(ad ? 'Açılışınız hazır.' : 'Şimdi adınızı yazın, açılış sizin olsun.');
   }
   function dondur() {
     if (kayit) return;
-    faz = 'don'; isi = 0; sure = 0; taban = 0; son.hidden = true; sec.classList.remove('bitti'); mikKapat();
+    faz = 'don'; isi = 0; sure = 0; taban = 0; odakla = false; son.hidden = true; sec.classList.remove('bitti'); mikKapat();
     soyle(IPUCU);
     basla();
   }
@@ -176,8 +180,8 @@
     if (faz === 'acik') kare({ t: sure, don: 1, erime: 1, p: 1, aci: 0, imlec: imlec });
   }
   girdi.addEventListener('input', function () { if (faz === 'acik' && !sakin) dondur(); adYaz(girdi.value); if (sakin) sabitKur(); basla(); });
-  qs('.sen-form').addEventListener('submit', function (e) { e.preventDefault(); girdi.blur(); if (sakin) return; kadraj.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); erit(); });
-  qs('.sen-bastan').addEventListener('click', dondur);
+  qs('.sen-form').addEventListener('submit', function (e) { e.preventDefault(); girdi.blur(); if (sakin) return; kadraj.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); odakla = true; erit(); });
+  qs('.sen-bastan').addEventListener('click', function () { dondur(); qs('.sen-erit').focus({ preventScroll: true }); });
   foto.addEventListener('click', function () {
     if (resim) { resim = null; foto.textContent = 'Kendi fotoğrafınızı koyun'; sonCizim = null; if (sakin) sabitKur(); else dondur(); return; }
     dosya.click();
@@ -190,7 +194,7 @@
       var o = Math.min(1, 1600 / Math.max(b.width, b.height)), k = document.createElement('canvas');
       k.width = Math.round(b.width * o); k.height = Math.round(b.height * o);
       k.getContext('2d').drawImage(b, 0, 0, k.width, k.height);
-      resim = k; foto.textContent = 'Fotoğrafı kaldır'; sonCizim = null;
+      resim = k; foto.textContent = 'Fotoğrafı kaldırın'; sonCizim = null;
       if (sakin) sabitKur(); else dondur();
     }).catch(function () { soyle('Bu dosya açılamadı. JPG ya da PNG deneyin.'); });
   });

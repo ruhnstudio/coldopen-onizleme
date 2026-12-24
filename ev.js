@@ -50,7 +50,7 @@
   var vurusHal = vurus ? 1 : 0;
   if (!vurus) H.classList.remove('kesitli');
 
-  /* ---------- Kelime bölme (harf yok): maskeli yükselme ve manifesto yanması ---------- */
+  /* ---------- Kelime bölme (harf yok): maskeli yükselme ---------- */
   function bol(el, maske) {
     var out = [];
     (function yuru(node) {
@@ -75,21 +75,20 @@
     return out;
   }
   var yukselen = [];
-  var mfKelime = [];
   if (gsapVar && !sakin) {
     H.classList.add('gsap-hazir');
     if (qs('.pe-yol')) H.classList.add('kagitli');
     qsa('[data-yuksel]').forEach(function (el) { yukselen.push({ el: el, k: bol(el, true) }); });
-    qsa('.mf-s').forEach(function (el) { mfKelime.push({ el: el, k: bol(el, false) }); });
   }
   function hazirEkle(liste) { liste.forEach(function (k) { k.classList.add('hazir'); }); }
 
   /* ---------- Video yöneticisi ---------- */
   var durdu = false;
+  var seritGorunur = false;   // işler sahnesi kendi filmlerini yönetir, durdur düğmesi orada da görünür
   var enFazla = masaustu ? 2 : 1;
   var durdurDugme = qs('.durdur');
   if (durdurDugme) durdurDugme.classList.add('yok');
-  var videolar = qsa('video').filter(function (v) { return !v.closest('.ac-kesit'); });
+  var videolar = qsa('video').filter(function (v) { return !v.closest('.ac-kesit') && !v.closest('.sr-kesme'); });
   var gorunen = [];
   var filmTimer = null;
 
@@ -127,7 +126,7 @@
     // açılış filmi merceğin (clip-path) arkasındadır; küçük mercekte görünürlük oranı eşiğin altına düşer.
     // Bu yüzden film videoları oranla değil, açılış bölümünün ekranda olmasıyla sayılır.
     var uygunlar = videolar.filter(function (v) { return v.closest('.film') ? (mo && mo.gor) : gorunen.indexOf(v) > -1; }).filter(uygun);
-    if (durdurDugme) durdurDugme.classList.toggle('yok', uygunlar.length === 0);
+    if (durdurDugme) durdurDugme.classList.toggle('yok', uygunlar.length === 0 && !seritGorunur);
     var film = uygunlar.filter(function (v) { return v.closest('.film'); });
     var adaylar = durdu ? [] : film.length ? film : uygunlar.sort(function (a, b) {
       var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
@@ -330,7 +329,7 @@
         var kc = kacin(hx, hy);
         hx += (kc.x - hx) * w; hy += (kc.y - hy) * w; hk = 1 - (1 - kc.k) * w;
       }
-      if (w > 0 && buz.duz) hy = Math.max(hy, (mo.R0 * hk / delik + 74) * w + hy * (1 - w));   // halka menünün üstüne çıkmaz
+      if (w > 0 && buz && buz.duz) hy = Math.max(hy, (mo.R0 * hk / delik + 74) * w + hy * (1 - w));   // halka menünün üstüne çıkmaz
     }
     mo.x += (hx - mo.x) * 0.12; mo.y += (hy - mo.y) * 0.12;
     mo.rk += (hk - mo.rk) * 0.14;
@@ -601,36 +600,29 @@
     addEventListener('hashchange', hizliAc);
   }
 
-  /* ---------- WhatsApp: tür düğmeleri (yalnız iletişim) ---------- */
+  /* ---------- WhatsApp: tek soru, hazır mesaj (yalnız iletişim) ---------- */
   var WA = 'https://wa.me/905403120661';
   var BAS = 'Merhaba, Cold Open sitesinden yazıyorum.';
-  var TUR = {
-    restoran: 'Restoran işletiyoruz.', otel: 'Otel işletiyoruz.', emlak: 'Emlak projesi için yazıyoruz.',
-    atolye: 'Atölye ve eğitim yapıyoruz.', baska: ''
-  };
   var SORUN = {
     yeni: 'Yeni açılıyoruz; ilk görüntüyü ve sayfayı kurmak istiyoruz.',
     donmuyor: 'Bakan çok ama yazan ya da sipariş veren az.',
     site: 'Sitemiz eskidi, yenilemek istiyoruz.',
-    yetismiyor: 'Düzenli içeriğe yetişemiyoruz.',
-    kimlik: 'Markamız her yerde başka görünüyor.'
+    yetismiyor: 'Düzenli içeriğe yetişemiyoruz.'
   };
-  var secim = { tur: '', sorun: '' };
+  var sorun = '';
   var turMini = qsa('.tur-mini');
   var waMetin = qs('.wa-metin');
   var waBaglar = qsa('[data-wa]');
   function waYaz() {
-    var p = [BAS, TUR[secim.tur] || '', SORUN[secim.sorun] || ''].filter(Boolean);
-    p.push(secim.sorun ? 'Nereden başlayalım?' : 'İşimizi anlatmak istiyorum.');
-    var mesaj = p.join(' '), href = WA + '?text=' + encodeURIComponent(mesaj);
+    var mesaj = BAS + ' ' + (sorun ? SORUN[sorun] + ' Nereden başlayalım?' : 'İşimizi anlatmak istiyorum.'), href = WA + '?text=' + encodeURIComponent(mesaj);
     waBaglar.forEach(function (a) { a.setAttribute('href', href); });
     if (waMetin) waMetin.textContent = mesaj;
   }
   turMini.forEach(function (b) {
-    var grup = b.hasAttribute('data-sorun') ? 'sorun' : 'tur', deger = b.getAttribute('data-' + grup);
+    var deger = b.getAttribute('data-sorun');
     b.addEventListener('click', function () {
-      secim[grup] = secim[grup] === deger ? '' : deger;
-      turMini.forEach(function (o) { if (o.hasAttribute('data-' + grup)) o.setAttribute('aria-pressed', o.getAttribute('data-' + grup) === secim[grup] ? 'true' : 'false'); });
+      sorun = sorun === deger ? '' : deger;
+      turMini.forEach(function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-sorun') === sorun ? 'true' : 'false'); });
       waYaz();
     });
   });
@@ -753,24 +745,6 @@
       y.k.forEach(function (k, i) { k.style.transitionDelay = (masaustu ? i * 40 : 0) + 'ms'; });
       ScrollTrigger.create({ trigger: y.el, start: 'top 88%', once: true, onEnter: function () { hazirEkle(y.k); } });
     });
-    // manifesto: kelime kelime yanar; çipler kelimelerin arasında büyüyerek girer
-    var tum = [];
-    mfKelime.forEach(function (m) { tum = tum.concat(m.k); });
-    qsa('.mf .cip').forEach(function (c) {
-      ScrollTrigger.create({ trigger: c, start: 'top 90%', once: true,
-        onEnter: function () { gsap.fromTo(c, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: 'power3.out' }); } });
-    });
-    if (tum.length) {
-      if (masaustu) {
-        gsap.to(tum, { opacity: 1, ease: 'none', duration: 0.5, stagger: 0.1,
-          scrollTrigger: { trigger: '.mf', start: 'top 78%', end: 'bottom 58%', scrub: 0.5 } });
-      } else {
-        mfKelime.forEach(function (m) {
-          ScrollTrigger.create({ trigger: m.el, start: 'top 88%', once: true,
-            onEnter: function () { gsap.to(m.k, { opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power1.out' }); } });
-        });
-      }
-    }
   }
 
   /* ---------- Alt bilgi: saat ve işaretin tek tıkı ---------- */
@@ -797,7 +771,7 @@
     if (!im) return;
     addEventListener('mousemove', function (e) {
       im.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
-      var h = e.target.closest && e.target.closest('.serit.serildi .sr-tuval, .sr-is');
+      var h = e.target.closest && e.target.closest('.serit.serildi .sr-tuval, .sr-is, .kesme.on');
       im.classList.toggle('var', !!h);
     }, { passive: true });
     document.addEventListener('mouseleave', function () { im.classList.remove('var'); });
@@ -840,7 +814,7 @@
   function odakGorunsun() {
     document.addEventListener('focusin', function (e) {
       var h = e.target;
-      if (!h.matches || !h.matches(':focus-visible') || h.closest('.sr-liste') || h.closest('.ust') || h.closest('.pe-kagit')) return;
+      if (!h.matches || !h.matches(':focus-visible') || h.closest('.sr-liste') || h.closest('.sr-kesme') || h.closest('.ust') || h.closest('.pe-kagit') || h.tabIndex < 0) return;
       setTimeout(function () {
         if (document.activeElement !== h) return;
         var r = h.getBoundingClientRect();
@@ -868,38 +842,95 @@
           hedef.scrollIntoView({ behavior: sakin || uzak ? 'instant' : 'smooth', block: 'start' });
           tuttur(hedef, uzak ? [250, 700, 1400] : [1100, 1800]);
         }
+        // klavyeyle gelen, bölümün içinden devam eder
+        hedef.tabIndex = -1; hedef.focus({ preventScroll: true });
         history.replaceState(null, '', id);
       });
     });
   }
 
-  /* ---------- İşler: 3B film şeridi ----------
-     Kaydırma tek doğrudur: önce bobin döner ve çözülür, sonra altı kare sırayla öne gelir.
-     3B kurulamazsa aynı liste resimli ızgara olarak kalır. */
+  /* ---------- Yaptığımız işler: beş kesme, sonra 3B film şeridi ----------
+     Kaydırma tek doğrudur. Önce beş tam ekran kesme gelir: siyah beyaz durur, bir nefes sonra renklenir, cümlesi düşer.
+     Beşinci film geri çekilir, şeridin ilk karesi olur; altı iş sırayla öne gelir. 3B kurulamazsa liste resimli ızgara kalır. */
   function seritKur() {
-    var sec = qs('.serit'), yol = qs('.sr-yol'), tuval = qs('.sr-tuval'), isler = qsa('.sr-is');
-    if (!sec || !tuval || !isler.length || sakin || !gsapVar || !window.WebGL2RenderingContext || innerHeight < 480 || !('IntersectionObserver' in window)) return;
-    var AC = 0.4, SON = 0.96, dunya = null, istendi = false, onde = -1, kare = false, surukle = null;
-    sec.classList.add('canli');
+    var sec = qs('.serit'), yol = qs('.sr-yol'), sahneEl = qs('.sr-sahne'), tuval = qs('.sr-tuval'), isler = qsa('.sr-is');
+    var kesmeler = qsa('.sr-kesme .kesme');
+    if (!sec || !tuval || !isler.length || kesmeler.length !== 5 || sakin || !gsapVar || !window.WebGL2RenderingContext || innerHeight < 480 || !('IntersectionObserver' in window)) return;
+    // duraklar ekran boyunun yüzdesidir; ev.css .canli .sr-yol yüksekliği = TUM + 100
+    var ILK = [38, 46, 46, 46, 50], KES = 226, CEK = 50, SER = 130, TUM = 420, BEKLE = 420;
+    var dunya = null, istendi = false, onde = -1, kare = false, surukle = null, gorunur = false, yakin = false;
+    var film = kesmeler.map(function (k) { return qs('video', k); });
+    var son = kesmeler[4], pencere = qs('.kesme-film', son), sonSb = qs('.kesme-sb', son), perde = qs('.kesme-perde', son);
+    var kesme = -1, renkte = false, saat = 0, cekik = -1;
+    sec.classList.add('canli', 'kesmede');
     function vazgec() {
       if (dunya) try { dunya.birak(); } catch (e) {}
-      dunya = null;
-      sec.classList.remove('canli', 'serildi', 'hazir');
+      dunya = null; seritGorunur = false; clearTimeout(saat);
+      film.forEach(function (v) { v.pause(); });
+      sec.classList.remove('canli', 'serildi', 'hazir', 'kesmede', 'ilk', 'cekiliyor', 'cekildi');
       isler.forEach(function (a) { a.classList.remove('on'); });
       ScrollTrigger.refresh();
     }
-    function boy() { return yol.offsetHeight - innerHeight; }
-    function yer(i) { return yol.getBoundingClientRect().top + scrollY + boy() * (AC + (SON - AC) * i / 5); }
+    function boy() { return Math.max(1, yol.offsetHeight - sahneEl.offsetHeight); }
+    function yerS(s) { return yol.getBoundingClientRect().top + scrollY + boy() * s / TUM; }
+    function yer(i) { return yerS(KES + CEK + SER * i / 5); }
+    function kesmeYer(i) { var t = 0; for (var j = 0; j < i; j++) t += ILK[j]; return yerS(t + ILK[i] * 0.45); }
     function git(y, hemen) { if (lenis) lenis.scrollTo(y, hemen ? { immediate: true } : { duration: 0.9 }); else window.scrollTo({ top: y, behavior: hemen ? 'auto' : 'smooth' }); }
+    function oynatFilm(v) { if (durdu) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function hazirla() { if (!yakin || kesme < 0) return; yukle(film[kesme]); if (film[kesme + 1]) yukle(film[kesme + 1]); }
+    function renklen() {
+      saat = 0; renkte = true;
+      try { film[kesme].currentTime = 0; } catch (e) {}
+      oynatFilm(film[kesme]);
+      kesmeler[kesme].classList.add('renk');
+    }
+    function dondur() {   // kesmeyi başa sarar: siyah beyaz, cümlesiz
+      clearTimeout(saat); saat = 0; renkte = false;
+      if (kesme < 0) return;
+      film[kesme].pause(); kesmeler[kesme].classList.remove('renk');
+    }
+    function kesmeSec(i, oyna, seritte) {
+      if (i !== kesme) {
+        dondur();
+        if (kesme > -1) kesmeler[kesme].classList.remove('on');
+        kesme = i; kesmeler[i].classList.add('on');
+        sec.classList.toggle('ilk', i === 0);
+        hazirla();
+      }
+      if (seritte) { if (!renkte) { clearTimeout(saat); saat = 0; renkte = true; kesmeler[i].classList.add('renk'); } }   // oynatmaya şerit karar verir
+      else if (oyna && !renkte && !saat) saat = setTimeout(renklen, BEKLE);
+      else if (oyna && renkte && film[i].paused) oynatFilm(film[i]);
+    }
+    // beşinci film şeritteki karesinin yerine küçülür; kırpma ve ölçek aynı doğruda gider, kenar boş kalmaz
+    function geriCek(k) {
+      if (!dunya) k = 0;
+      if (k === cekik) return;
+      cekik = k;
+      sec.classList.toggle('kesmede', k < 0.9);
+      sec.classList.toggle('cekiliyor', k > 0.02 && k < 1);
+      sec.classList.toggle('cekildi', k >= 1);
+      tuval.style.opacity = k <= 0 ? 0 : k >= 0.12 ? '' : (k / 0.12).toFixed(3);
+      if (dunya) { dunya.ortak(k < 1); dunya.gor(gorunur && k > 0); }
+      if (k <= 0) { pencere.style.clipPath = ''; film[4].style.transform = sonSb.style.transform = ''; perde.style.opacity = 0; return; }
+      var c = dunya.cerceve(), e = k * k * (3 - 2 * k), W = sahneEl.clientWidth, ut = pencere.offsetTop, hh = pencere.offsetHeight, A = masaustu ? 16 / 9 : 9 / 16;
+      var sl = c.x - c.w / 2, tp = c.y - c.h / 2 - ut;
+      pencere.style.clipPath = 'inset(' + [tp, W - sl - c.w, hh - tp - c.h, sl].map(function (n) { return (n * e).toFixed(1) + 'px'; }).join(' ') + ' round ' + (4 * e).toFixed(1) + 'px)';
+      var d = 'translate(-50%,-50%) translate(' + ((c.x - W / 2) * e).toFixed(1) + 'px,' + ((c.y - ut - hh / 2) * e).toFixed(1) + 'px) scale(' + kar(1, Math.max(c.w, c.h * A) / film[4].offsetWidth, e).toFixed(4) + ')';
+      film[4].style.transform = d; sonSb.style.transform = d;
+      perde.style.opacity = (0.13 * e).toFixed(3);
+    }
     function olc(hemen) {
       kare = false;
-      var p = clamp(-yol.getBoundingClientRect().top / Math.max(1, boy()), 0, 1);
-      var a = clamp(p / AC, 0, 1), q = clamp((p - AC) / (SON - AC), 0, 1) * 5;
-      var i = Math.floor(q), f = q - i;
+      if (!sec.classList.contains('canli')) return;
+      var ust0 = yol.getBoundingClientRect().top, s = clamp(-ust0 / boy(), 0, 1) * TUM, k = clamp((s - KES) / CEK, 0, 1), i = 0, t = 0;
+      while (i < 4 && s >= t + ILK[i]) t += ILK[i++];
+      kesmeSec(i, gorunur && ust0 < innerHeight * 0.1, !!dunya && k >= 1);
+      geriCek(k);
+      var q = clamp((s - KES - CEK) / SER, 0, 1) * 5, n = Math.floor(q), f = q - n;
       f = clamp((f - 0.18) / 0.64, 0, 1); f = f * f * (3 - 2 * f);     // her karede kısa bir duruş
-      if (dunya) dunya.guncelle(a, i + f, hemen === true);
-      sec.classList.toggle('serildi', a > 0.86);
-      var yeni = a > 0.72 ? Math.round(i + f) : -1;
+      if (dunya) dunya.guncelle(kar(0.5, 1, k), n + f, hemen === true);
+      sec.classList.toggle('serildi', !!dunya && k > 0.9);
+      var yeni = dunya && k > 0.9 ? Math.round(n + f) : -1;
       if (yeni !== onde) { onde = yeni; isler.forEach(function (el, j) { el.classList.toggle('on', j === yeni); }); }
     }
     function iste() { if (!kare) { kare = true; requestAnimationFrame(olc); } }
@@ -908,27 +939,34 @@
       istendi = true;
       var gl = tuval.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
       if (!gl) { vazgec(); return; }
-      import('./serit3b.js?' + surum).then(function (m) { return m.dunya(tuval, gl, { tel: !masaustu, hata: vazgec }); }).then(function (d) {
+      import('./serit3b.js?' + surum).then(function (m) { return m.dunya(tuval, gl, { tel: !masaustu, hata: vazgec, ilk: film[4] }); }).then(function (d) {
         dunya = d;
-        dunya.boyut(); olc(true);
+        dunya.boyut(); cekik = -1; olc(true);
         sec.classList.add('hazir');
         dunya.durdur(durdu);
-        var r = sec.getBoundingClientRect();
-        dunya.gor(r.top < innerHeight && r.bottom > 0);
+        dunya.gor(gorunur && cekik > 0);
       }).catch(function (e) { console.warn('serit', e); vazgec(); });
     }
-    new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { io.disconnect(); yukle3b(); } }, { rootMargin: '120% 0px' }).observe(sec);
-    new IntersectionObserver(function (es) { if (dunya) dunya.gor(es[0].isIntersecting); if (es[0].isIntersecting) iste(); }).observe(yol);
+    new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { io.disconnect(); yakin = true; hazirla(); yukle3b(); } }, { rootMargin: '120% 0px' }).observe(sec);
+    new IntersectionObserver(function (es) {
+      gorunur = seritGorunur = es[es.length - 1].isIntersecting && sec.classList.contains('canli');
+      if (!gorunur) dondur();
+      if (dunya) dunya.gor(gorunur && cekik > 0);
+      guncelle(); iste();
+    }).observe(yol);
     addEventListener('scroll', iste, { passive: true });
-    addEventListener('resize', function () { if (dunya) dunya.boyut(); iste(); });
-    if (durdurDugme) durdurDugme.addEventListener('click', function () { if (dunya) dunya.durdur(durdu); });
+    addEventListener('resize', function () { if (dunya) dunya.boyut(); cekik = -1; iste(); });
+    if (durdurDugme) durdurDugme.addEventListener('click', function () {
+      if (dunya) dunya.durdur(durdu);
+      if (kesme > -1 && cekik < 1 && renkte) { if (durdu) film[kesme].pause(); else oynatFilm(film[kesme]); }
+    });
     // yana sürükleme sayfayı ilerletir; ortadaki kareye basınca vaka açılır, yandakine basınca o kare öne gelir
     tuval.addEventListener('pointerdown', function (e) { if (e.button) return; surukle = { x: e.clientX, y: e.clientY, s: scrollY, yatay: false }; });
     addEventListener('pointermove', function (e) {
       if (!surukle) return;
       var dx = e.clientX - surukle.x, dy = e.clientY - surukle.y;
       if (!surukle.yatay && Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy) * 1.2) surukle.yatay = true;
-      if (surukle.yatay) git(surukle.s - dx * boy() * (SON - AC) / 5 / (innerWidth * (masaustu ? 0.27 : 0.72)), true);
+      if (surukle.yatay) git(surukle.s - dx * boy() * SER / 5 / TUM / (innerWidth * (masaustu ? 0.27 : 0.72)), true);
     }, { passive: true });
     addEventListener('pointerup', function (e) {
       var s = surukle; surukle = null;
@@ -940,6 +978,7 @@
     addEventListener('pointercancel', function () { surukle = null; });
     // klavye: odaklanan iş öne gelir
     isler.forEach(function (a, i) { a.addEventListener('focus', function () { if (a.matches(':focus-visible') && sec.classList.contains('canli')) git(yer(i)); }); });
+    kesmeler.forEach(function (a, i) { a.addEventListener('focus', function () { if (a.matches(':focus-visible') && sec.classList.contains('canli')) git(kesmeYer(i)); }); });
     iste();
   }
 
@@ -972,8 +1011,6 @@
       if (gsapVar) ScrollTrigger.update();
       ustRenk();
     }, 80);
-    var m = /[?&]tur=([a-z]+)/.exec(location.search);
-    if (m) turSec(m[1]);
     basladi = true;
     if (gsapVar) {
       addEventListener('load', function () { ScrollTrigger.refresh(); });
