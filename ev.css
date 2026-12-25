@@ -478,7 +478,7 @@ html:not(.js) .sen,.sen [hidden]{display:none!important}
 @media (max-width:899px){
   .ac-soru{font-size:clamp(36px,min(12.7vw,11svh),104px);line-height:.98}
   .ac-dizi{max-width:none;margin-top:8px;gap:0 18px;font-size:19px}.ac-dizi .ac-hepsi{display:none}
-  .ust-ana .paket-menu,.ust-ana .ust-yazin{display:none}
+  .ust-ana .ust-yazin{display:none}
 
   .kagitli .acilis{height:204svh!important}
   .kagitli .pafta{margin-top:-142svh}
@@ -516,9 +516,6 @@ html:not(.js) .sen,.sen [hidden]{display:none!important}
 .kesme-film :is(video,img){position:absolute;left:50%;top:50%;max-width:none;height:auto;aspect-ratio:16/9;width:max(100vw,calc((100svh - var(--ust-y) - var(--bant))*16/9));transform:translate(-50%,-50%)}
 .kesme.renk .kesme-sb{opacity:0;transition:opacity .24s linear}
 .kesme-perde{position:absolute;inset:0;background:var(--derin);opacity:0}
-.altyazi{position:absolute;left:var(--kenar);right:var(--kenar);bottom:calc(var(--bant) + clamp(26px,6svh,60px));text-align:center;opacity:0}
-.altyazi>span{padding:.16em .5em .22em;background:var(--derin);color:var(--kagit);font-weight:500;font-size:clamp(21px,2.4vw,34px);line-height:1.55;letter-spacing:-.02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.kesme.renk .altyazi{opacity:1}
 .kesme-kim{position:absolute;left:var(--kenar);right:var(--kenar);bottom:0;height:var(--bant);display:flex;align-items:center;justify-content:space-between;gap:20px}
 .kesme-kim .mlogo{height:calc(var(--b,1)*44px);width:auto;max-width:none;margin-left:calc(var(--sol,0)*-.786px)}
 .kesme-ad{font-weight:500;font-size:var(--g);text-align:right}
@@ -530,9 +527,8 @@ html:not(.js) .sen,.sen [hidden]{display:none!important}
 .canli.kesmede .sr-tuval,.canli.cekiliyor .sr-tuval{transition:none}
 .canli:is(.cekiliyor,.cekildi) .sr-kesme{background:none}
 .canli:is(.cekiliyor,.cekildi) .kesme.on{pointer-events:none}
-.canli:is(.cekiliyor,.cekildi) :is(.altyazi,.kesme-kim){opacity:0;transition:opacity .2s}
+.canli:is(.cekiliyor,.cekildi) .kesme-kim{opacity:0;transition:opacity .2s}
 .canli.cekildi .sr-kesme{opacity:0;transition:opacity .2s linear .12s}
-@media (min-width:900px){:is(.k-damga,.k-kopek,.k-kriz) .altyazi{text-align:right;bottom:auto;top:calc(var(--ust-y) + 9svh)}.k-kriz .altyazi{text-align:left}}
 @media (max-width:899px){
   .canli{--bant:92px}
   .kesme-film :is(video,img){aspect-ratio:9/16;width:max(100vw,calc((100svh - var(--ust-y) - var(--bant))*9/16))}
@@ -554,3 +550,9 @@ html:not(.js) .sen,.sen [hidden]{display:none!important}
 .ik-fis a:hover b{text-decoration:underline;text-underline-offset:4px}
 .ik-toplam{display:flex;justify-content:space-between;padding-top:18px;font-weight:600}
 @media (max-width:899px){.ik-ic{display:block}.ik-fis{margin-top:36px;padding:22px 20px 40px}}
+
+/* Telefon menüsü: dört başlık birden görünür (kurucu, 25 Ara 2026) */
+@media (max-width:899px){.ust .ust-menu{gap:0;white-space:nowrap}.ust .ust-menu a:not(.ust-yazin){min-width:0;padding:0 8px}}
+@media (max-width:420px){.ust .ust-menu{font-size:12.5px}.ust .ust-menu a:not(.ust-yazin){padding:0 5px}.ust .ust-menu a:last-child{padding-right:0!important}}
+@media (max-width:374px){.ust{padding-inline:14px}.ust .ust-menu{font-size:12px}.ust .ust-menu a:not(.ust-yazin){padding:0 4px}.ust :is(.ust-isaret img,.ust-yazi){height:14px}}
+@media (max-width:340px){.ust{padding-inline:12px}.ust .ust-menu{font-size:11px}.ust .ust-menu a:not(.ust-yazin){padding:0 3px}.ust :is(.ust-isaret img,.ust-yazi){height:13px}}
