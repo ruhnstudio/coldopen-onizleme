@@ -1,14 +1,14 @@
-/* Cold Open · İşler sahnesi (24 Ara 2026): ekran televizyon, altı sektör altı kanal, adlar kumanda. */
+/* Cold Open · İşler sahnesi (25 Ara 2026): üstte film, altta altı alan. Fareyle gelince film değişir, dokununca alanın işleri açılır. */
 (function () {
   var s = document.querySelector('.tv'); if (!s) return;
   var kok = document.documentElement, sakin = kok.classList.contains('sabit'), tel = matchMedia('(max-width:899px)');
-  var ekran = s.querySelector('.tv-ekran'), yazi = s.querySelector('.tv-soz span'), no = s.querySelector('.tv-no'), yol = s.getAttribute('data-yol');
+  var ekran = s.querySelector('.tv-ekran'), yol = s.getAttribute('data-yol');
   var K = [].map.call(s.querySelectorAll('.km-liste a'), function (a) {
     var d = document.createElement('span'); d.className = 'km-dolu'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = a.innerHTML; a.appendChild(d);
-    return { a: a, li: a.parentNode, ad: a.getAttribute('data-film'), soz: a.getAttribute('data-soz'), kare: null, v: null, ek: '' };
+    return { a: a, li: a.parentNode, ad: a.getAttribute('data-film'), kare: null, v: null, ek: '' };
   });
   K[0].kare = ekran.querySelector('.tv-kare');
-  var simdi = 0, oto = !sakin, gorunur = true, durdu = false, giden = false, renkZ = 0, basili = 0, bekle = 0, tur = 'mouse';
+  var simdi = 0, oto = !sakin, gorunur = true, durdu = false, giden = false, renkZ = 0, bekle = 0;
   function ek() { return tel.matches ? '-tel' : '-masa'; }
   function akar() { return gorunur && !durdu && !document.hidden && !sakin; }
   function kare(k) {
@@ -27,7 +27,7 @@
     s.classList.toggle('dursun', !akar());
     var v = film(K[simdi]); if (!v) return;
     if (!akar()) { v.pause(); return; }
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    var p = v.play(); if (p && p.catch) p.catch(function (h) { if (h.name === 'NotAllowedError' && v === K[simdi].v) document.dispatchEvent(new Event('co-engel')); });
   }
   /* önce siyah beyaz kare gelir, film hazır olunca renk açılır; tuşun dolması da o anda başlar */
   function renklen() {
@@ -45,8 +45,7 @@
       x.li.classList.toggle('acik', n === i); if (x.kare) x.kare.classList.toggle('acik', n === i);
       if (x.v) { x.v.classList.remove('renk'); if (n !== i) x.v.pause(); }
     });
-    s.classList.remove('renk', 'oto'); yazi.textContent = k.soz; ekran.href = k.a.href;
-    no.textContent = i + 1; no.classList.remove('bak'); void no.offsetWidth; no.classList.add('bak');
+    s.classList.remove('renk', 'oto'); ekran.href = k.a.href;
     if (k.v && k.v.readyState) k.v.currentTime = 0;
     oynat(); clearTimeout(renkZ); renkZ = setTimeout(renklen, sakin ? 0 : 360);
   }
@@ -67,20 +66,13 @@
     location.href = k.a.href;
   }
   function duz(e) { return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey); }
-  s.addEventListener('pointerdown', function (e) { tur = e.pointerType; basili = simdi; }, true);
   K.forEach(function (k, i) {
     k.a.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(bekle); bekle = setTimeout(function () { kanal(i, true); }, 90); });
     k.a.addEventListener('pointerleave', function () { clearTimeout(bekle); });
     k.a.addEventListener('focus', function () { if (k.a.matches(':focus-visible')) kanal(i, true); });
-    /* parmakla ilk dokunuş kanalı değiştirir, açık kanala dokununca işler açılır */
-    k.a.addEventListener('click', function (e) { if (!duz(e)) return; e.preventDefault(); if (tur !== 'mouse' && e.detail && i !== basili) { kanal(i, true); return; } git(i); });
+    k.a.addEventListener('click', function (e) { if (!duz(e)) return; e.preventDefault(); git(i); });
   });
   ekran.addEventListener('click', function (e) { if (!duz(e)) return; e.preventDefault(); git(simdi); });
-  addEventListener('keydown', function (e) {
-    /* rakam tuşu yalnız odak ya da fare televizyondayken çalışır */
-    if (!gorunur || !duz(e) || document.querySelector('dialog[open]') || !(s.contains(e.target) || e.target === document.body && s.matches(':hover'))) return;
-    var n = +e.key; if (n >= 1 && n <= K.length) kanal(n - 1, true);
-  });
   s.addEventListener('animationend', function (e) { if (e.animationName === 'km-doldur' && oto) kanal((simdi + 1) % K.length); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (g) { gorunur = g[g.length - 1].intersectionRatio > .3; kok.classList.toggle('tv-acik', gorunur); oynat(); }, { threshold: [0, .3, .6] }).observe(s);
   document.addEventListener('visibilitychange', oynat);

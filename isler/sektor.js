@@ -15,15 +15,20 @@
   var DURDUR = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>';
   var OYNAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
   if (dugme) {
-    dugme.addEventListener('click', function () {
-      durdu = !durdu;
+    var ayarla = function (d) {
+      durdu = d;
       dugme.setAttribute('aria-pressed', durdu ? 'true' : 'false');
       dugme.innerHTML = durdu ? OYNAT : DURDUR;
       document.dispatchEvent(new CustomEvent('co-durdur', { detail: durdu })); duyur();
-    });
+    };
+    dugme.addEventListener('click', function () { ayarla(!durdu); });
+    /* telefon filmi kendiliğinden oynatmıyorsa (düşük güç) düğme oynat olur */
+    document.addEventListener('co-engel', function () { if (!durdu) ayarla(true); });
     if (G) {
-      var gor = new Set();
-      var gz = new IntersectionObserver(function (k) { k.forEach(function (o) { gor[o.isIntersecting ? 'add' : 'delete'](o.target); }); dugme.hidden = !gor.size; }, { rootMargin: '-90px 0px 0px 0px' });
+      var gor = new Set(), alt = false;
+      var gz = new IntersectionObserver(function (k) { k.forEach(function (o) { gor[o.isIntersecting ? 'add' : 'delete'](o.target); }); dugme.hidden = !gor.size || alt; }, { rootMargin: '-90px 0px 0px 0px' });
+      /* alt bilgi görününce düğme çekilir, halkanın üstüne binmez */
+      var son = document.querySelector('.kapanis'); if (son) new IntersectionObserver(function (k) { alt = k[k.length - 1].isIntersecting; dugme.hidden = !gor.size || alt; }).observe(son);
       hepsi('.tv,.sk,.pn,.mk,.fb-izgara').forEach(function (a) { gz.observe(a); });
     }
   }

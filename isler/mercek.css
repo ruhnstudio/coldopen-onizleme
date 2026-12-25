@@ -1,8 +1,8 @@
-/* Cold Open · İşler: televizyon ve kumanda, işler, marka şeridi, sektör sayfaları (23–24 Ara 2026) */
+/* Cold Open · İşler: film ve alan listesi, işler, marka şeridi, sektör sayfaları (23–24 Ara 2026) */
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* ---------- sahne: ekran televizyon, sektörler kanal, adlar kumanda ----------
-   Film kumandanın arkasında da sürer; açılırken kumanda aşağı iner, sektör sayfası aynı kareden devam eder. */
+/* ---------- sahne: üstte film, altta altı alan ----------
+   Film listenin arkasında da sürer; açılırken liste aşağı iner, sektör sayfası aynı kareden devam eder. */
 .tv{position:relative;display:grid;grid-template:68px minmax(0,1fr) auto/minmax(0,1fr);height:100svh;min-height:600px;overflow:hidden;background:#1B1714;color:var(--kagit)}
 .tv-ekran{grid-area:2/1/4/2;position:relative;display:block;overflow:hidden}
 .tv-kare,.tv-kare img,.tv-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -10,21 +10,12 @@
 .js:not(.sabit) .tv-kare img{filter:grayscale(1)}
 .js:not(.sabit) .tv.renk .tv-kare.acik img{filter:none;transition:filter .28s}
 .tv-film{opacity:0;z-index:1}.tv-film.renk{opacity:1;transition:opacity .28s}
-.tv-soz{grid-area:2/1/3/2;z-index:2;align-self:end;justify-self:center;max-width:min(88vw,44em);margin:0 0 clamp(18px,4svh,40px);text-align:center;text-wrap:balance;opacity:0;pointer-events:none}
-.tv-soz span{padding:.16em .5em .22em;background:#1B1714;font-weight:500;font-size:clamp(20px,2.2vw,32px);line-height:1.55;letter-spacing:-.02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.tv.renk .tv-soz,.nojs .tv-soz,.sabit .tv-soz{opacity:1}
-.tv-no{grid-area:2/1/3/2;z-index:2;align-self:start;justify-self:end;margin:clamp(14px,2vw,28px) var(--kenar) 0 0;padding:.05em .45em;background:#1B1714;font-family:var(--mono);font-size:clamp(22px,2vw,34px);line-height:1.4;opacity:0;pointer-events:none}
-.tv-no.bak{animation:tv-no 1.3s linear both}
-@keyframes tv-no{0%,72%{opacity:1}to{opacity:0}}
 .kumanda{grid-area:3/1/4/2;position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 var(--oluk);align-items:end;padding:clamp(14px,1.5vw,22px) var(--kenar) clamp(16px,1.8vw,28px);background:var(--kahve)}
 .km-bas h1{margin:0;font-size:clamp(34px,.8rem + 4.2vw,92px);font-weight:500;letter-spacing:-.05em;line-height:.95}
 .km-bas p{margin:.5em 0 0;font-size:var(--g);line-height:1.3}
 .km-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .km-liste a{position:relative;display:flex;align-items:center;gap:14px;min-height:clamp(56px,7.4svh,72px);padding:0 18px;background:rgba(232,230,223,.08);text-decoration:none;font-weight:500;font-size:clamp(17px,.7rem + .75vw,24px);letter-spacing:-.025em;line-height:1.15}
 .km-liste a:focus-visible{outline:2px solid var(--buz);outline-offset:3px;z-index:1}
-.km-liste b{font:400 var(--m)/1 var(--mono);letter-spacing:0}
-.km-liste small{display:none;font-weight:400;font-size:13px;letter-spacing:0;margin-top:3px;text-decoration:underline;text-underline-offset:3px}
-@media (hover:none){.km-liste .acik small{display:block}}
 /* açık kanalın tuşu kağıtla dolar; kendi kendine gezerken dolma süresi filmin süresidir */
 .km-dolu{position:absolute;inset:0;display:flex;align-items:center;gap:inherit;padding:inherit;background:#E8E6DF;color:#26211D;clip-path:inset(0 100% 0 0)}
 .acik .km-dolu{clip-path:inset(0);transition:clip-path .22s cubic-bezier(.3,.7,.2,1)}
@@ -33,7 +24,6 @@
 @keyframes km-doldur{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .nojs .km-liste .acik a{background:#E8E6DF;color:#26211D}
 .tv.gidiyor .kumanda{transform:translateY(101%);transition:transform .34s cubic-bezier(.6,0,.7,.4)}
-.tv.gidiyor .tv-soz{opacity:0}
 
 /* ---------- renk açılan kare: siyah beyaz taban, üstüne imlecin girdiği yerden açılan renkli kopya ---------- */
 .ac{position:relative;display:block;overflow:hidden;background:#1B1714}
@@ -170,14 +160,12 @@
 
 @media (max-width:899px){
   .tv{min-height:560px}
-  .tv-no{display:none}
   .tv-acik .durdur{top:80px;bottom:auto}
   .kumanda{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px var(--kenar) calc(14px + env(safe-area-inset-bottom))}
   .km-bas{display:flex;align-items:baseline;justify-content:space-between}
   .km-bas p{margin:0;font-size:16px}
   .km-liste{grid-template-columns:repeat(2,minmax(0,1fr))}
   .km-liste a{min-height:56px;padding:0 12px;font-size:16px}
-  .km-liste b{display:none}
   .vk{padding-top:56px}
   .vk-izgara,.vk-izgara.iki{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
   .vk-izgara.uc>li:first-child:nth-last-child(odd){grid-column:1/-1}.vk-izgara.uc>li:first-child:nth-last-child(odd) .ac{aspect-ratio:16/9}
