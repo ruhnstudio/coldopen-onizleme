@@ -177,7 +177,8 @@ main:focus{outline:none}
   .kahraman>.kahraman-mobil{display:block;object-position:50% 50%}
   body{padding-bottom:76px}
   .kahraman{min-height:100svh;padding-top:84px}
-  .durdur{right:12px}
+  /* 25 Ara 2026: telefonda sağ altta "İzle" bağlantısının üstüne biniyordu; üst şeridin altına alındı */
+  .durdur{right:12px;top:80px;bottom:auto}
   .kahraman-ic .baslik,.kunye-liste{grid-column:1/13}
   .duvar{max-width:none}
   .kunye-liste div{grid-template-columns:8.5em 1fr}

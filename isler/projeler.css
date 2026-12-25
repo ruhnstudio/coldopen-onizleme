@@ -144,16 +144,10 @@ main:focus{outline:none}
   .j-liste{columns:1}
   .j-liste li{grid-template-columns:1fr;gap:2px}
   .h2,.yaz-sag{grid-column:1/-1}
-  .durdur{right:12px}
-  /* sabit durdur düğmesi sağ altta durur; tam genişlikli kartın yazısı ve satırlar onun sütununa girmez */
-  .izgara .kart-ad{padding-right:56px}
-  .izgara .kart-kunye,.izgara .kart-rol,.izgara .kart-ozet,.j-liste li,.cal-adimlar li{padding-right:56px}
+  /* 25 Ara 2026: telefonda sağ altta "İzle" bağlantısının üstüne biniyordu; üst şeridin altına alındı */
+  .durdur{right:12px;top:80px;bottom:auto}
   .cal-adimlar li{grid-template-columns:2.4em minmax(0,1fr);row-gap:4px}
   .cal-adimlar p{grid-column:2}
-}
-@media (max-width:380px){
-  /* sağ sütundaki küçük kartların yazısı sabit durdur düğmesinin altına girmesin */
-  .kume-liste .kart:nth-child(even) .kart-ad,.kume-liste .kart:nth-child(even) .kart-rol{padding-right:50px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation:none!important}

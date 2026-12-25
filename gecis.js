@@ -165,7 +165,7 @@
         // sağ altta görünür sabit düğme varsa (durdur, okuma halkası) çubuk ona yer bırakır
         var sag = false;
         for (var i = 0; i < engel.length; i++) {
-          if (engel[i].getClientRects().length && getComputedStyle(engel[i]).position === 'fixed') { sag = true; break; }
+          if (engel[i].getClientRects().length && getComputedStyle(engel[i]).position === 'fixed' && engel[i].getBoundingClientRect().bottom > innerHeight * 0.6) { sag = true; break; }
         }
         a.classList.toggle('sag-bos', sag);
       }
