@@ -109,9 +109,11 @@
     var orta = kutu.querySelector('.izle-orta'), yazi = kutu.querySelector('.izle-alt p'), sonraki = kutu.querySelector('.izle-sonraki'), an = 0;
     function goster(i) {
       an = (i + acan.length) % acan.length; var d = acan[an], v = document.createElement('video');
-      v.controls = v.loop = v.muted = v.playsInline = true; v.poster = d.querySelector('img').src; v.src = d.getAttribute('data-tam');
+      v.controls = v.loop = v.playsInline = true; v.muted = !d.hasAttribute('data-ses'); v.poster = d.querySelector('img').src; v.src = d.getAttribute('data-tam');
       v.setAttribute('aria-label', d.getAttribute('data-ad')); if (!sakin) v.autoplay = true;
-      orta.textContent = ''; orta.appendChild(v); yazi.textContent = d.getAttribute('data-ad') + (d.getAttribute('data-not') ? '. ' + d.getAttribute('data-not') : '');
+      orta.textContent = ''; orta.appendChild(v);
+      if (!sakin) { var o = v.play(); if (o && o.catch) o.catch(function (h) { if (h.name === 'NotAllowedError') { v.muted = true; v.play().catch(function () {}); } }); }
+      yazi.textContent = d.getAttribute('data-ad') + (d.getAttribute('data-not') ? '. ' + d.getAttribute('data-not') : '');
     }
     sonraki.hidden = acan.length < 2;
     acan.forEach(function (a, i) { a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); goster(i); kutu.showModal(); pencere = true; duyur(); }); });

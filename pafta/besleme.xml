@@ -6,5 +6,82 @@
   <description>Pazarlama, markalaşma, sinema ve yapay zeka üzerine kaynaklı notlar.</description>
   <language>tr</language>
   <atom:link href="https://coldopen.tr/pafta/besleme.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Aynı kare, iki anlam</title>
+    <link>https://coldopen.tr/pafta/plan-sirasi-anlam-kurar/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/plan-sirasi-anlam-kurar/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Aynı yüz, aynı saniye. Önüne başka bir görüntü koyunca duygusu değişiyor. Deneyin, sonra kendi filminize bakın.</description>
+  </item>
+  <item>
+    <title>Yapay zeka görseli neden hep aynı?</title>
+    <link>https://coldopen.tr/pafta/yz-gorseli-neden-ayni/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/yz-gorseli-neden-ayni/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Altı ayrı modele aynı cümleyi yazdık: lüks bir parfüm için reklam görseli. Altısı da köşeli şişe çizdi. Kolu çekin, kendiniz görün.</description>
+  </item>
+  <item>
+    <title>Sekiz saniye nereden çıktı?</title>
+    <link>https://coldopen.tr/pafta/sekiz-saniye-efsanesi/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/sekiz-saniye-efsanesi/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>“İnsanın dikkat süresi sekiz saniye” rakamının izini sürdük. Yol bir istatistik sitesinde bitiyor. Sayaç çalışırken okuyun.</description>
+  </item>
+  <item>
+    <title>“İnsan yapımı” yazıyor. Arkasında ne yazıyor?</title>
+    <link>https://coldopen.tr/pafta/insan-yapimi-etiketinin-alti/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/insan-yapimi-etiketinin-alti/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Salçanın arkasında içindekiler yazar. Reklamın arkasında niye yazmasın? Etiketinizi sayfada hazırlayın.</description>
+  </item>
+  <item>
+    <title>Müşteriniz e-posta kullanıyor mu?</title>
+    <link>https://coldopen.tr/pafta/turkiye-avrupa-dijital/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/turkiye-avrupa-dijital/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Yabancı rehber önce e-posta der. Türkiye’nin rakamını tahmin edin, sonra karar verin. Kaynak Eurostat.</description>
+  </item>
+  <item>
+    <title>Google cevabı verince sitenize kim uğrar?</title>
+    <link>https://coldopen.tr/pafta/google-cevabi-verince/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/google-cevabi-verince/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Google cevabı sayfanın tepesinde hazır veriyor. Özet çıkmayan 100 aramanın 15’inde siteye gidiliyor, çıkanların 8’inde. Kaynak Pew.</description>
+  </item>
+  <item>
+    <title>Jenerik nereye gitti?</title>
+    <link>https://coldopen.tr/pafta/jenerik-nereye-gitti/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/jenerik-nereye-gitti/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>1939’da on bir isim, biri köpek. 2018’de 5.109 isim. Jenerik uzadı ve sona kaçtı; reklamınızın açılışı için anlamı.</description>
+  </item>
+  <item>
+    <title>“ChatGPT’de birinciyiz”</title>
+    <link>https://coldopen.tr/pafta/chatgptde-birinciyiz/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/chatgptde-birinciyiz/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Aynı soruya gelen iki cevap ortalama 100’de 32 ihtimalle başka bir isimle başlıyor. Ekran görüntüsüne para vermeden önce sayfada deneyin.</description>
+  </item>
+  <item>
+    <title>Yorumlar kızdı, test birinci seçti</title>
+    <link>https://coldopen.tr/pafta/noel-reklami-testi/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/noel-reklami-testi/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Yapay zekayla yapılan Noel reklamı TikTok’ta azar yedi, izleyici testinde birinci çıktı. Farka yaklaşınca başka bir şey görünüyor.</description>
+  </item>
+  <item>
+    <title>Cirom büyüdü, dükkanım büyüdü mü?</title>
+    <link>https://coldopen.tr/pafta/ciro-buyudu-dukkan-buyudu-mu/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/ciro-buyudu-dukkan-buyudu-mu/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Kasımda internetten kartla ödeme yüzde 39 arttı. Vergi ve enflasyon çıkınca geriye yaklaşık yüzde 2 kalıyor. Kendi cironuzu sayfada deneyin.</description>
+  </item>
+  <item>
+    <title>Bu hafta üç şey</title>
+    <link>https://coldopen.tr/pafta/uc-sey-24-aralik-2026/</link>
+    <guid isPermaLink="true">https://coldopen.tr/pafta/uc-sey-24-aralik-2026/</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Pikselli kraker reklamı, Meclis’te bekleyen film kuralı ve yılın kelimesi. Haftanın üç haberi, bir dakikada.</description>
+  </item>
 </channel>
 </rss>

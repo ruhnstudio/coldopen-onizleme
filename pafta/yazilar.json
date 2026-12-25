@@ -1,1 +1,134 @@
-[]
+[
+ {
+  "no": "01",
+  "slug": "plan-sirasi-anlam-kurar",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "Aynı kare, iki anlam",
+  "kategori": "İlk sahne",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 163,
+  "yayin": "2026-12-25"
+ },
+ {
+  "no": "02",
+  "slug": "yz-gorseli-neden-ayni",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "Yapay zeka görseli neden hep aynı?",
+  "kategori": "Makine",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 135,
+  "yayin": "2026-12-25"
+ },
+ {
+  "no": "03",
+  "slug": "sekiz-saniye-efsanesi",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "Sekiz saniye nereden çıktı?",
+  "kategori": "Akıl",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 123,
+  "yayin": "2026-12-25"
+ },
+ {
+  "no": "04",
+  "slug": "insan-yapimi-etiketinin-alti",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "“İnsan yapımı” yazıyor. Arkasında ne yazıyor?",
+  "kategori": "Makine",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 118,
+  "yayin": "2026-12-25"
+ },
+ {
+  "no": "05",
+  "slug": "turkiye-avrupa-dijital",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "Müşteriniz e-posta kullanıyor mu?",
+  "kategori": "Rakam",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 130,
+  "yayin": "2026-12-25"
+ },
+ {
+  "no": "06",
+  "slug": "google-cevabi-verince",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "Google cevabı verince sitenize kim uğrar?",
+  "kategori": "Makine",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 144,
+  "yayin": "2026-12-25"
+ },
+ {
+  "no": "07",
+  "slug": "jenerik-nereye-gitti",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "Jenerik nereye gitti?",
+  "kategori": "İlk sahne",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 124,
+  "yayin": "2026-12-25"
+ },
+ {
+  "no": "08",
+  "slug": "chatgptde-birinciyiz",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "“ChatGPT’de birinciyiz”",
+  "kategori": "Makine",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 135,
+  "yayin": "2026-12-25"
+ },
+ {
+  "no": "09",
+  "slug": "noel-reklami-testi",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "Yorumlar kızdı, test birinci seçti",
+  "kategori": "Rakam",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 133,
+  "yayin": "2026-12-25"
+ },
+ {
+  "no": "10",
+  "slug": "ciro-buyudu-dukkan-buyudu-mu",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "Cirom büyüdü, dükkanım büyüdü mü?",
+  "kategori": "Rakam",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 101,
+  "yayin": "2026-12-25"
+ },
+ {
+  "no": "11",
+  "slug": "uc-sey-24-aralik-2026",
+  "tur": "yazı",
+  "erisim": "acik",
+  "baslik": "Bu hafta üç şey",
+  "kategori": "Bu hafta",
+  "tarih": "24 Aralık 2026",
+  "taslak": false,
+  "kelime": 151,
+  "yayin": "2026-12-25"
+ }
+]

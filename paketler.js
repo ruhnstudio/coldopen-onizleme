@@ -47,6 +47,26 @@
     });
   }
 
+  /* vitrin: dokunulan parça düzelir, teşhisi alta yazılır; beşi bitince ışık yanar */
+  var vt = document.querySelector('.vt'), vtSaat = 0;
+  function vtYaz(m, n) { var k = vt.parentNode; k.querySelector('.vt-not').textContent = m; k.querySelector('.vt-say').textContent = n + '/5'; }
+  function vtKur() {
+    clearTimeout(vtSaat); vt.classList.remove('yandi');
+    hepsi('.vt-p', vt).forEach(function (b) { b.classList.remove('tamam'); b.removeAttribute('aria-disabled'); b.tabIndex = 0; });
+    vtYaz('Beş şey dağınık. Dokunun, toparlansın.', 0);
+  }
+  if (vt) {
+    vtKur();
+    vt.addEventListener('click', function (e) {
+      var b = e.target.closest('.vt-p'); if (!b || b.classList.contains('tamam')) return;
+      b.classList.add('tamam'); b.setAttribute('aria-disabled', 'true');
+      var kalan = hepsi('.vt-p:not(.tamam)', vt);
+      vtYaz(b.getAttribute('data-not'), 5 - kalan.length);
+      if (b.classList.contains('vt-duyuru')) { if (document.activeElement === b && kalan[0]) kalan[0].focus({ preventScroll: true }); b.tabIndex = -1; }
+      if (!kalan.length) vtSaat = setTimeout(function () { vt.classList.add('yandi'); vtYaz('Toplandı. Kedi bizden.', 5); }, 1500);
+    });
+  }
+
   function ac(h, ek) {
     ek = ek || {};
     if (acik === h && !ek.zorla) return;
@@ -63,7 +83,7 @@
     durdurKoy();
     if (!ek.sessiz) { void h.panel.offsetWidth; h.panel.classList.add('kes'); }
     if (ek.tut) { var f = h.dugme.getBoundingClientRect().top - yer; if (Math.abs(f) > 1) scrollBy({ top: f, behavior: 'instant' }); }
-    sohbet(h.panel);
+    sohbet(h.panel); if (vt && h.panel.contains(vt)) vtKur();
     requestAnimationFrame(yenile);
   }
   function kapat(h) {
